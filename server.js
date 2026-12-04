@@ -16,6 +16,11 @@ app.use(express.urlencoded({ extended: true }));
 // Serve frontend directories
 app.use(express.static(path.join(__dirname, 'public')));
 
+// FIX (2026-12-04): Also serve the family-media-network subfolder's
+// public assets (images, css-secrets, registries pages, etc.) so the
+// whole family-media-network site works from this one project.
+app.use(express.static(path.join(__dirname, 'family-media-network', 'public')));
+
 // FIX (2026-12-02): Explicit home routes for Vercel.
 // Previously there was no app.get('/') and no app.get('/home'),
 // so Express answered "Cannot GET /" at the root. These routes
@@ -93,16 +98,21 @@ app.post('/api/report', upload.single('evidenceFile'), (req, res) => {
 });
 
 // Explicit Facility Array Router
+// FIX (2026-12-04): Registry pages live in family-media-network/public/registries,
+// not in the root public folder (which only holds css/).
 const facilities = ['the-kelly', 'brc-25th-street', 'the-andrews', 'the-travellers-hotel', 'breaking-ground'];
 facilities.forEach(item => {
-    app.get(`/registries/${item}`, (req, res) => res.sendFile(path.join(__dirname, 'public', 'registries', `${item}.html`)));
+    app.get(`/registries/${item}`, (req, res) => res.sendFile(path.join(__dirname, 'family-media-network', 'public', 'registries', `${item}.html`)));
 });
 
-app.get('/know-your-rights', (req, res) => res.sendFile(path.join(__dirname, 'public', 'know-your-rights', 'index.html')));
+app.get('/know-your-rights', (req, res) => res.sendFile(path.join(__dirname, 'family-media-network', 'public', 'know-your-rights', 'index.html')));
 
 // Catch-all route security block blocking 'Unexpected token < in JSON' parsing crashes
 app.use('/api/*', (req, res) => res.status(404).json({ error: "API data target missing." }));
-app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+// FIX (2026-12-04): Root public/index.html does not exist, so the old
+// catch-all would fail. Reuse sendHomePage, which falls back to the
+// family-media-network home page.
+app.get('*', sendHomePage);
 
 // Error Interceptor Layer
 app.use((err, req, res, next) => {
