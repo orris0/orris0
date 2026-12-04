@@ -15,6 +15,18 @@ app.use(express.urlencoded({ extended: true }));
 // Serve all frontend directory elements cleanly
 app.use(express.static(path.join(__dirname, 'public')));
 
+// FIX (2026-12-02): Explicit home routes for Vercel.
+// Previously there was no app.get('/') and no app.get('/home'),
+// so Express answered "Cannot GET /" at the root. These routes
+// must come before the catch-all app.get('*') below.
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.get('/home', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 // Explicit Facility Action Registries
 const trackedFacilities = [
     'the-kelly',
@@ -59,7 +71,14 @@ app.use((err, req, res, next) => {
     res.status(500).send('An unexpected framework interruption occurred. Your browsing metrics remain protected.');
 });
 
+// FIX (2026-12-02): Only listen when run directly with `node server.js`.
+// On Vercel, api/index.js requires this file and Vercel serves the
+// exported app as a serverless function — it must not call listen().
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`[Family Media Network Active] Running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`[Family Media Network Active] Running on http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
