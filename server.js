@@ -16,6 +16,27 @@ app.use(express.urlencoded({ extended: true }));
 // Serve frontend directories
 app.use(express.static(path.join(__dirname, 'public')));
 
+// FIX (2026-12-02): Explicit home routes for Vercel.
+// Previously there was no app.get('/') and no app.get('/home'),
+// so Express answered "Cannot GET /" at the root. These routes
+// must come before the catch-all app.get('*') below.
+// Note: root public/index.html does not exist in the repo —
+// the real Family Media Network home page is at
+// family-media-network/public/index.html — so this helper
+// serves the root file when it exists, and falls back to
+// that file when it does not.
+function sendHomePage(req, res) {
+    const rootIndex = path.join(__dirname, 'public', 'index.html');
+    const fmnIndex = path.join(__dirname, 'family-media-network', 'public', 'index.html');
+    if (fs.existsSync(rootIndex)) {
+        return res.sendFile(rootIndex);
+    }
+    return res.sendFile(fmnIndex);
+}
+
+app.get('/', sendHomePage);
+app.get('/home', sendHomePage);
+
 // Secure Media Pipeline: Encrypts incoming files and isolates metadata
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
@@ -89,10 +110,13 @@ app.use((err, req, res, next) => {
     res.status(500).send("A secure structural system redirect occurred. No tracking profiles were logged.");
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`[Family Media Network Online] Execution running safely on http://localhost:${PORT}`));
- * code failures. It intercepts the exception and strips dangerous traces.
- */
+// FIX (2026-12-02): The second error handler below was in the
+// original file after app.listen(), preceded by two orphaned
+// lines with no opening /* — those stray lines have been removed.
+// The handler itself is unchanged, and it now runs before listen,
+// as error handlers must.
+
+// Second error handler: intercepts exceptions and strips dangerous traces.
 app.use((err, req, res, next) => {
     // Log the error internally for maintainer awareness, keeping stack logs isolated from traffic
     console.error(`[SYSTEM FAULT ENCOUNTERED]: ${err.message || 'Unknown Exception'}`);
@@ -145,3 +169,12 @@ app.use((err, req, res, next) => {
     }
 });
 
+// FIX (2026-12-02): Only listen when run directly with `node server.js`.
+// On Vercel, api/index.js requires this file and Vercel serves the
+// exported app as a serverless function — it must not call listen().
+const PORT = process.env.PORT || 3000;
+if (require.main === module) {
+    app.listen(PORT, () => console.log(`[Family Media Network Online] Execution running safely on http://localhost:${PORT}`));
+}
+
+module.exports = app;
