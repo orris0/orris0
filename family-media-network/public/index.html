@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Family Media Network – Advocacy for safety and rights in NYC Safe Haven and transitional shelters.">
   <title>Family Media Network – Shelter Safety & Survivor Support</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -98,8 +98,8 @@ Sincerely,
         <h2 data-i18n="contact-title">Contact / Report (Private)</h2>
         <p data-i18n="contact-intro">Use this form for general questions or to share information safely. For immediate danger call 911. Do not include highly sensitive personal details if you are unsure about privacy.</p>
         
-        <!-- Replace the action URL with your own Formspree (or similar) endpoint -->
-        <form class="contact-form card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- This form is not connected to a delivery service yet. Wire it to a real endpoint before accepting messages. -->
+        <form class="contact-form card" action="#" method="POST" onsubmit="return false;">
           <label>
             <span data-i18n="label-name">Name or alias (optional)</span>
             <input type="text" name="name" placeholder="Optional">
@@ -113,7 +113,7 @@ Sincerely,
             <textarea name="message" rows="5" required placeholder="Your message..."></textarea>
           </label>
           <button type="submit" class="btn" data-i18n="submit-btn">Send message</button>
-          <p class="form-note" data-i18n="form-note">Powered by a third-party form service. Create a free account at formspree.io and replace YOUR_FORM_ID.</p>
+          <p class="form-note" data-i18n="form-note">This form isn't active yet — messages can't be sent from here right now. For immediate danger call 911.</p>
         </form>
       </div>
     </section>
@@ -141,6 +141,6 @@ Sincerely,
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
