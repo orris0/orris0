@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelter Oversight — Family Media Network</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  .ov { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+  .ov .kicker { letter-spacing: 2px; font-size: .8rem; font-weight: 700; color: #4f46a5; text-transform: uppercase; }
+  .ov h1 { font-size: 2rem; line-height: 1.15; margin: 8px 0 10px; }
+  .ov .sub { font-size: 1.05rem; opacity: .85; margin-bottom: 18px; }
+  .ov .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .ov .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #2563eb; color: #fff; text-decoration: none; font-weight: 700; border: 1px solid #2563eb; cursor: pointer; }
+  .ov .btn.ghost { background: transparent; color: inherit; border-color: #999; }
+  .ov section { margin: 34px 0; }
+  .ov h2 { font-size: 1.4rem; margin-bottom: 6px; }
+  .ov h3 { font-size: 1.1rem; margin: 18px 0 8px; }
+  .ov .eyebrow { font-size: .78rem; letter-spacing: 1.6px; text-transform: uppercase; opacity: .65; font-weight: 700; }
+  .ov .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+  .ov .stat { border: 1px solid #ddd; border-radius: 10px; padding: 14px; }
+  .ov .stat b { display: block; font-size: 1.6rem; }
+  .ov .stat span { font-size: .9rem; opacity: .8; }
+  .ov .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .ov .pill { padding: 6px 12px; border: 1px solid #999; border-radius: 999px; background: transparent; cursor: pointer; font-size: .92rem; }
+  .ov .pill.on { background: #1d1b4b; color: #fff; border-color: #1d1b4b; }
+  .ov .card { border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+  .ov .card .meta { font-size: .88rem; opacity: .75; margin-bottom: 6px; }
+  .ov .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; margin-right: 6px; }
+  .ov .sev-Emergency { background: #fee2e2; color: #991b1b; }
+  .ov .sev-Critical { background: #fef3c7; color: #92400e; }
+  .ov .sev-Routine { background: #e0e7ff; color: #3730a3; }
+  .ov .flag { font-size: .82rem; background: #f3f4f6; border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; display: inline-block; }
+  .ov .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .ov .tab { padding: 8px 14px; border: 1px solid #999; border-radius: 8px; background: transparent; cursor: pointer; font-weight: 600; }
+  .ov .tab.on { background: #1d1b4b; color: #fff; border-color: #1d1b4b; }
+  .ov .tabpanel { display: none; }
+  .ov .tabpanel.on { display: block; }
+  .ov details { border: 1px solid #ddd; border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+  .ov summary { font-weight: 700; cursor: pointer; }
+  .ov label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  .ov input, .ov select, .ov textarea { width: 100%; padding: 9px 10px; border: 1px solid #aaa; border-radius: 8px; font: inherit; }
+  .ov textarea { min-height: 110px; }
+  .ov .letter { white-space: pre-wrap; border: 1px solid #ddd; border-radius: 10px; padding: 16px; background: #fafafa; font-size: .95rem; line-height: 1.6; }
+  .ov .note { font-size: .9rem; opacity: .8; margin: 10px 0; }
+  .ov .honest { border-left: 4px solid #d97706; background: #fffbeb; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: .92rem; }
+  .ov #map { height: 380px; border-radius: 10px; border: 1px solid #ddd; }
+  .ov .fundbar { height: 16px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .ov .fundbar > div { height: 100%; width: 34%; background: #16a34a; }
+  .ov .alloc { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+  .ov .alloc div { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+  .ov .back { display: inline-block; margin-bottom: 12px; }
+  .ov .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ov .bar .track { flex: 1; min-width: 120px; height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+  .ov .bar .track > div { height: 100%; background: #2563eb; }
+</style>
+</head>
+<body>
+<div class="ov">
+  <a class="back" href="../index.html">&larr; Back to Family Media Network</a>
+
+  <p class="kicker">NYC Safe Haven &amp; Transitional Shelter Oversight</p>
+  <h1>Accountability, Legal Protections &amp; Direct Support for Shelter Survivors</h1>
+  <p class="sub">Document abuse across The Kelly, The Andrews, The Travellers Hotel, Breaking Ground, and BRC 25th St; export filtered CSV evidence dossiers; deliver Know Your Rights notices; and coordinate direct survivor compensation.</p>
+  <div class="btnrow">
+    <a class="btn" href="#dashboard">Open Incident Dashboard</a>
+    <a class="btn ghost" href="#report">File Incident Report</a>
+    <a class="btn ghost" href="#rights">Know Your Rights</a>
+    <a class="btn ghost" href="#fund">Survivor Fund</a>
+  </div>
+  <p class="note">Integrated from familymedianetwork.ai.studio/family-media-network. Not legal advice. If you are in immediate danger, call 911.</p>
+
+  <!-- ============ 1. DASHBOARD ============ -->
+  <section id="dashboard">
+    <p class="eyebrow">Regional &amp; Systemic Trends · Incident Summary Dashboard</p>
+    <h2>Reported Shelter Incidents by Violation Type &amp; Location</h2>
+    <div class="btnrow">
+      <button class="btn ghost" onclick="downloadCSV()">Download CSV of 15 filtered incident records</button>
+      <button class="btn ghost" onclick="window.print()">Print Incident Report</button>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><b>15</b><span>Total Documented Reports — across 5 monitored NYC shelters</span></div>
+      <div class="stat"><b>27%</b><span>Leading Violation Type — ADA / Disability Denial</span></div>
+      <div class="stat"><b>The Kelly</b><span>Highest Report Concentration — 3 documented entries</span></div>
+      <div class="stat"><b>7</b><span>Urgent Assault / Evidence Holds — assault, medical, or CCTV flags</span></div>
+    </div>
+    <h3>Violation breakdown</h3>
+    <div class="bar"><span style="width:190px">ADA / Disability Denial: 4</span><div class="track"><div style="width:27%"></div></div></div>
+    <div class="bar"><span style="width:190px">Physical or Staff Assault: 4</span><div class="track"><div style="width:27%"></div></div></div>
+    <div class="bar"><span style="width:190px">Retaliation or Threat: 3</span><div class="track"><div style="width:20%"></div></div></div>
+    <div class="bar"><span style="width:190px">Uninhabitable Conditions: 4</span><div class="track"><div style="width:27%"></div></div></div>
+    <h3>By shelter (3 each — 20%)</h3>
+    <p>The Kelly 3 · The Andrews 3 · The Travellers Hotel 3 · Breaking Ground 3 · BRC Transitional Shelter (25th Street) 3. Total: <b>15 reports</b>.</p>
+    <h3>Incident Frequency — Last 30 Days</h3>
+    <p>Daily logged incidents (Nov 7 – Dec 6) to spot short-term spikes or consecutive-day clusters. <b>Decreasing · 3 in 30d (3 active days).</b> Emergency flags: 2.</p>
+    <h3>Monthly Trend of Reported Incidents</h3>
+    <p>Month-over-month volume tracking whether systemic harm is escalating or improving. <b>Stable · 0 vs Oct 2026 (4 &rarr; 4 in Nov 2026).</b></p>
+    <h3>Interactive Incident Cluster Map</h3>
+    <p>Use the layer buttons below to view Physical Abuse, ADA Violations, Staff Retaliation, or Uninhabitable conditions near the selected site.</p>
+    <div class="pills" id="mapFilters">
+      <button class="pill on" data-layer="all">All Layers (15)</button>
+      <button class="pill" data-layer="Physical or Staff Assault">Physical Abuse (4)</button>
+      <button class="pill" data-layer="ADA / Disability Denial">ADA Violation (4)</button>
+      <button class="pill" data-layer="Retaliation or Threat">Staff Retaliation (3)</button>
+      <button class="pill" data-layer="Uninhabitable Conditions">Uninhabitable (4)</button>
+    </div>
+    <div id="map"></div>
+    <p class="note">Map: Leaflet &copy; OpenStreetMap contributors &copy; CARTO. Marker legend — Physical Abuse 4 · ADA Violation 4 · Staff Retaliation 3 · Uninhabitable 4 · 15 shown.</p>
+  </section>
+
+  <!-- ============ 2. INCIDENT LOG ============ -->
+  <section id="log">
+    <h2>Community Incident &amp; Evidence Log</h2>
+    <p>Anonymized survivor records compiled for legal teams and City Council oversight.</p>
+    <div class="pills" id="logFilters">
+      <button class="pill on" data-shelter="all">All</button>
+      <button class="pill" data-shelter="The Kelly">The Kelly</button>
+      <button class="pill" data-shelter="The Andrews">The Andrews</button>
+      <button class="pill" data-shelter="The Travellers Hotel">Travellers</button>
+      <button class="pill" data-shelter="Breaking Ground">Breaking Ground</button>
+      <button class="pill" data-shelter="BRC Transitional Shelter (25th Street)">BRC 25th St</button>
+    </div>
+    <div class="pills" id="sevFilters">
+      <button class="pill on" data-sev="all">All Severities (15)</button>
+      <button class="pill" data-sev="Routine">Routine (3)</button>
+      <button class="pill" data-sev="Critical">Critical (5)</button>
+      <button class="pill" data-sev="Emergency">Emergency (7)</button>
+    </div>
+    <div id="incidentList"></div>
+  </section>
+
+  <!-- ============ 3. DOSSIERS ============ -->
+  <section id="dossiers">
+    <p class="eyebrow">01. Site Accountability Dossiers</p>
+    <h2>Documented Abuse Across NYC Safe Haven &amp; Transitional Sites</h2>
+    <p>Select a facility or contracted operator below to inspect reported patterns of assault, disability denial, retaliation, and uninhabitable conditions.</p>
+    <p><a href="#rights">Access &lsquo;Know Your Rights&rsquo; Section &rarr;</a></p>
+    <div class="tabs" id="dossierTabs">
+      <button class="tab on" data-d="kelly">The Kelly 01</button>
+      <button class="tab" data-d="andrews">The Andrews 02</button>
+      <button class="tab" data-d="travellers">The Travellers Hotel 03</button>
+      <button class="tab" data-d="breaking">Breaking Ground 04</button>
+      <button class="tab" data-d="brc">BRC 25th St 05</button>
+    </div>
+    <div id="dossierPanels"></div>
+    <h3>NYC Safe Haven &amp; Operator Coordinates</h3>
+    <ul>
+      <li><b>01 The Kelly</b> — W 127th St · Upper Manhattan — 40.812&deg; N, 73.950&deg; W — West Harlem — 3 logged</li>
+      <li><b>02 The Andrews</b> — 228 Bowery · Lower Manhattan — 40.722&deg; N, 73.993&deg; W — Bowery — 3 logged</li>
+      <li><b>03 The Travellers Hotel</b> — 274 W 40th St · Near 8th Ave — 40.756&deg; N, 73.990&deg; W — Midtown West — 3 logged</li>
+      <li><b>04 Breaking Ground</b> — 505 8th Ave · Central Oversight — 40.753&deg; N, 73.993&deg; W — Garment District — 3 logged</li>
+      <li><b>05 BRC Transitional Shelter (25th Street)</b> — 127&ndash;131 W 25th St · Between 6th &amp; 7th Ave — 40.745&deg; N, 73.994&deg; W — Chelsea — 3 logged</li>
+    </ul>
+  </section>
+
+  <!-- ============ 4. REPORT FORM ============ -->
+  <section id="report">
+    <p class="eyebrow">Incident Report Form</p>
+    <h2>Securely Document Abuse or Neglect</h2>
+    <p><b>Privacy protection: Do NOT enter your immigration status, Social Security Number, or full legal name.</b></p>
+    <div class="honest">This form is not connected to a server yet. Reports you submit here are saved only in this browser (your device) and are not sent to anyone. Save a copy for your records and share it with a legal advocate yourself.</div>
+    <form id="reportForm">
+      <label for="fSite">Shelter Site / Operator</label>
+      <select id="fSite">
+        <option>The Kelly</option><option>The Andrews</option><option>The Travellers Hotel</option>
+        <option>Breaking Ground</option><option selected>BRC Transitional Shelter (25th Street)</option>
+      </select>
+      <label for="fDate">Date of Incident</label>
+      <input id="fDate" type="date" required>
+      <label for="fCat">Abuse or Neglect Category</label>
+      <select id="fCat">
+        <option>ADA / Disability Denial</option><option>Physical or Staff Assault</option>
+        <option>Retaliation or Threat</option><option>Uninhabitable Conditions</option>
+      </select>
+      <label>Incident Severity Tag</label>
+      <div class="pills" id="fSev">
+        <button type="button" class="pill" data-v="Routine">Routine — maintenance, intake delay, or general record</button>
+        <button type="button" class="pill on" data-v="Critical">Critical — ADA denial, language barrier, or threat</button>
+        <button type="button" class="pill" data-v="Emergency">Emergency — physical assault, injury, or urgent CCTV hold</button>
+      </div>
+      <label for="fArea">Floor / Area Inside Site (Optional)</label>
+      <input id="fArea" type="text" placeholder="e.g. Lobby desk, 3rd floor">
+      <label for="fCase">311 / DHS Case # (Optional)</label>
+      <input id="fCase" type="text" placeholder="e.g. 311-12345678">
+      <label>Urgent Context Flags (Optional)</label>
+      <label style="font-weight:400"><input type="checkbox" class="flag" value="Disability / ADA accommodation denied"> Disability / ADA accommodation denied</label>
+      <label style="font-weight:400"><input type="checkbox" class="flag" value="Immigrant / Local Law 228 threat or language denial"> Immigrant / Local Law 228 threat or language denial</label>
+      <label style="font-weight:400"><input type="checkbox" class="flag" value="CCTV camera footage needs preservation"> CCTV camera footage needs preservation</label>
+      <label style="font-weight:400"><input type="checkbox" class="flag" value="Medical care needed or injury documented"> Medical care needed or injury documented</label>
+      <label for="fAccount">Incident Account (What Happened, Time, Witnesses / Badge Descriptions)</label>
+      <textarea id="fAccount" required placeholder="Describe what happened, approximate time, staff or security conduct, denied accommodations, or injuries..."></textarea>
+      <label>Storage &amp; Sharing Preference</label>
+      <label style="font-weight:400"><input type="radio" name="store" value="ledger" checked> Anonymized Public Ledger + Local Backup — adds report (without personal identifiers) to the oversight log on this device</label>
+      <label style="font-weight:400"><input type="radio" name="store" value="vault"> Private Device Vault Only — stays strictly in your browser storage for legal intake export</label>
+      <p style="margin-top:14px"><button class="btn" type="submit">Submit Anonymized Report</button></p>
+      <p id="reportMsg" class="note"></p>
+    </form>
+  </section>
+
+  <!-- ============ 5. RESPONSE PROTOCOLS ============ -->
+  <section id="protocols">
+    <p class="eyebrow">Expandable Response Protocols</p>
+    <h2>What to Do Step-by-Step When Rights Are Violated</h2>
+    <p>Select any topic to expand.</p>
+    <details>
+      <summary>01 — Immediate Steps After Staff Assault, Threat, or Unlawful Force</summary>
+      <p>Protect physical safety first, then lock down CCTV video and shift records before 24&ndash;72 hour camera retention cycles overwrite key footage.</p>
+      <ol>
+        <li>Seek medical care or call 911 if injured; ask EMS or clinic staff to note exactly how injuries happened, where, and who was present.</li>
+        <li>Record exact time, hallway/lobby camera zone, and guard uniform or badge details while fresh.</li>
+        <li>Send the Assault &amp; Mandatory CCTV Camera Preservation Notice in writing to Facility Management and DHS Ombudsman within 24 hours.</li>
+      </ol>
+      <p><a href="#rights" onclick="showRightsTab('assault')">Open CCTV Preservation Notice &rarr;</a></p>
+    </details>
+    <details>
+      <summary>02 — Enforcing Disability Accommodations &amp; Protecting Mobility Aids</summary>
+      <p>Shelters cannot confiscate wheelchairs, canes, walkers, or refrigerated medications, nor force mobility-impaired residents into upper-floor rooms without working elevators.</p>
+      <ol>
+        <li>State verbally and in writing that you are requesting a Reasonable Accommodation under ADA Title II/III and Section 504, and keep a copy.</li>
+        <li>Shelters cannot demand your full medical chart or proof of immigration status to approve accessible housing.</li>
+        <li>Log any elevator outage or confiscated medical property with 311 and Disability Rights NY (800-993-8982).</li>
+      </ol>
+      <p><a href="#rights" onclick="showRightsTab('disabled')">Open ADA Accommodation Notice &rarr;</a></p>
+    </details>
+    <details>
+      <summary>03 — If Security or Staff Question Immigration Status or Threaten ICE</summary>
+      <p>NYC Local Law 228 strictly forbids DHS shelter staff and private contractors from asking about status or threatening ICE.</p>
+      <ol>
+        <li>Do NOT sign any &lsquo;voluntary exit&rsquo; or transfer waiver that has not been translated into your primary language and reviewed by ActionNYC.</li>
+        <li>Remind staff you are protected by NYC DHS non-inquiry policy and do not consent to warrantless ICE detainer or surveillance.</li>
+        <li>Document the staff member&rsquo;s name/shift and call ActionNYC (800-354-0365) or Legal Aid (212-577-3300).</li>
+      </ol>
+      <p><a href="#rights" onclick="showRightsTab('undocumented')">Open Immigrant Privacy Declaration &rarr;</a></p>
+    </details>
+    <details>
+      <summary>04 — Challenging Sudden Room Lockouts, Transfers, or Missing Belongings</summary>
+      <p>Under 18 NYCRR &sect; 491 and the Callahan Consent Decree, residents cannot be locked out or discharged without signed written notice and a fair hearing.</p>
+      <ol>
+        <li>Demand a signed written notice stating the exact factual reason for any transfer or bed loss, plus the supervisor&rsquo;s name.</li>
+        <li>Call Coalition for the Homeless (212-776-2000) and DHS Ombudsman immediately to pause an unsafe or retaliatory transfer.</li>
+        <li>Save an anonymized timestamped record in the Community Incident Log or your device&rsquo;s Private Vault for counsel.</li>
+      </ol>
+      <p><a href="#report">Document an Incident Securely &rarr;</a></p>
+    </details>
+  </section>
+
+  <!-- ============ 6. TEMPLATE CUSTOMIZER ============ -->
+  <section id="customizer">
+    <h2>Fill Optional Details Once to Update Every Template Below</h2>
+    <p>Leave sensitive fields blank or use initials — everything updates locally in your browser.</p>
+    <label for="cSite">Shelter Site / Operator</label>
+    <select id="cSite">
+      <option selected>The Kelly</option><option>The Andrews</option><option>The Travellers Hotel</option>
+      <option>Breaking Ground</option><option>BRC Transitional Shelter (25th Street)</option><option>All Named Sites</option>
+    </select>
+    <label for="cName">Name or Initials (Optional)</label>
+    <input id="cName" type="text" placeholder="Your initials">
+    <label for="cArea">Floor / Room / Area (Optional)</label>
+    <input id="cArea" type="text" placeholder="e.g. 3rd floor, Room 214">
+    <label for="cLang">Preferred Language</label>
+    <select id="cLang">
+      <option selected>English</option><option>Spanish (Espa&ntilde;ol)</option><option>French (Fran&ccedil;ais)</option>
+      <option>Chinese (&#20013;&#25991;)</option><option>Arabic (&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;)</option>
+    </select>
+  </section>
+
+  <!-- ============ 7. KNOW YOUR RIGHTS ============ -->
+  <section id="rights">
+    <p class="eyebrow">02. Know Your Rights Templates</p>
+    <h2>Ready-to-Hand-Deliver Legal Notices for Survivors</h2>
+    <p>Designed for disabled and undocumented residents inside NYC Safe Haven and transitional shelters. Copy the notices below, print large-print versions, or use the Live Template Customizer above.</p>
+    <div class="tabs" id="rightsTabs">
+      <button class="tab on" data-r="disabled">Disabled Residents</button>
+      <button class="tab" data-r="undocumented">Undocumented Residents</button>
+      <button class="tab" data-r="assault">Assault &amp; Retaliation</button>
+      <button class="tab" data-r="grievance">Grievance &amp; Transfer</button>
+    </div>
+    <div id="rightsPanels"></div>
+  </section>
+
+  <!-- ============ 8. CITY OFFICIALS ============ -->
+  <section id="officials">
+    <p class="eyebrow">03. Escalate to City Officials &amp; Legal Teams</p>
+    <h2>Email Templates to Pressure Politicians &amp; Brief Counsel</h2>
+    <p>Send structured escalation letters demanding inspections, contract audits of Breaking Ground and site operators, and immediate survivor protection. Copy the subject and body, or open it directly in your email app.</p>
+    <div class="tabs" id="emailTabs">
+      <button class="tab on" data-e="officials">City Officials &amp; DHS</button>
+      <button class="tab" data-e="council">NYC Council &amp; Oversight</button>
+      <button class="tab" data-e="legal">Legal &amp; Civil Rights Teams</button>
+      <button class="tab" data-e="director">Site Director Notice</button>
+    </div>
+    <div id="emailPanels"></div>
+  </section>
+
+  <!-- ============ 9. SURVIVOR FUND ============ -->
+  <section id="fund">
+    <p class="eyebrow">04. Survivor Compensation &amp; Legal Defense Fund</p>
+    <h2>Direct Restitution for Disabled &amp; Undocumented Survivors</h2>
+    <p>While we press NYC officials and legal teams for statutory damages, survivors need immediate cash compensation for mobility replacement, safe transfers, and emergency legal support.</p>
+    <p><b>$42,500 raised of $125,000 goal</b> — 145 contributors · 34% funded</p>
+    <div class="fundbar"><div></div></div>
+    <p class="note">Fund total as published on the source site (familymedianetwork.ai.studio).</p>
+    <h3>Transparent Fund Allocation Breakdown</h3>
+    <div class="alloc">
+      <div><b>45% · $19,125</b><br>Direct Survivor Compensation &amp; Medical Replacement</div>
+      <div><b>30% · $12,750</b><br>Independent Civil Rights &amp; ADA Legal Defense</div>
+      <div><b>15% · $6,375</b><br>Emergency Safe Relocation &amp; Accessible Transit</div>
+      <div><b>10% · $4,250</b><br>Multilingual Know Your Rights Printing &amp; Advocacy</div>
+    </div>
+    <h3>Pledge to the Survivor Fund</h3>
+    <p>100% of pledges go toward direct survivor compensation, mobility aid replacement, and independent legal defense for residents across the five documented NYC shelters.</p>
+    <div class="honest">Pledges recorded here are saved only in this browser until a payment system is connected. No money is collected on this page.</div>
+    <form id="pledgeForm">
+      <label>Amount (USD)</label>
+      <div class="pills" id="pAmounts">
+        <button type="button" class="pill" data-a="50">$50</button>
+        <button type="button" class="pill on" data-a="100">$100</button>
+        <button type="button" class="pill" data-a="250">$250</button>
+        <button type="button" class="pill" data-a="1000">$1000</button>
+      </div>
+      <input id="pAmount" type="number" min="1" value="100" required>
+      <label for="pName">Name or Coalition (Optional)</label>
+      <input id="pName" type="text">
+      <label for="pFocus">Direct Allocation Focus</label>
+      <select id="pFocus">
+        <option>Direct Survivor Compensation &amp; Medical Replacement</option>
+        <option>ADA &amp; Assault Civil Litigation</option>
+        <option>Safe Transition &amp; Accessible Housing</option>
+      </select>
+      <label for="pNote">Solidarity Note (Optional)</label>
+      <input id="pNote" type="text">
+      <p style="margin-top:14px"><button class="btn" type="submit">Record Compensation Pledge</button></p>
+      <p id="pledgeMsg" class="note"></p>
+    </form>
+    <h3>Recent Community Compensation Pledges</h3>
+    <div id="pledgeList">
+      <div class="card"><b>Lower East Side Disability Mutual Aid</b> · ADA &amp; Assault Civil Litigation · &ldquo;In solidarity with survivors at The Andrews and The Kelly.&rdquo; · 2026-11-10 · <b>+$2,500</b></div>
+      <div class="card"><b>NYC Immigrant Housing Coalition</b> · Safe Transition &amp; Medical Aid · &ldquo;No resident should face retaliation for reporting abuse.&rdquo; · 2026-11-12 · <b>+$1,200</b></div>
+      <div class="card"><b>Community Member (Anonymous)</b> · Direct Cash &amp; Mobility Replacement · &ldquo;For replacement of confiscated mobility equipment.&rdquo; · 2026-11-14 · <b>+$350</b></div>
+    </div>
+  </section>
+
+  <!-- ============ 10. REPOSITORIES ============ -->
+  <section id="repos">
+    <p class="eyebrow">05. Educational Framework Showcase · 5 Repositories</p>
+    <h2>Family Media Network Open Stack (Node.js &amp; npm)</h2>
+    <p>Five foundational web repositories unified into an accessible shelter oversight platform.</p>
+    <div class="card"><b>Book01 — orris0/Creating-a-website — Creating a Website</b><br>Foundational Semantic Markup &amp; Low-Bandwidth Access — Foundational semantic HTML5 document structure, landmark navigation, and low-bandwidth access for asylum seekers and undocumented families.<br><a href="https://github.com/orris0/Creating-a-website" target="_blank" rel="noopener">View Repository</a></div>
+    <div class="card"><b>Book02 — orris0/orris0 — Practical HTML5 Projects</b><br>Structured Intake Forms &amp; Evidence Capture — Accessible form validation, structured evidence capture, offline device storage receipts, and incident log workflows.<br><a href="https://github.com/orris0/orris0" target="_blank" rel="noopener">View Repository</a></div>
+    <div class="card"><b>Book03 — orris0/jquery-novice-to-ninja — jQuery: Novice to Ninja</b><br>Dynamic API Mounting &amp; Interactive Filtering — Dynamic API data mounting, progressive DOM interaction patterns, site registry filtering, and instant template generation.<br><a href="https://github.com/orris0/jquery-novice-to-ninja" target="_blank" rel="noopener">View Repository</a></div>
+    <div class="card"><b>Book04 — orris0/css-secrets — CSS Secrets</b><br>Editorial Typography, Visual Contrast &amp; Print Craft — High-contrast WCAG AA typography, archival hairline grid rhythm, large-print accessibility toggle, and print-ready notice sheets.<br><a href="https://github.com/orris0/css-secrets" target="_blank" rel="noopener">View Repository</a></div>
+    <div class="card"><b>Book05 — orris0/academicpages.github.io — Academic Pages</b><br>Archival Dossier Publishing &amp; Legal Citation Index — Public accountability dossier publishing, statutory legal citations (ADA, &sect;504, NYCHRL, Local Law 228/30, 18 NYCRR), and multilingual advocacy.<br><a href="https://github.com/orris0/academicpages.github.io" target="_blank" rel="noopener">View Repository</a></div>
+    <h3>Local Node.js &amp; npm Development Commands</h3>
+    <p>Runs Express API routes (<code>/api/bookshelf</code>, <code>/api/incidents</code>, <code>/api/fund</code>, <code>/api/draft-template</code>) alongside static site exports and npm build tooling.</p>
+    <p><code>npm install &amp;&amp; npm run dev</code></p>
+  </section>
+
+  <!-- ============ 11. HELPLINES ============ -->
+  <section id="helplines">
+    <p class="eyebrow">06. Direct Helplines &amp; Legal Oversight Contacts</p>
+    <h2>Confidential NYC Legal &amp; Ombudsman Contacts</h2>
+    <div class="card"><b>NYC DHS Crisis Ombudsman &amp; 311</b> — Shelter Complaints, Conditions &amp; Emergency Transfers<br>Call <b>(800) 994-6494</b> or 311 · 24/7 Multilingual<br>Always write down your 311 Service Request or Ombudsman confirmation number immediately.</div>
+    <div class="card"><b>The Legal Aid Society — Homeless Rights Project</b> — Shelter Evictions, Lockouts, Right-to-Shelter &amp; Conditions<br>Call <b>(212) 577-3300</b> or (800) 649-9125 · legalaidnyc.org<br>Free legal representation for NYC shelter residents regardless of immigration status.</div>
+    <div class="card"><b>Coalition for the Homeless — Crisis Intervention</b> — Independent Shelter Monitoring &amp; Emergency Advocacy<br>Call <b>(212) 776-2000</b> · coalitionforthehomeless.org<br>Provides direct advocacy when shelters violate Callahan Right-to-Shelter or safety standards.</div>
+    <div class="card"><b>NYC Commission on Human Rights (CCHR)</b> — ADA Disability Discrimination, Retaliation &amp; Immigration Threats<br>Call <b>(212) 416-0197</b> · nyc.gov/humanrights<br>Enforces NYC Human Rights Law regardless of immigration status.</div>
+    <div class="card"><b>Disability Rights New York (DRNY)</b> — Protection &amp; Advocacy for Disabled New Yorkers<br>Call <b>(800) 993-8982</b> · drny.org<br>Investigates abuse, neglect, and ADA violations in residential facilities.</div>
+    <div class="card"><b>NYC Mayor&rsquo;s Office of Immigrant Affairs (ActionNYC)</b> — Confidential Immigration Legal Help &amp; Non-Inquiry Enforcement<br>Call <b>(800) 354-0365</b> · nyc.gov/immigrants<br>Free, confidential legal help; does not share information with ICE.</div>
+  </section>
+
+  <footer>
+    <hr>
+    <p><b>Family Media Network — Survivor Accountability, Disability Rights &amp; Immigrant Privacy Hub.</b></p>
+    <p class="note">Content integrated from familymedianetwork.ai.studio/family-media-network (Dec 6, 2026). Not legal advice. In an emergency, call 911. <a href="https://familymedianetwork.ai.studio/" target="_blank" rel="noopener">Switch to Manifesto Acres Botanical Game &rarr;</a></p>
+    <p><a href="../index.html">&larr; Back to Family Media Network</a></p>
+  </footer>
+</div>
+
+<script>
+/* ---------- DATA (from familymedianetwork.ai.studio/family-media-network, Dec 6 2026) ---------- */
+const SITES = {
+  "The Kelly": {lat: 40.812, lng: -73.950, label: "W 127th St · Upper Manhattan"},
+  "The Andrews": {lat: 40.722, lng: -73.993, label: "228 Bowery · Lower Manhattan"},
+  "The Travellers Hotel": {lat: 40.756, lng: -73.990, label: "274 W 40th St · Midtown West"},
+  "Breaking Ground": {lat: 40.753, lng: -73.993, label: "505 8th Ave · Garment District"},
+  "BRC Transitional Shelter (25th Street)": {lat: 40.745, lng: -73.994, label: "127-131 W 25th St · Chelsea"}
+};
+const INCIDENTS = [
+ {shelter:"Breaking Ground", sev:"Emergency", type:"Physical or Staff Assault", date:"2026-11-14", loc:"Drop-In Intake Corridor", desc:"Contracted security pushed a disabled resident's rolling cart into a wall during shift change, causing a knee contusion and refusing to provide an incident badge number.", flags:["CCTV camera footage needs preservation","Medical care needed or injury documented"], status:"Referred to Legal Aid Society & CCTV preservation requested."},
+ {shelter:"The Kelly", sev:"Critical", type:"ADA / Disability Denial", date:"2026-11-10", loc:"3rd Floor Elevator Lobby", desc:"Resident using a motorized wheelchair assigned to upper-floor room during elevator outage; medication refrigeration unavailable overnight.", flags:["Disability / ADA accommodation denied"], status:"Referred to Disability Rights NY & DHS Ombudsman."},
+ {shelter:"The Andrews", sev:"Emergency", type:"Physical or Staff Assault", date:"2026-11-07", loc:"Main Desk / Check-In", desc:"Contracted security personnel forcefully removed a resident's mobility cane during a wellness check, leaving bruising on the resident's forearm.", flags:["CCTV camera footage needs preservation","Medical care needed or injury documented"], status:"CCTV preservation notice issued."},
+ {shelter:"The Travellers Hotel", sev:"Critical", type:"Retaliation or Threat", date:"2026-11-04", loc:"2nd Floor Hallway", desc:"Undocumented resident threatened with law enforcement contact by evening shift supervisor after documenting black mold and broken locks; told to sign a voluntary exit waiver.", flags:["Immigrant / Local Law 228 threat or language denial"], status:"Local Law 228 violation logged for Council oversight."},
+ {shelter:"Breaking Ground", sev:"Routine", type:"Uninhabitable Conditions", date:"2026-10-28", loc:"Case Management Wing", desc:"Multiple Safe Haven residents reported lack of Spanish/Mandarin medical interpretation during intake and medical appointments; no certified interpreter available.", flags:["Immigrant / Local Law 228 threat or language denial"], status:"Compiled in Public Advocate dossier."},
+ {shelter:"BRC Transitional Shelter (25th Street)", sev:"Critical", type:"ADA / Disability Denial", date:"2026-10-23", loc:"Reception Intake", desc:"Disabled resident at W 25th St facility denied timely accessible bed assignment and language assistance during intake; written accommodation request ignored for two weeks.", flags:["Disability / ADA accommodation denied","Immigrant / Local Law 228 threat or language denial"], status:"Logged for Legal Aid & DHS Ombudsman follow-up."},
+ {shelter:"The Kelly", sev:"Emergency", type:"Retaliation or Threat", date:"2026-10-17", loc:"2nd Floor Desk", desc:"Resident threatened with involuntary discharge notice after photographing broken hallway hand-rails and requesting a ground-floor accessible room.", flags:["CCTV camera footage needs preservation"], status:"Written objection filed under 18 NYCRR § 491."},
+ {shelter:"The Andrews", sev:"Critical", type:"ADA / Disability Denial", date:"2026-10-08", loc:"Accessible Shower Wing", desc:"Ground-floor roll-in shower remained locked during overnight hours while security refused key access and told residents to use upper-floor stairs.", flags:["Disability / ADA accommodation denied"], status:"Referred to NYC Commission on Human Rights."},
+ {shelter:"The Andrews", sev:"Emergency", type:"Retaliation or Threat", date:"2026-09-25", loc:"Lobby Entrance", desc:"Spanish-speaking resident pressured to sign an untranslated transfer form after asking security not to remove her mobility cane; threatened with loss of bed.", flags:["Immigrant / Local Law 228 threat or language denial","CCTV camera footage needs preservation"], status:"ActionNYC & Local Law 30 complaint filed."},
+ {shelter:"The Travellers Hotel", sev:"Emergency", type:"Uninhabitable Conditions", date:"2026-09-16", loc:"4th Floor Units", desc:"Persistent black mold and leaking radiator caused acute asthma flare-up for immunocompromised resident; maintenance request ignored for three weeks.", flags:["Medical care needed or injury documented"], status:"HPD & DOH emergency inspection requested."},
+ {shelter:"The Travellers Hotel", sev:"Emergency", type:"Physical or Staff Assault", date:"2026-09-05", loc:"Stairwell B", desc:"Night-shift contractor shoved resident using a walker while clearing stairwell landing; resident sustained shoulder strain.", flags:["CCTV camera footage needs preservation","Medical care needed or injury documented"], status:"Spoliation & CCTV hold letter delivered."},
+ {shelter:"Breaking Ground", sev:"Critical", type:"ADA / Disability Denial", date:"2026-08-20", loc:"Central Intake / Compliance", desc:"Reasonable accommodation medical transfer delayed 19 days across Breaking Ground compliance review without written notice or accessible interim placement.", flags:["Disability / ADA accommodation denied"], status:"Included in City Council General Welfare brief."},
+ {shelter:"BRC Transitional Shelter (25th Street)", sev:"Routine", type:"Uninhabitable Conditions", date:"2026-08-10", loc:"Men's Dormitory B", desc:"Ventilation failure and standing water in ground-floor washroom persisted for nine days despite three written maintenance requests.", flags:["Medical care needed or injury documented"], status:"311 inspection history archived for counsel."},
+ {shelter:"BRC Transitional Shelter (25th Street)", sev:"Emergency", type:"Physical or Staff Assault", date:"2026-07-23", loc:"W 25th St Lobby", desc:"Contracted guard forcibly grabbed resident's backpack containing insulin supplies during screening dispute; medication bag torn and contents spilled.", flags:["CCTV camera footage needs preservation","Medical care needed or injury documented"], status:"Incident log & EMS number preserved for counsel."},
+ {shelter:"The Kelly", sev:"Routine", type:"Uninhabitable Conditions", date:"2026-07-11", loc:"West Wing Bathrooms", desc:"Broken hallway grab bars and hot-water shutoff left disabled residents without safe sanitation access for three days.", flags:["Disability / ADA accommodation denied"], status:"Submitted to Manhattan Borough President housing desk."}
+];
+const DOSSIERS = {
+ kelly: {name:"The Kelly", sub:"Safe Haven · W 127th St, Upper Manhattan — West Harlem Site · Facility 01",
+  violations:["Denial or delay of ADA reasonable accommodations, including ground-floor assignments, accessible showers, elevator access, and medication refrigeration.","Confiscation or restricted access to mobility aids (wheelchairs, canes, walkers), and medication equipment.","Intimidation and threats of administrative discharge following formal grievance submissions and evidence documentation."],
+  demands:["Immediate independent ADA compliance inspection of all accessibility units, elevators, showers, and medication refrigeration storage.","Mandatory replacement and direct financial compensation for all confiscated or damaged mobility aids, medical devices, and medication.","Zero-retaliation transfer options and preservation of CCTV footage for all reported incidents."],
+  protections:[["ADA Title II & III","Federal law requiring city-funded and contracted shelters to provide wheelchair access, ground-floor rooms, accessible bathrooms, service animals, and medication refrigeration."],["Section 504","Bars disability discrimination in any program receiving federal funds, including shelters using HUD/DHS funds."],["NYC Human Rights Law Title 8","Among the strongest city anti-discrimination laws in the country: mandates accessible shelter placement and bans retaliation against residents who file complaints."],["18 NYCRR § 491","New York State shelter regulations requiring safe living conditions, written notice before involuntary discharge, and resident grievance procedures."]]},
+ andrews: {name:"The Andrews", sub:"Safe Haven · 228 Bowery, Lower Manhattan — Bowery Site · Facility 02",
+  violations:["Physical and verbal assaults during room inspections conducted by uncertified third-party security guards.","Failure to provide certified language interpretation (Spanish, Mandarin, French, Arabic) during disciplinary hearings, medical intake, and safety planning.","Coercive pressure on undocumented residents to sign 'voluntary departure' waivers after raising safety concerns."],
+  demands:["Immediate removal of security personnel named in assault reports and independent NYC DOI / NYPD accountability review.","Enforceable ban on immigration-status questioning or law-enforcement threats under NYC Local Law 228 and DHS non-inquiry policy.","Guaranteed on-site access for independent legal clinics, disability advocates, and mutual aid observers."],
+  protections:[["NYC Local Law 228","Strict NYC non-inquiry law: shelter staff and contracted security may NOT ask about immigration status or share information with ICE, CBP, or DHS federal immigration authorities."],["NYCHRL Anti-Retaliation","Makes it unlawful for shelter staff or private security to threaten discharge, law enforcement, or ICE retaliation for reporting abuse."],["18 NYCRR § 491.7","Establishes mandatory resident grievance procedures, written notice before involuntary discharge, and resident rights to fair hearings."],["U-Visa / VAWA","Protects immigrant crime, assault, and abuse survivors from retaliation and provides a pathway to lawful status when cooperating with police or legal investigators."]]},
+ travellers: {name:"The Travellers Hotel", sub:"Transitional Hotel Shelter · 274 W 40th St, Midtown — Midtown Site · Facility 03",
+  violations:["Arbitrary overnight room lockouts and sudden transfers without required written notice or fair hearing protections.","Severe habitability hazards — black mold, pest infestations, non-functioning locks, and inadequate heating/ventilation.","Staff refusal to log formal grievances or provide signed copies of incident reports for legal documentation."],
+  demands:["Full HPD/DOH environmental inspection and immediate medical-priority transfer for respiratory and immunocompromised residents.","Written receipt requirement for every resident grievance, accommodation request, and incident report.","Direct survivor compensation fund disbursements for emergency hotel/housing stabilization and medical expenses."],
+  protections:[["NYC Housing Maintenance Code","Empowers HPD/DOH inspections for mold, pests, broken locks, elevator failures, and inadequate heat/hot water."],["18 NYCRR § 900","Governs NYC family and adult transitional shelter habitability, sanitation, heat, and safety standards."],["Callahan","Binding court decree guaranteeing safe, habitable shelter access for every NYC resident who requests it."]]},
+ breaking: {name:"Breaking Ground", sub:"Contracted Operator / Nonprofit · 505 8th Ave, Midtown — Central Oversight · Facility 04",
+  violations:["Systemic breakdown in contractor oversight across Safe Haven and transitional sites, insulating private security and hotel vendors from accountability.","Extended delays (14+ days) on urgent disability accommodation requests and inaccessible paper-only grievance forms.","Lack of transparent public reporting on resident assaults, EMS calls, involuntary discharges, and security use-of-force incidents."],
+  demands:["City Council General Welfare Committee subpoena and Comptroller audit of Breaking Ground city contracts, subcontractor practices, and grievance logs.","Binding Resident Bill of Rights posted in top 10 NYC languages and large-print/screen-reader formats.","Establishment of an independent, survivor-governed Compensation & Restitution Escrow funded prior to future contract renewal."],
+  protections:[["NYC Procurement","Subjects city-funded shelter operators and security subcontractors to City Council hearings, Comptroller audits, and mandatory incident reporting."],["NY Executive Law § 296","New York State Human Rights Law barring unlawful disability exclusion, harassment, and retaliatory eviction."],["Section 504","Conditions federal housing grants on timely accessibility accommodations and prohibits retaliatory discharge."]]},
+ brc: {name:"BRC Transitional Shelter (25th Street)", sub:"Safe Haven / Transitional & Reception Facility · Chelsea · 127–131 W 25th St, Manhattan — Bowery Residents' Committee (BRC) Reception & Transitional Site",
+  violations:["Extended reception-area delays and denial of immediate accessible sleeping or restroom accommodation.","Disciplinary write-ups and arbitrary room reassignments following verbal complaints about security or accessibility conditions.","Gaps in bilingual intake documentation and medical record continuity for undocumented and limited-English residents."],
+  demands:["Immediate DHS Ombudsman audit of W 25th St reception logs, ADA accommodation turnaround times, and security write-up patterns.","Mandatory multilingual Know Your Rights orientation and independent legal clinic access during reception intake.","Direct restitution and non-retaliatory safe housing placement for residents harmed during intake or complaint processes."],
+  protections:[["ADA Title II & III","Federal law requiring city-funded and contracted shelters to provide wheelchair access, ground-floor rooms, accessible bathrooms, service animals, and medication refrigeration."],["NYC Local Law 30","Guarantees free, qualified language interpretation and translated notices in the top NYC languages during all shelter interactions."],["18 NYCRR § 491","New York State shelter regulations requiring safe living conditions, written notice before involuntary discharge, and resident grievance procedures."],["NYCHRL Title 8","Prohibits disability, alienage, and source-of-income discrimination across NYC residences and requires accessible housing placements."]]}
+};
+
+const LETTERS = {
+ disabled: {kicker:"ADA Title II / III · Section 504 · NYCHRL Title 8", title:"Written Request for Reasonable Accommodation & Accessibility",
+  desc:"Use this written template to demand accessible rooms, elevator/ground-floor placement, medication refrigeration, service animals, or keeping wheelchairs, walkers, canes, and CPAP/medical devices.",
+  es:"Derechos de Discapacidad: Usted tiene derecho legal a adaptaciones razonables, habitaciones accesibles y a conservar sus dispositivos médicos sin acoso.",
+  body:`WRITTEN REQUEST FOR REASONABLE ACCOMMODATION & ACCESSIBILITY
+Date: {{DATE}}
+To: Shelter Director / ADA Coordinator at {{SITE}}
+Copy to: NYC DHS Office of the Ombudsman & Legal Counsel
+
+I am a resident at [SITE NAME, ROOM/BED #] and a person with a disability protected under the Americans with Disabilities Act (ADA), Section 504 of the Rehabilitation Act, and the New York City Human Rights Law (NYC Admin. Code § 8-107).
+
+Under NYC and federal law, you are legally required to engage in a prompt, good-faith cooperative dialogue and provide reasonable accommodations unless doing so causes an undue hardship. You may NOT demand my full medical records or deny care because I lack formal U.S. documentation.
+
+I am formally requesting the following immediate accommodation(s):
+1. [e.g., Immediate placement in a wheelchair-accessible / ground-floor unit due to mobility disability or broken elevator]
+2. [e.g., Uninterrupted retention of my wheelchair / cane / walker / CPAP machine / service animal]
+3. [e.g., 24/7 access to secure refrigeration for prescribed medication]
+4. [e.g., Large-print notices / sign language or language interpretation / permission for my home health aide to enter]
+
+Please provide your written response within 24 hours (or immediately for urgent safety/medical needs). Retaliation, harassment, or threatened transfer for requesting a disability accommodation is strictly illegal under NYC Human Rights Law.
+
+Signed
+Initials: {{INITIALS}}
+Contact / Advocate Phone: [PHONE OR ADVOCATE CONTACT]`},
+ undocumented: {kicker:"NYC Local Law 228 · Local Law 30 · NYCHRL Title 8", title:"Immigrant Privacy, Non-Inquiry & Anti-Intimidation Declaration",
+  desc:"Hand or read this notice if staff or security threaten to call ICE/police over immigration status, demand a Social Security Number or U.S. passport for shelter access, or refuse language interpretation.",
+  es:"Protección Migratoria: En la ciudad de Nueva York, el personal de los refugios NO puede preguntar su estatus migratorio ni amenazarle con inmigración (ICE).",
+  body:`NOTICE OF IMMIGRANT RESIDENT RIGHTS & NON-INQUIRY PROTECTIONS (NYC)
+Date: {{DATE}}
+Facility: {{SITE}}
+
+Under New York City law and Department of Homeless Services (DHS) non-inquiry rules:
+1. NO IMMIGRATION QUESTIONING: Shelter staff, security guards, and contracted operators (including Breaking Ground and hotel vendors) are prohibited from asking about my immigration status or demanding a Social Security Number or U.S. government ID as a condition of shelter, food, or medical safety.
+2. CONFIDENTIALITY: Shelter records cannot be shared with federal immigration enforcement (ICE/CBP) without a valid judicial warrant signed by a judge.
+3. NO RETALIATION OR COERCION: Threatening a resident with immigration consequences or police arrest for reporting an assault, unsafe conditions, or staff abuse is unlawful retaliation under the NYC Human Rights Law.
+4. LANGUAGE ACCESS: Under NYC Local Law 30, I have the right to free, qualified interpretation in my primary language for all intake, grievance, and safety communications. I will NOT sign any document or 'voluntary exit' form that has not been translated into my language and reviewed with legal counsel.
+
+I am exercising my right to remain safely housed while my complaint is reviewed.
+
+Resident Initials / ID: {{INITIALS}}
+Witness / Advocate Present: [NAME OR NONE]`},
+ assault: {kicker:"NY Civil Rights Law · Spoliation of Evidence Notice · 18 NYCRR § 491 Incident Reporting", title:"Assault Incident & Mandatory CCTV Camera Preservation Notice",
+  desc:"Send immediately after any physical assault, verbal threat, or unlawful restraint by shelter staff, contracted security, or another person. Prevents video footage from being overwritten.",
+  es:"Preservación de Evidencia: Envíe este aviso por escrito de inmediato para exigir que guarden las grabaciones de video y registros del incidente.",
+  body:`URGENT NOTICE TO PRESERVE VIDEO EVIDENCE & REPORT ASSAULT
+Date & Time of Incident: [DATE AND EXACT TIME]
+Exact Location Inside Facility: [LOBBY / HALLWAY / ELEVATOR / ROOM # AT {{SITE}}]
+To: Facility Director, Security Contractor Supervisor, Breaking Ground Legal/Compliance, and NYC DHS Office of the Ombudsman
+
+Please take formal notice that on {{DATE}} at approximately [TIME], an assault / unlawful use of force / threat occurred at {{SITE}} involving [DESCRIBE STAFF/SECURITY BADGE, UNIFORM, OR NAME IF KNOWN].
+
+YOU ARE HEREBY PLACED ON LEGAL NOTICE TO PRESERVE ALL EVIDENCE, including but not limited to:
+1. All interior and exterior CCTV / security camera footage covering [LOCATION] from [START TIME] to [END TIME].
+2. All shift logs, security incident reports, 911/EMS dispatch logs, sign-in sheets, and staff schedules for that shift.
+3. Any written statements or body-worn/handheld recordings.
+
+Destruction, overwriting, or alteration of this footage constitutes spoliation of evidence in anticipated civil, administrative, and criminal proceedings.
+
+I also request:
+- Immediate medical attention and documentation of injuries without security interference.
+- An immediate, non-punitive safety transfer to an accessible Safe Haven or private unit away from the involved personnel.
+- Written confirmation within 24 hours that all video footage has been locked and preserved.
+
+Submitted by: {{INITIALS}}
+Copy sent to: Legal Aid Homeless Rights Project / Disability Rights NY / NYC DOI`},
+ grievance: {kicker:"18 NYCRR Parts 491 & 900 · Callahan Consent Decree · NYC Right to Shelter", title:"Notice Challenging Unlawful Discharge, Lockout, or Property Seizure",
+  desc:"Use when staff attempt to kick you out without written notice, confiscate belongings, or force an unsafe transfer away from medical providers or advocates.",
+  es:"Contra Desalojos Ilegales: No pueden expulsarle sin aviso por escrito ni confiscar sus pertenencias o medicamentos.",
+  body:`FORMAL OBJECTION TO UNLAWFUL DISCHARGE, LOCKOUT, OR PROPERTY CONFISCATION
+Date: {{DATE}}
+Facility: {{SITE}}
+
+I object to the attempted [involuntary discharge / room lockout / involuntary transfer / seizure of personal property] issued on {{DATE}}.
+
+Under New York State Social Services Regulations (18 NYCRR Parts 491 & 900) and NYC DHS policy:
+1. I cannot be involuntarily discharged or locked out without written notice stating the specific factual basis and my right to an administrative review / Fair Hearing.
+2. As a disabled resident, any transfer must accommodate my medical, mobility, and accessibility needs before relocation occurs.
+3. Staff may not confiscate, discard, or withhold essential personal identification, legal documents, mobility aids, or medications.
+
+I am requesting an immediate copy of:
+- Any written notice or incident report cited by staff;
+- The name and title of the supervisor authorizing this action;
+- Immediate restoration of my bed/room access and personal property pending review by the DHS Ombudsman and my legal advocate.
+
+Resident Name / Initials: {{INITIALS}}
+Advocate / Attorney Contact: [CONTACT INFO]`}
+};
+const EMAILS = {
+ officials: {to:"Mayor · DHS Commissioner · City Council General Welfare Committee",
+  title:"Emergency Investigation & Contract Accountability Demand (Mayor, DHS, City Council)",
+  subject:"URGENT: Documented Assaults, ADA Violations & Retaliation at {{SITE}}",
+  body:`Dear Commissioner, Chair of the Committee on General Welfare, and Oversight Staff,
+
+I am writing on behalf of [myself / disabled and undocumented shelter residents] regarding ongoing physical assaults, intimidation, and unlawful denial of disability accommodations at {{SITE}}.
+
+Specific Urgent Violations Requiring Immediate Intervention:
+1. Physical & Verbal Abuse by Security/Staff: [Briefly describe incident date, time, and location, or cite pattern of intimidation during room checks and threats against residents who call 311].
+2. Federal & City Disability Violations (ADA / Section 504 / NYCHRL): Disabled residents have been denied [wheelchair-accessible rooms / working elevators / medical device retention / medication refrigeration / home care aide access].
+3. Threats Against Undocumented & Limited-English Residents: Staff have violated NYC Local Law 228 and Local Law 30 by [threatening law enforcement/ICE retaliation / refusing primary-language translation / pressuring residents to sign untranslated forms].
+
+We Demand Immediate Action Within 48 Hours:
+- Dispatch independent NYC DHS Ombudsman and Department of Investigation (DOI) inspectors to {{SITE}} to interview residents privately without site staff present.
+- Issue an immediate preservation hold on all CCTV security footage and shift logs from [DATE RANGE].
+- Suspend any staff or third-party security personnel implicated in physical or verbal abuse and provide safe, accessible, non-retaliatory transfers for affected survivors.
+- Initiate a City Council oversight hearing and Comptroller audit into Breaking Ground and subcontractor compliance, including direct compensation/restitution for injured residents.
+
+Please confirm receipt of this complaint and provide a case tracking number today.
+
+Respectfully,
+[YOUR NAME OR ADVOCATE ORGANIZATION]
+[EMAIL / SAFE PHONE NUMBER]
+{{DATE}}`},
+ council: {to:"NYC Public Advocate · NY Attorney General Civil Rights Bureau · NYC Commission on Human Rights",
+  title:"Pattern-and-Practice Civil Rights Complaint (Public Advocate & NY Attorney General)",
+  subject:"Civil Rights Complaint: Systemic Abuse of Disabled & Undocumented Residents in NYC Safe Haven Shelters",
+  body:`To the Civil Rights Bureau of the New York Attorney General, the NYC Public Advocate, and the NYC Commission on Human Rights:
+
+We are submitting a formal pattern-and-practice civil rights complaint documenting systemic mistreatment, physical assaults, and unlawful discrimination targeting disabled and undocumented residents across NYC Safe Haven and transitional facilities — specifically [The Kelly, The Andrews, The Travellers Hotel, and Breaking Ground-managed sites].
+
+Summary of Statutory Violations:
+- New York City Human Rights Law (Title 8) & NY Executive Law § 296: Refusal to engage in cooperative dialogue on reasonable accommodations, confiscation of mobility aids, and retaliation against disabled complainants.
+- Americans with Disabilities Act (Title II/III) & Section 504: Placement of mobility-impaired residents in inaccessible rooms and failure to maintain safe evacuation and elevator access.
+- NYC Local Law 228 & Anti-Coercion Protections: Intimidation of undocumented survivors who report staff abuse or unsafe hotel/shelter conditions.
+
+Requested Remedies:
+1. Open a joint civil rights investigation into contractor practices at {{SITE}}.
+2. Mandate independent third-party monitoring of grievance logs, EMS calls, and security contractor incidents.
+3. Secure injunctive relief, policy reform, and direct financial compensation for survivors whose health, safety, and personal property were harmed.
+
+Attached / Available Upon Request: Anonymized incident log entries, dates, and witness statements compiled via Family Media Network.
+
+Sincerely,
+[NAME / COALITION / LEGAL REPRESENTATIVE]
+[CONTACT INFORMATION]`},
+ legal: {to:"The Legal Aid Society (Homeless Rights) · Disability Rights NY · NYLAG · Civil Rights Counsel",
+  title:"Legal Aid, Disability Rights & Civil Litigation Intake Summary",
+  subject:"Urgent Legal Intake & Preservation Request — Assault / ADA Denial at {{SITE}}",
+  body:`Dear Legal Intake Team,
+
+I am seeking urgent legal representation / advocacy regarding ongoing mistreatment at {{SITE}} in New York City.
+
+Resident Profile & Accessibility Needs:
+- Preferred Language & Interpretation Needed: [e.g., Spanish / English / ASL]
+- Disability / Medical Access Needs: [e.g., Wheelchair user, chronic illness, psychiatric disability, requires ground-floor/elevator, medication refrigeration]
+- Safety & Immigration Privacy Note: [Request confidential legal consultation; note if staff made threats regarding immigration status]
+
+Summary of Harm & Evidence Available:
+- Date(s) of Incident(s): [DATES]
+- Nature of Harm: [Physical assault by security / denial of ADA accommodation / unlawful lockout / mold & uninhabitable conditions / confiscated mobility device]
+- Evidence Preserved: [311 confirmation numbers, photos of conditions/injuries, medical clinic discharge notes, names/descriptions of witnesses, written CCTV preservation notice sent on DATE]
+
+Immediate Relief Sought:
+1. Emergency intervention to halt unlawful discharge or retaliation and secure an accessible safe transfer.
+2. Enforcement of spoliation/CCTV preservation hold before footage is overwritten.
+3. Evaluation of civil damages, ADA/NYCHRL claims, and survivor compensation eligibility.
+
+Please let me know the safest way and time to speak with an intake attorney or paralegal.
+
+Thank you,
+{{INITIALS}}
+[SAFE CALLBACK NUMBER / ADVOCATE EMAIL]`},
+ director: {to:"Site Program Director · Breaking Ground Compliance · NYC DHS Ombudsman",
+  title:"24-Hour Formal Notice to Shelter Director & DHS Ombudsman",
+  subject:"24-Hour Notice of Unresolved Safety Hazard & ADA Accommodation Request — {{SITE}}",
+  body:`To the Program Director of {{SITE}} and the NYC DHS Office of the Ombudsman,
+
+This email serves as formal written notice that a resident at [SITE NAME, ROOM/BED #] is currently experiencing an unresolved safety and accessibility violation:
+1. Issue: [Describe assault threat, broken lock, elevator outage, mold, or denied reasonable accommodation].
+2. Prior Notice Given: Reported verbally to [STAFF NAME/TITLE] on [DATE/TIME] with no written resolution provided.
+3. Required Action Within 24 Hours: Provide a written accommodation plan or safe, accessible transfer, and confirm that no retaliatory action will be taken against the resident or witnesses.
+
+Please reply to this email with your written response so a complete record is maintained for legal counsel and City Council oversight.
+
+Sent by: {{INITIALS}}
+Date & Time: {{DATE}}`}
+};
+
+/* ---------- LOGIC ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function todayISO(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function tokens(text){
+  const site = $("#cSite").value;
+  const init = $("#cName").value.trim() || "[RESIDENT NAME OR INITIALS]";
+  return text.replaceAll("{{SITE}}", site).replaceAll("{{DATE}}", todayISO()).replaceAll("{{INITIALS}}", init);
+}
+function loadSaved(key){ try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch(e){ return []; } }
+function saveLocal(key, arr){ try { localStorage.setItem(key, JSON.stringify(arr)); } catch(e){} }
+
+/* --- Incident log --- */
+let curShelter = "all", curSev = "all";
+function incidentCard(r, local){
+  return '<div class="card"><div class="meta"><span class="badge sev-'+r.sev+'">'+r.sev+'</span><b>'+esc(r.shelter)+'</b> · '+esc(r.type)+' · '+esc(r.date)+' · '+esc(r.loc)+(local ? ' · <i>Saved on this device</i>' : '')+'</div><p>'+esc(r.desc)+'</p><p>'+r.flags.map(f=>'<span class="flag">'+esc(f)+'</span>').join("")+'</p><p class="note">Status: '+esc(r.status)+'</p></div>';
+}
+function renderIncidents(){
+  const saved = loadSaved("fmn_reports");
+  const rows = INCIDENTS.concat(saved);
+  const list = rows.filter(r => (curShelter==="all" || r.shelter===curShelter) && (curSev==="all" || r.sev===curSev));
+  $("#incidentList").innerHTML = list.length ? list.map(r => incidentCard(r, !!r._local)).join("") : "<p>No records match these filters.</p>";
+}
+function bindPills(container, attr, fn){
+  $(container).addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    $$(container+" button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); fn(b.dataset[attr]); renderIncidents();
+  });
+}
+bindPills("#logFilters", "shelter", v => curShelter = v);
+bindPills("#sevFilters", "sev", v => curSev = v);
+
+/* --- CSV --- */
+function downloadCSV(){
+  const rows = INCIDENTS.concat(loadSaved("fmn_reports"));
+  const head = "Date,Shelter,Severity,Violation Type,Location,Description,Flags,Status";
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const csv = [head].concat(rows.map(r => [r.date, r.shelter, r.sev, r.type, r.loc, r.desc, r.flags.join("; "), r.status].map(q).join(","))).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "family-media-network-incidents.csv"; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* --- Dossiers --- */
+function renderDossiers(){
+  $("#dossierPanels").innerHTML = Object.entries(DOSSIERS).map(([k,d],i) =>
+    '<div class="tabpanel'+(i===0?' on':'')+'" data-panel="'+k+'"><h3>'+esc(d.name)+'</h3><p class="note">'+esc(d.sub)+'</p>'
+    +'<h3>Reported Violations &amp; Harm Patterns</h3><ol>'+d.violations.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ol>'
+    +'<h3>Immediate Survivor &amp; Legal Demands</h3><ol>'+d.demands.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ol>'
+    +'<h3>Applicable Legal Protections</h3><ul>'+d.protections.map(p=>'<li><b>'+esc(p[0])+'</b> — '+esc(p[1])+'</li>').join("")+'</ul>'
+    +'<p><button class="btn ghost" onclick="openEmailFor(\''+k+'\')">Draft Official Email for '+esc(d.name)+'</button> <a href="#rights">Read Rights Notice</a></p></div>'
+  ).join("");
+}
+$("#dossierTabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  $$("#dossierTabs button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  $$("#dossierPanels .tabpanel").forEach(p => p.classList.toggle("on", p.dataset.panel === b.dataset.d));
+});
+function openEmailFor(k){
+  const map = {kelly:"The Kelly", andrews:"The Andrews", travellers:"The Travellers Hotel", breaking:"Breaking Ground", brc:"BRC Transitional Shelter (25th Street)"};
+  $("#cSite").value = map[k]; renderRights(); renderEmails();
+  document.getElementById("officials").scrollIntoView({behavior:"smooth"});
+}
+
+/* --- Rights letters --- */
+function renderRights(){
+  $("#rightsPanels").innerHTML = Object.entries(LETTERS).map(([k,l],i) =>
+    '<div class="tabpanel'+(i===0?' on':'')+'" data-panel="'+k+'"><p class="eyebrow">'+esc(l.kicker)+'</p><h3>'+esc(l.title)+'</h3><p>'+esc(l.desc)+'</p><p><i>Resumen en espa\u00f1ol: '+esc(l.es)+'</i></p>'
+    +'<p><button class="btn ghost" data-copy-letter="'+k+'">Copy Notice</button> <button class="btn ghost" onclick="window.print()">Print Sheet</button></p>'
+    +'<div class="letter">'+esc(tokens(l.body))+'</div></div>'
+  ).join("");
+}
+$("#rightsTabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  $$("#rightsTabs button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  $$("#rightsPanels .tabpanel").forEach(p => p.classList.toggle("on", p.dataset.panel === b.dataset.r));
+});
+function showRightsTab(k){
+  $$("#rightsTabs button").forEach(x => x.classList.toggle("on", x.dataset.r === k));
+  $$("#rightsPanels .tabpanel").forEach(p => p.classList.toggle("on", p.dataset.panel === k));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy-letter]"); if(!b) return;
+  copyText(tokens(LETTERS[b.dataset.copyLetter].body), b, "Notice copied.");
+});
+
+/* --- Emails --- */
+function renderEmails(){
+  $("#emailPanels").innerHTML = Object.entries(EMAILS).map(([k,m],i) =>
+    '<div class="tabpanel'+(i===0?' on':'')+'" data-panel="'+k+'"><h3>'+esc(m.title)+'</h3><p class="note">To: '+esc(m.to)+'</p><p><b>Subject:</b> '+esc(tokens(m.subject))+'</p>'
+    +'<p><button class="btn ghost" data-copy-email="'+k+'">Copy Subject &amp; Body</button> <button class="btn ghost" data-mailto-email="'+k+'">Open in Email App</button></p>'
+    +'<div class="letter">'+esc(tokens(m.body))+'</div></div>'
+  ).join("");
+}
+$("#emailTabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  $$("#emailTabs button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  $$("#emailPanels .tabpanel").forEach(p => p.classList.toggle("on", p.dataset.panel === b.dataset.e));
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy-email]"); if(c){ copyText("Subject: "+tokens(EMAILS[c.dataset.copyEmail].subject)+"\n\n"+tokens(EMAILS[c.dataset.copyEmail].body), c, "Email copied."); return; }
+  const m = e.target.closest("[data-mailto-email]"); if(m){
+    const em = EMAILS[m.dataset.mailtoEmail];
+    location.href = "mailto:?subject="+encodeURIComponent(tokens(em.subject))+"&body="+encodeURIComponent(tokens(em.body));
+  }
+});
+function copyText(text, btn, done){
+  const ok = () => { const t = btn.textContent; btn.textContent = done; setTimeout(()=>btn.textContent=t, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(()=>fallbackCopy(text, ok)); }
+  else fallbackCopy(text, ok);
+}
+function fallbackCopy(text, ok){
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); ok(); } catch(e){} document.body.removeChild(ta);
+}
+
+/* --- Customizer --- */
+["cSite","cName","cArea","cLang"].forEach(id => document.getElementById(id).addEventListener("input", () => { renderRights(); renderEmails(); }));
+
+/* --- Report form --- */
+let fSev = "Critical";
+$("#fSev").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  $$("#fSev button").forEach(x => x.classList.remove("on")); b.classList.add("on"); fSev = b.dataset.v;
+});
+$("#reportForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = {shelter: $("#fSite").value, sev: fSev, type: $("#fCat").value, date: $("#fDate").value || todayISO(),
+    loc: $("#fArea").value.trim() || "Not specified", desc: $("#fAccount").value.trim(),
+    flags: $$(".flag:checked").map(c => c.value),
+    status: ($("#fCase").value.trim() ? "311 / DHS case " + $("#fCase").value.trim() + " noted. " : "") + "Saved on this device only — not sent anywhere. Share it with a legal advocate yourself.", _local: true};
+  const arr = loadSaved("fmn_reports"); arr.unshift(r); saveLocal("fmn_reports", arr);
+  renderIncidents();
+  $("#reportMsg").textContent = "Saved on this device only. It now appears in the log above. It was not sent to anyone.";
+  e.target.reset(); $("#fDate").value = todayISO();
+});
+
+/* --- Pledge form --- */
+let pAmt = 100;
+$("#pAmounts").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  $$("#pAmounts button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  pAmt = parseInt(b.dataset.a, 10); $("#pAmount").value = pAmt;
+});
+$("#pAmount").addEventListener("input", e => { pAmt = parseInt(e.target.value, 10) || 0; });
+$("#pledgeForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#pName").value.trim() || "Community Member (Anonymous)";
+  const focus = $("#pFocus").value;
+  const note = $("#pNote").value.trim();
+  const d = document.createElement("div"); d.className = "card";
+  d.innerHTML = "<b>"+esc(name)+"</b> · "+esc(focus)+(note ? " · &ldquo;"+esc(note)+"&rdquo;" : "")+" · "+todayISO()+" · <b>+$"+pAmt.toLocaleString()+"</b> <i>(recorded on this device only)</i>";
+  $("#pledgeList").prepend(d);
+  const arr = loadSaved("fmn_pledges"); arr.unshift({name, focus, note, amount: pAmt, date: todayISO()}); saveLocal("fmn_pledges", arr);
+  $("#pledgeMsg").textContent = "Pledge recorded on this device only. No money was collected — connect a payment method to take real donations.";
+  e.target.reset(); $("#pAmount").value = 100; pAmt = 100;
+});
+
+/* --- Map --- */
+const COLORS = {"Physical or Staff Assault":"#dc2626","ADA / Disability Denial":"#2563eb","Retaliation or Threat":"#d97706","Uninhabitable Conditions":"#16a34a"};
+let map, markers = [];
+function initMap(){
+  map = L.map("map").setView([40.76, -73.985], 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  const offsets = [[0,0],[0.004,0.004],[-0.004,-0.004]];
+  const perSite = {};
+  INCIDENTS.forEach(r => {
+    const s = SITES[r.shelter]; const n = (perSite[r.shelter] = (perSite[r.shelter]||0)+1) - 1;
+    const o = offsets[n % 3];
+    const m = L.circleMarker([s.lat+o[0], s.lng+o[1]], {radius: 8, color: COLORS[r.type]||"#333", fillColor: COLORS[r.type]||"#333", fillOpacity: .8, weight: 2})
+      .bindPopup("<b>"+esc(r.shelter)+"</b><br>"+esc(r.type)+"<br>"+esc(r.sev)+" · "+esc(r.date)+"<br>"+esc(r.loc));
+    m._type = r.type; m.addTo(map); markers.push(m);
+  });
+  Object.entries(SITES).forEach(([name,s]) => {
+    L.marker([s.lat, s.lng]).bindPopup("<b>"+esc(name)+"</b><br>"+esc(s.label)).addTo(map);
+  });
+}
+$("#mapFilters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  $$("#mapFilters button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  const layer = b.dataset.layer;
+  markers.forEach(m => { if (layer === "all" || m._type === layer){ m.addTo(map); } else { map.removeLayer(m); } });
+});
+
+/* --- Init --- */
+$("#fDate").value = todayISO();
+renderIncidents(); renderDossiers(); renderRights(); renderEmails(); initMap();
+</script>
+</body>
+</html>
