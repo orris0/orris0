@@ -150,3 +150,61 @@ footer p { margin: 6px 0; }
   section { padding: 18px 16px; margin: 14px 10px; }
   header { padding: 8px 12px 2px; }
 }
+
+/* --- Real estate listings --- */
+.listings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.card {
+  border: 1px solid #e2e2ee;
+  border-radius: 6px;
+  padding: 16px;
+  background: #fbfbfe;
+}
+.card h3 { margin-bottom: 6px; }
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.photo-soon {
+  background: #eef0f4;
+  color: #44445e;
+  text-align: center;
+  padding: 34px 12px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1d1b4b;
+  margin: 8px 0 4px;
+}
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 11px 18px;
+  background: #1d1b4b;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 4px;
+}
+.btn:hover, .btn:focus { background: #4f46a5; }
+.steps { counter-reset: step; padding-left: 0; list-style: none; }
+.steps li { margin: 0 0 10px; padding-left: 34px; position: relative; }
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 24px; height: 24px; line-height: 24px; text-align: center;
+  background: #1d1b4b; color: #fff; border-radius: 50%;
+  font-size: 13px; font-weight: 700;
+}
