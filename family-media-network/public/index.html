@@ -3,28 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Family Media Network – Advocacy for safety and rights in NYC Safe Haven and transitional shelters.">
-  <title>Family Media Network – Shelter Safety & Survivor Support</title>
+  <meta name="description" content="Family Media Network — NYC shelter reports, survivor rights, letters anyone can send, and direct legal-help contacts.">
+  <title>Family Media Network | NYC Shelter Reports &amp; Survivor Rights</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <div class="crisis-banner" role="region" aria-label="Emergency help">
+    <p>If you are in danger right now, call <a href="tel:911">911</a>. For crisis support at any hour, call or text <a href="tel:988">988</a>.</p>
+    <a class="crisis-link" href="oversight/#helplines">Other ways to reach help <span aria-hidden="true">→</span></a>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="logo"><a href="#">Family Media Network</a></h1>
+      <a class="brand" href="#top" aria-label="Family Media Network home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Family Media Network</span>
+      </a>
       <div class="header-actions">
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">ES</button>
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <a class="btn btn-small" href="oversight/#helplines">Get Help</a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
       </div>
-      <nav class="main-nav" id="main-nav">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <ul>
-          <li><a href="#mission" data-i18n="nav-mission">Mission</a></li>
-          <li><a href="#issues" data-i18n="nav-issues">The Issues</a></li>
-          <li><a href="#rights" data-i18n="nav-rights">Know Your Rights</a></li>
-          <li><a href="#action" data-i18n="nav-action">Take Action</a></li>
-          <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
-          <li><a href="#resources" data-i18n="nav-resources">Resources</a></li>
+          <li><a href="#showcase">The residences</a></li>
+          <li><a href="#rights">Know your rights</a></li>
+          <li><a href="#letters">Letters</a></li>
+          <li><a href="#products">The fund</a></li>
+          <li><a href="#contact">Contact</a></li>
           <li><a href="oversight/">Shelter Oversight</a></li>
           <li><a href="products/digital-creator-resume/">Resume Template — $5</a></li>
         </ul>
@@ -33,116 +40,324 @@
   </header>
 
   <main id="main">
-    <!-- Mission -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">New York City · Shelter Oversight and Survivor Support</p>
+        <h1>What happens inside should not stay inside.</h1>
+        <p class="hero-copy">Family Media Network collects accounts of assault, neglect and retaliation reported at The Kelly, The Andrews, The Travellers Hotel and Breaking Ground residences, and gives survivors plain-language rights, letters anyone can send, and direct legal-help contacts.</p>
+        <div class="hero-actions">
+          <a class="btn" href="oversight/#helplines">Get help or refer someone</a>
+          <a class="btn btn-secondary" href="oversight/#log">Read what people reported</a>
+        </div>
+        <ul class="trust-list" aria-label="How this site works">
+          <li>Reports stay on your device until you choose to share them</li>
+          <li>Know Your Rights in plain English</li>
+          <li>Letters you can copy and send today</li>
+          <li>Legal-help contacts you can call directly</li>
+          <li>A standing right of reply for every operator named</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="mission" class="section">
-      <div class="container">
-        <h2 data-i18n="mission-title">Our Mission</h2>
-        <p data-i18n="mission-p1">Family Media Network centers survivors of assaults and abuse in New York City Safe Haven and transitional shelters—especially disabled and undocumented people—seeking safety, help, accountability, and pathways to support.</p>
-        <p class="note" data-i18n="mission-note">This is a community advocacy resource. It is not affiliated with NYC agencies or shelter operators.</p>
+      <div class="container narrow">
+        <p class="section-kicker">Our mission</p>
+        <h2>Why this record exists</h2>
+        <p>Family Media Network centers survivors of assaults and abuse in New York City Safe Haven and transitional shelters—especially disabled and undocumented people—seeking safety, help, accountability, and pathways to support.</p>
+        <p>People leave these buildings with a story and nowhere to put it. A report made at 2am to a shelter desk can disappear into a notebook. A complaint filed with the city can take months to answer, if it answers at all. Meanwhile, the person who was harmed may still be sleeping near the door that did not lock, and another family may be assigned the same room.</p>
+        <p>This site keeps the record in public, names the residence an account is about so patterns can be seen, and links survivors to rights guidance, ready-to-send letters, oversight records, and legal-help contacts.</p>
+        <div class="notice-card">
+          <h3>What this record is — and is not</h3>
+          <p>Accounts published here are allegations made by named or anonymous sources. They are not findings of fact by a court, an agency, or this project, and naming a residence is not a claim that every person who works there is responsible. Every operator named has a standing invitation to respond.</p>
+          <p class="note">This is a community advocacy resource. It is not affiliated with NYC agencies or shelter operators, and it is not legal advice.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Issues -->
-    <section id="issues" class="section alt">
+    <section id="showcase" class="section alt">
       <div class="container">
-        <h2 data-i18n="issues-title">Context on the Shelters</h2>
-        <p class="warning" data-i18n="issues-warning">Public reporting and city data have documented elevated violence and serious incidents in parts of the NYC shelter system, including Safe Havens and BRC-operated sites. Individual experiences vary.</p>
-        <ul>
-          <li>The Kelly Safe Haven</li>
-          <li>The Andrews Safe Haven (Breaking Ground)</li>
-          <li>Traveler’s / Travellers Safe Haven</li>
-          <li>Breaking Ground programs</li>
-          <li>BRC transitional and Safe Haven programs (including 25th Street area)</li>
-        </ul>
+        <p class="section-kicker">The residences</p>
+        <h2>Reports documented by residence</h2>
+        <p class="section-intro">Public reporting and city data have documented elevated violence and serious incidents in parts of the NYC shelter system, including Safe Havens and BRC-operated sites. The summaries below describe allegations in reports documented by this project; they are not proof of what happened. Individual experiences vary.</p>
+
+        <div class="grid grid-2">
+          <article class="card residence-card">
+            <p class="card-label">Safe Haven</p>
+            <h3>The Kelly</h3>
+            <p>Reports describe disability-accommodation failures, retaliation threats after complaints, and unsafe sanitation access.</p>
+            <ul>
+              <li>Wheelchair access and medication refrigeration problems</li>
+              <li>Threatened discharge after documenting hazards</li>
+              <li>The ask: independent accessibility and safety review</li>
+            </ul>
+            <a href="oversight/#log">Read the documented reports →</a>
+          </article>
+
+          <article class="card residence-card">
+            <p class="card-label">Safe Haven</p>
+            <h3>The Andrews</h3>
+            <p>Reports describe security force involving a mobility aid, inaccessible bathing facilities, and pressure to sign forms without interpretation.</p>
+            <ul>
+              <li>Mobility-aid and accessible-shower complaints</li>
+              <li>Language-access failures during transfers</li>
+              <li>The ask: independent review and guaranteed interpretation</li>
+            </ul>
+            <a href="oversight/#log">Read the documented reports →</a>
+          </article>
+
+          <article class="card residence-card">
+            <p class="card-label">Transitional hotel shelter</p>
+            <h3>The Travellers Hotel</h3>
+            <p>Reports describe retaliation and immigration-related threats, habitability hazards, and a staff assault allegation in a stairwell.</p>
+            <ul>
+              <li>Broken locks, mold, heat and maintenance complaints</li>
+              <li>Formal grievances reportedly refused or not logged</li>
+              <li>The ask: a written reporting procedure on every floor</li>
+            </ul>
+            <a href="oversight/#log">Read the documented reports →</a>
+          </article>
+
+          <article class="card residence-card">
+            <p class="card-label">Contracted operator</p>
+            <h3>Breaking Ground residences</h3>
+            <p>Reports describe security force, interpretation gaps, delayed disability accommodations, and weak contractor transparency.</p>
+            <ul>
+              <li>Accommodation requests delayed without clear written answers</li>
+              <li>Paper-only grievance routes and limited public reporting</li>
+              <li>The ask: an independent complaint channel outside the site</li>
+            </ul>
+            <a href="oversight/#log">Read the documented reports →</a>
+          </article>
+
+          <article class="card residence-card">
+            <p class="card-label">Transitional shelter</p>
+            <h3>BRC Transitional Shelter — 25th Street</h3>
+            <p>Reports describe ventilation and standing-water problems, a guard grabbing a bag containing insulin supplies, and grievance and transfer concerns.</p>
+            <ul>
+              <li>Repeated maintenance requests reportedly left unresolved</li>
+              <li>Medical supplies put at risk during screening</li>
+              <li>The ask: ombudsman audit and non-retaliatory placements</li>
+            </ul>
+            <a href="oversight/#log">Read the documented reports →</a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Rights -->
     <section id="rights" class="section">
+      <span id="features" class="anchor-offset" aria-hidden="true"></span>
       <div class="container">
-        <h2 data-i18n="rights-title">Know Your Rights</h2>
-        <p><strong data-i18n="rights-disclaimer">This is not legal advice.</strong> <span data-i18n="rights-consult">Always consult an independent advocate or attorney.</span></p>
-        <ul class="rights-list">
-          <li data-i18n="right1"><strong>Right to shelter</strong> – Generally available in NYC. Immigration status does not bar emergency shelter access.</li>
-          <li data-i18n="right2"><strong>Safety & complaints</strong> – Right to a safe environment and to file complaints without retaliation.</li>
-          <li data-i18n="right3"><strong>Disability accommodations</strong> – Reasonable accommodations must be provided. Request them from staff.</li>
-          <li data-i18n="right4"><strong>Gender identity</strong> – Placement consistent with gender identity is protected.</li>
-          <li data-i18n="right5"><strong>Language access</strong> – Right to interpreters for key interactions.</li>
-        </ul>
+        <p class="section-kicker">Know your rights</p>
+        <h2>Know your rights, in the language people actually speak</h2>
+        <p class="section-intro">You do not need a lawyer to ask for most of this. You need the right words and a copy of what you sent. These are general explanations, not legal advice; an advocate or attorney can confirm what applies to you.</p>
+
+        <div class="grid grid-3">
+          <article class="card feature-card">
+            <h3>You have a right to be safe where you sleep</h3>
+            <p>New York City recognises a right to shelter, and a placement should come with basic safety. Assault, unlocked doors and unlit stairwells are not part of the deal. Ask about a transfer, a written safety plan, and how to complain without giving up your bed.</p>
+          </article>
+          <article class="card feature-card">
+            <h3>Ask for every answer in writing</h3>
+            <p>Ask for a complaint number, the name and title of the person taking it, and the date. Keep a photo or copy. If nothing arrives, you still have a record that you asked.</p>
+          </article>
+          <article class="card feature-card">
+            <h3>Ask to bring someone with you</h3>
+            <p>Ask to bring an advocate, friend, family member or lawyer to a meeting, interview or case conference. If you are told you cannot, ask for that instruction in writing.</p>
+          </article>
+          <article class="card feature-card">
+            <h3>An interpreter and an accommodation are services</h3>
+            <p>Language access and disability accommodation are not favours. Ask for an interpreter, an accessible room, a grab bar, medication refrigeration, or a quieter placement—and ask in writing so the request exists on paper.</p>
+          </article>
+          <article class="card feature-card">
+            <h3>Medical care does not require a police decision today</h3>
+            <p>A sexual-assault forensic exam, treatment and counselling can be arranged without deciding today whether to involve the police. Compensation rules are separate and may have reporting requirements or exceptions, so ask an advocate to explain them.</p>
+          </article>
+          <article class="card feature-card">
+            <h3>Immigration status does not bar emergency shelter</h3>
+            <p>Emergency shelter access does not depend on immigration status. If staff threaten immigration consequences for complaining, write down the exact words, date, time and speaker, and contact a legal advocate.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Action -->
-    <section id="action" class="section alt">
+    <section class="section alt" id="next-steps">
       <div class="container">
-        <h2 data-i18n="action-title">Take Action</h2>
-        <p data-i18n="action-intro">Copy and adapt the email template. Send to City Council members, DHS, and advocates.</p>
-        <div class="card email-card">
-          <h3 data-i18n="email-heading">Sample Email</h3>
+        <p class="section-kicker">Immediate steps</p>
+        <h2>If it just happened: the next few days</h2>
+        <ol class="step-grid">
+          <li class="card"><span>01</span><h3>Get somewhere you can lock a door</h3><p>If you are in danger, call 911. Ask the shelter desk for a different room or safe placement, and note the time, the person you spoke to, and what they said.</p></li>
+          <li class="card"><span>02</span><h3>Get medical care, on your own terms</h3><p>Go to a hospital emergency department as soon as you can. A forensic exam can collect evidence in the first few days, and treatment and evidence collection are separate decisions.</p></li>
+          <li class="card"><span>03</span><h3>Write it down while it is fresh</h3><p>Names, titles, times, exact words, witnesses, and what a camera would have seen. Photograph injuries and damage, save messages, and keep copies somewhere the building cannot reach.</p></li>
+          <li class="card"><span>04</span><h3>Decide the next step on your timeline</h3><p>A city complaint, a letter to an elected official, a lawyer, the police, or none of these yet. An advocate can help you choose and can make the first call.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="letters" class="section">
+      <div class="container">
+        <p class="section-kicker">Letters</p>
+        <h2>Letters you can send today</h2>
+        <p class="section-intro">Copy a template, replace everything in square brackets, keep a copy for yourself, and send it from an address you control. Short, dated and specific gets answered; long and furious gets filed.</p>
+
+        <div class="grid grid-3">
+          <article class="card letter-card"><span>01</span><h3>Complaint to the NYC Department of Homeless Services</h3><p>Conditions, assault, missing staff, retaliation. File it, then keep the complaint number.</p><a href="oversight/#officials">Open related templates →</a></article>
+          <article class="card letter-card"><span>02</span><h3>Letter to your City Council member</h3><p>Council members control the shelter budget and can request records and hold hearings.</p><a href="oversight/#officials">Open related templates →</a></article>
+          <article class="card letter-card"><span>03</span><h3>Request to the NYC Department of Investigation</h3><p>When an internal complaint goes nowhere, DOI can investigate city agencies and contracted providers.</p><a href="oversight/#officials">Open related templates →</a></article>
+          <article class="card letter-card"><span>04</span><h3>Records request under the Freedom of Information Law</h3><p>Ask a city agency narrowly and in writing for its own records, and note the date.</p><a href="oversight/#officials">Open related templates →</a></article>
+          <article class="card letter-card"><span>05</span><h3>Intake email to a legal aid office</h3><p>Legal Aid, Mobilization for Justice, NYLAG, Legal Services NYC and similar offices. One page, facts first.</p><a href="oversight/#helplines">Find legal-help contacts →</a></article>
+          <article class="card letter-card"><span>06</span><h3>Know Your Rights notices</h3><p>Printable notices for disability, immigration, assault, retaliation, grievance and transfer situations.</p><a href="oversight/#rights">Open the notices →</a></article>
+        </div>
+
+        <div class="card email-card" id="action">
+          <h3>Sample email</h3>
+          <p>Copy and adapt this template for City Council members, DHS, and advocates.</p>
           <pre id="email-template">Subject: Urgent: Safety Concerns at NYC Safe Haven / Transitional Shelters
 
 Dear [Official],
 
-I am writing about safety concerns at facilities including The Kelly, The Andrews (Breaking Ground), Traveler’s Safe Haven, and BRC sites. Survivors—especially disabled and undocumented people—need stronger safety measures, accommodations, and accountability.
+I am writing about safety concerns at facilities including The Kelly, The Andrews (Breaking Ground), The Travellers Hotel, and BRC sites. Survivors—especially disabled and undocumented people—need stronger safety measures, accommodations, and accountability.
 
 Please investigate and respond with concrete steps.
 
 Sincerely,
 [Name / Advocate]</pre>
-          <button type="button" class="btn" id="copy-email" data-i18n="copy-btn">Copy email template</button>
+          <button type="button" class="btn" id="copy-email">Copy email template</button>
         </div>
       </div>
     </section>
 
-    <!-- Contact / Form -->
-    <section id="contact" class="section">
+    <section class="section alt" id="complaint-process">
+      <div class="container narrow">
+        <p class="section-kicker">Oversight</p>
+        <h2>How a complaint actually moves</h2>
+        <p>The system can be slow. Knowing the shape of it makes the silence easier to read, and shows you where to push. Timelines vary.</p>
+        <ol class="timeline">
+          <li><strong>Day 0 — You file, and you ask for a number.</strong> Ask for the complaint number, the name and title of the person who took it, and the date.</li>
+          <li><strong>Week 1 to 3 — Acknowledgment, or silence.</strong> If nothing arrives, send the same complaint again, dated, and say it is your second written request.</li>
+          <li><strong>Month 2 to 6 — Review, often internal.</strong> Ask in writing for the log entry for the date and the procedure that was supposed to be followed.</li>
+          <li><strong>Any time — Escalate sideways.</strong> A Council member can request records, DOI can review agencies and contractors, and a records request can pull the paper trail into the open.</li>
+          <li><strong>Ongoing — Or take it to a lawyer.</strong> Housing, benefits, immigration and personal-injury tracks have separate deadlines. Ask an advocate early, even if you are not ready to file.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="products" class="section">
       <div class="container">
-        <h2 data-i18n="contact-title">Contact / Report (Private)</h2>
-        <p data-i18n="contact-intro">Use this form for general questions or to share information safely. For immediate danger call 911. Do not include highly sensitive personal details if you are unsure about privacy.</p>
-        
-        <!-- This form is not connected to a delivery service yet. Wire it to a real endpoint before accepting messages. -->
-        <form class="contact-form card" action="#" method="POST" onsubmit="return false;">
+        <p class="section-kicker">The fund</p>
+        <h2>What survivor support can cover</h2>
+        <p class="section-intro">Small amounts can decide whether someone can pursue a complaint at all: a ride to an exam, a replaced phone, a lock change, or a day of lost work. Online giving is not active on this page yet; the oversight page shows the fund’s current status and browser-only pledge form.</p>
+        <div class="grid grid-3">
+          <article class="card support-card"><p class="tag">Money</p><h3>Getting to the appointment</h3><p>A ride to a forensic exam, court date, benefits interview or apartment viewing, including at night and including the return trip.</p><a href="oversight/#fund">See fund status →</a></article>
+          <article class="card support-card"><p class="tag">Money</p><h3>A phone that is yours</h3><p>A replaced handset or prepaid line so evidence is not lost and a caseworker, lawyer or court can still reach you.</p><a href="oversight/#fund">See fund status →</a></article>
+          <article class="card support-card"><p class="tag">Money</p><h3>Lock, storage, documents</h3><p>A lock and document case, replacement ID and birth certificates, or storage when belongings keep disappearing.</p><a href="oversight/#fund">See fund status →</a></article>
+          <article class="card support-card"><p class="tag">Skills</p><h3>Lawyers and advocates who answer</h3><p>Attorneys, paralegals and trained advocates willing to read a draft letter or sit with someone at a hearing.</p><a href="mailto:bakerorris0@gmail.com?subject=Offer%20legal%20or%20advocacy%20time">Offer your time →</a></article>
+          <article class="card support-card"><p class="tag">Time</p><h3>Records and documentation</h3><p>Volunteers who file records requests, chase acknowledgements, read incident logs and help people write accounts in their own words.</p><a href="mailto:bakerorris0@gmail.com?subject=Volunteer%20for%20records%20and%20documentation">Volunteer →</a></article>
+          <article class="card support-card"><p class="tag">Public</p><h3>Pressure where it counts</h3><p>Showing up to a council hearing, sending one letter a month to a district office, or asking a candidate a question in public.</p><a href="mailto:bakerorris0@gmail.com?subject=Join%20the%20Family%20Media%20Network%20list">Join the list →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="container narrow">
+        <p class="section-kicker">Questions</p>
+        <h2>Questions people actually ask</h2>
+        <div class="faq-list">
+          <details><summary>Is this site a law firm or a city agency?</summary><p>No. Family Media Network is an independent documentation and referral project. Nothing here is legal advice or a finding of fact.</p></details>
+          <details><summary>Are you saying these shelters are guilty of something?</summary><p>Accounts here are allegations, not court findings. They deserve a record and an answer, and every operator named has a standing invitation to respond.</p></details>
+          <details><summary>Will you publish my story without asking me?</summary><p>An account should only be published with written permission, with anonymous or initials-only options. The current report form is browser-only and does not send your account to anyone.</p></details>
+          <details><summary>I am undocumented. Can I still ask for help?</summary><p>Yes. Many city and victim services do not require citizenship, and some immigration routes exist for survivors of crime and abuse. Do not put sensitive details into the inactive form on this page; use the legal-help contacts instead.</p></details>
+          <details><summary>Can I be moved out of the shelter for complaining?</summary><p>Retaliation for complaining is not a lawful reason to move or discharge you, but it can happen under another stated reason. Keep notices, complaint dates and transfer dates, and send copies to an advocate.</p></details>
+          <details><summary>Do I have to report to the police to get medical care?</summary><p>No. A forensic exam, treatment and counselling can happen without a police report. Compensation rules are separate, so ask an advocate about reporting requirements and exceptions.</p></details>
+          <details><summary>Where does money given to the fund go?</summary><p>Online giving is not active on this page yet, so this page is not collecting donations. The oversight page labels its published fund figures and explains that pledges there stay in the visitor’s browser.</p></details>
+          <details><summary>What if I work at one of these residences?</summary><p>Staff accounts matter too. Do not send anything from a work device or work email, and do not take documents you are not entitled to have. Use a legal advocate or oversight body for sensitive disclosures.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container narrow">
+        <p class="section-kicker">Contact</p>
+        <h2>Get help, refer someone, or add your account</h2>
+        <p>If you are in immediate danger, call 911 first. For legal help, ombudsman contacts and crisis support, use the direct contacts on the oversight page.</p>
+        <div class="hero-actions">
+          <a class="btn" href="oversight/#helplines">Get help now</a>
+          <a class="btn btn-secondary dark-outline" href="oversight/#report">Document an account on your device</a>
+        </div>
+
+        <form class="contact-form card" action="#" method="POST" onsubmit="return false;" aria-describedby="form-status">
+          <p class="form-alert" id="form-status"><strong>This intake form is not active yet.</strong> It cannot send or store messages, so do not enter sensitive details here. Use the helplines above for help now.</p>
           <label>
-            <span data-i18n="label-name">Name or alias (optional)</span>
-            <input type="text" name="name" placeholder="Optional">
+            <span>What brings you here?</span>
+            <select name="purpose" disabled>
+              <option>Choose one</option>
+              <option>I need help for myself</option>
+              <option>I am helping a family member or friend</option>
+              <option>I want to add an account</option>
+              <option>I am a lawyer or advocate offering time</option>
+              <option>I want to give to the fund</option>
+              <option>I represent a residence named on this site</option>
+              <option>I am a journalist or researcher</option>
+            </select>
           </label>
           <label>
-            <span data-i18n="label-email">Email (optional)</span>
-            <input type="email" name="email" placeholder="Optional – for reply only">
+            <span>Name or initials</span>
+            <input type="text" name="name" placeholder="Form not active yet" disabled>
           </label>
           <label>
-            <span data-i18n="label-message">Message</span>
-            <textarea name="message" rows="5" required placeholder="Your message..."></textarea>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="Form not active yet" disabled>
           </label>
-          <button type="submit" class="btn" data-i18n="submit-btn">Send message</button>
-          <p class="form-note" data-i18n="form-note">This form isn't active yet — messages can't be sent from here right now. For immediate danger call 911.</p>
+          <label>
+            <span>What happened, or what do you need?</span>
+            <textarea name="message" rows="5" placeholder="Do not enter sensitive details here yet." disabled></textarea>
+          </label>
+          <button type="submit" class="btn" disabled>Form not active yet</button>
         </form>
       </div>
     </section>
 
-    <!-- Resources -->
     <section id="resources" class="section alt">
       <div class="container">
-        <h2 data-i18n="resources-title">Resources & Learn</h2>
-        <ul>
-          <li><a href="https://github.com/orris0/Creating-a-website" target="_blank" rel="noopener">Creating a Website</a></li>
-          <li><a href="https://github.com/orris0/orris0" target="_blank" rel="noopener">Practical HTML5 Projects</a></li>
-          <li><a href="https://github.com/orris0/jquery-novice-to-ninja" target="_blank" rel="noopener">jQuery Novice to Ninja</a></li>
-          <li><a href="https://github.com/orris0/css-secrets" target="_blank" rel="noopener">CSS Secrets</a></li>
-          <li><a href="https://github.com/orris0/academicpages.github.io" target="_blank" rel="noopener">Academic Pages template</a></li>
-        </ul>
-        <p data-i18n="hotlines">Hotlines: Coalition for the Homeless • Legal Aid • Sanctuary for Families • 800-621-HOPE • 911</p>
+        <p class="section-kicker">Open build notes</p>
+        <h2>Resources &amp; learn</h2>
+        <p class="section-intro">This site is built in the open. These repositories hold code, templates and reference material behind it.</p>
+        <div class="grid grid-3 resource-grid">
+          <article class="card"><h3><a href="https://github.com/orris0/academicpages.github.io" target="_blank" rel="noopener">academicpages.github.io</a></h3><p>Reference site structure and long-form documentation layout.</p></article>
+          <article class="card"><h3><a href="https://github.com/orris0/Creating-a-website" target="_blank" rel="noopener">Creating-a-website</a></h3><p>Notes on building and publishing a static site.</p></article>
+          <article class="card"><h3><a href="https://github.com/orris0/orris0" target="_blank" rel="noopener">orris0</a></h3><p>Practical HTML5 project exercises and the Family Media Network site code.</p></article>
+          <article class="card"><h3><a href="https://github.com/orris0/jquery-novice-to-ninja" target="_blank" rel="noopener">jquery-novice-to-ninja</a></h3><p>jQuery Novice to Ninja exercise files.</p></article>
+          <article class="card"><h3><a href="https://github.com/orris0/css-secrets" target="_blank" rel="noopener">css-secrets</a></h3><p>CSS Secrets exercise files.</p></article>
+          <article class="card"><h3>Hotlines</h3><p>Coalition for the Homeless • Legal Aid • Sanctuary for Families • 800-621-HOPE • 911</p><a href="oversight/#helplines">See all helplines →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="container narrow">
+        <h2>A complaint that is written down is harder to lose.</h2>
+        <p>Read the documented reports, send one letter to one official, or use a direct legal-help contact. Each step makes what happens in these buildings harder to ignore.</p>
+        <a class="btn" href="oversight/#helplines">Get help or add your account</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Family Media Network • For survivors, by the community</p>
-      <p class="small">Not affiliated with NYC agencies. Informational only.</p>
+      <p><strong>Family Media Network</strong></p>
+      <p>An independent record of what residents report inside New York City shelters, with rights guidance, letters anyone can send, and direct legal-help contacts. Accounts are allegations, not findings of fact.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#top">Home</a>
+        <a href="#showcase">The residences</a>
+        <a href="#rights">Know your rights</a>
+        <a href="#letters">Letters</a>
+        <a href="#products">The fund</a>
+        <a href="oversight/#helplines">Get help</a>
+      </nav>
+      <p class="small">Not affiliated with NYC agencies. Informational only. © 2026 Family Media Network</p>
     </div>
   </footer>
 
+  <a class="sticky-help" href="oversight/#helplines">Get Help</a>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
