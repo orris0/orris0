@@ -1,0 +1,18 @@
+# Dependencies and local tooling
+node_modules/
+.vercel/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data must never be committed
+uploads/
+*.log
+logs/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
