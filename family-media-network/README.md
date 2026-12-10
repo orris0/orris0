@@ -16,6 +16,7 @@ The Express app in this folder is also kept runnable on its own for local develo
 family-media-network/
 ├── api/                  # Serverless entry point for this folder's Express app
 ├── data/                 # Public, verified structured data only
+├── db/                   # Membership SQL schemas; not yet applied live
 ├── docs/                 # Architecture, deployment, safety, and release guidance
 ├── public/               # Production web pages and static assets
 │   ├── assets/
@@ -23,6 +24,8 @@ family-media-network/
 │   │   ├── images/
 │   │   └── js/
 │   ├── know-your-rights/
+│   ├── media-vault/      # Locked preview; sign-in not connected
+│   ├── membership/       # Public tiers page; checkout disabled
 │   ├── oversight/
 │   ├── products/
 │   └── registries/
@@ -71,6 +74,8 @@ These limits are intentional and must stay visible in public copy until the unde
 - The home-page intake form is not active and does not send or store messages.
 - The oversight report form saves only in the visitor's browser.
 - Online giving is not active until a real payment link replaces every placeholder and a small test payment passes.
+- Membership checkout and family-code verification on `/membership/` are disabled until Stripe activation, the $10/month Payment Link, the Supabase backend, and paid/family tests are confirmed (see `docs/MEMBERSHIP.md`).
+- `/media-vault/` is a locked preview only; sign-in is not connected and no member-only content is published there.
 - Uploads handled by the root `/api/report` route do not persist on Vercel serverless storage.
 - Survivor reports, personal contact details, evidence files, and other sensitive records must never be committed to this repository.
 
@@ -80,5 +85,6 @@ These limits are intentional and must stay visible in public copy until the unde
 - [Deployment](docs/DEPLOYMENT.md)
 - [Content and safety](docs/CONTENT_AND_SAFETY.md)
 - [Production checklist](docs/PRODUCTION_CHECKLIST.md)
+- [Membership status and launch plan](docs/MEMBERSHIP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)

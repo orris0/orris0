@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Integrated the membership buildout pack: public `/membership/` tiers page with checkout and family-code verification disabled, locked `/media-vault/` preview with no member content, membership SQL schemas under `db/`, an unwired Stripe webhook handler under `src/services/`, membership launch documentation, and honesty checks in the production checker and tests. No payments, sign-in, or gated access are active.
+
 - Added a professional production structure with architecture, deployment, content-safety, and release documentation.
 - Added environment and ignore-file guardrails.
 - Added automated production-structure checks and tests.

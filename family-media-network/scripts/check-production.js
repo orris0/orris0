@@ -77,7 +77,13 @@ function checkProduction(root, structureOnly = false) {
       'public/registries/the-andrews.html',
       'public/registries/the-travellers-hotel.html',
       'public/registries/breaking-ground.html',
-      'public/registries/brc-25th-street.html'
+      'public/registries/brc-25th-street.html',
+      'public/membership/index.html',
+      'public/media-vault/index.html',
+      'docs/MEMBERSHIP.md',
+      'db/database-schema.sql',
+      'db/supabase-auth-schema.sql',
+      'src/services/stripe-webhook-handler.js'
     ];
 
     for (const relativePath of requiredProductionFiles) {
@@ -111,7 +117,9 @@ function checkProduction(root, structureOnly = false) {
   const publicPagesToCheck = [
     'public/index.html',
     'public/oversight/index.html',
-    'public/know-your-rights/index.html'
+    'public/know-your-rights/index.html',
+    'public/membership/index.html',
+    'public/media-vault/index.html'
   ];
   const forbiddenClaims = [
     'confidential intake',
@@ -127,6 +135,37 @@ function checkProduction(root, structureOnly = false) {
       if (content.includes(claim.toLowerCase())) {
         errors.push(`${relativePath} contains a forbidden or placeholder claim: ${claim}`);
       }
+    }
+  }
+
+  // Membership must stay honest until Stripe/Supabase/Facebook launch
+  // steps and tests pass: checkout disabled, family-code form disabled,
+  // and the vault clearly a locked preview with no member content.
+  const membershipPage = 'public/membership/index.html';
+  if (exists(root, membershipPage)) {
+    const content = readText(root, membershipPage);
+    if (!content.includes('paid checkout is not open yet')) {
+      errors.push(`${membershipPage} must state that paid checkout is not open yet`);
+    }
+    if (!content.includes('id="exclusive-button"') || !content.includes('aria-disabled="true"')) {
+      errors.push(`${membershipPage} checkout button must remain disabled until launch tests pass`);
+    }
+    if (/data-stripe-link="https:/.test(content)) {
+      errors.push(`${membershipPage} must not carry a live Stripe link before the test payment passes`);
+    }
+    if (!/id="family-code"[^>]*disabled/.test(content)) {
+      errors.push(`${membershipPage} family-code input must remain disabled until verification is connected`);
+    }
+  }
+
+  const vaultPage = 'public/media-vault/index.html';
+  if (exists(root, vaultPage)) {
+    const content = readText(root, vaultPage);
+    if (!content.includes('sign-in is not connected yet')) {
+      errors.push(`${vaultPage} must state that sign-in is not connected yet`);
+    }
+    if (!content.includes('no member content is published')) {
+      errors.push(`${vaultPage} must state that no member content is published there`);
     }
   }
 

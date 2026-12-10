@@ -1,0 +1,115 @@
+# Membership — tiered access status and launch plan
+
+Integrated 2026-12-10 from the Family Media Network buildout pack
+(prepared 2026-12-09). This document records what is live, what is only
+code in the repository, and what still needs account-level setup before
+anyone can join or pay.
+
+## What is live now
+
+- `/membership/` — public membership landing page. It explains the three
+  tiers (Main Group free; Exclusive $10/month when checkout opens;
+  Family & Advocates free verified). Paid checkout is **disabled** and
+  the family invite-code form is **disabled**. Preview likes, comments,
+  shares, and uploads work on the page only; nothing is saved, sent, or
+  published.
+- `/media-vault/` — locked preview of the planned Media Vault &
+  Trackers. Sign-in is **not connected** and no member-only content is
+  published on the page. It is marked `noindex`.
+- Emergency help, helplines, rights information, public reports, and
+  public letters stay free on the public hub. Membership does not buy
+  legal advice, a private intake service, or emergency help.
+
+## What is in the repository but not connected
+
+- `db/database-schema.sql` — PostgreSQL schema for members, plans,
+  subscriptions, hashed family invites/redemptions, access grants,
+  Facebook group memberships, webhook events, automation tasks, and
+  audit history. The Exclusive plan seed is 1000 cents/month and stays
+  inactive until Stripe IDs exist. Family invite codes are stored only
+  as hashes, never as raw codes.
+- `db/supabase-auth-schema.sql` — Supabase Auth layer: `profiles` with
+  `access_tier` (`free`, `paid_subscriber`, `family_vip`),
+  `media_items`, and row-level security. Run after
+  `db/database-schema.sql` in the same database.
+- `src/services/stripe-webhook-handler.js` — Express-style Stripe
+  webhook handler with signature verification, webhook idempotency,
+  member/subscription/profile updates, and manual Facebook
+  approval/removal task creation. It is **not wired to a route** and
+  the `stripe` / `@supabase/supabase-js` packages are not installed
+  yet; clients are injected so the logic can be unit-tested.
+- `.env.example` — names only, no values, for the planned Stripe and
+  Supabase configuration.
+
+Neither SQL file has been run against a live database, and the webhook
+handler has not been deployed or live-tested.
+
+## Operating rules that must not change
+
+- Facebook Group approval/removal is **manual**. Meta removed the
+  relevant Groups API access in 2024 and LaunchPass does not connect
+  to Facebook Groups. Automation records the member and creates an
+  admin task; an admin matches the checkout email or family code in
+  the screening answer and approves or removes by hand.
+- A failed payment (`invoice.payment_failed`) marks the subscription
+  `past_due` and starts a grace/payment-issue process. It does not
+  instantly cancel access. Cancel-at-period-end keeps access through
+  the paid period.
+- Welcome emails must not contain passwords or unprotected secret
+  links.
+- Member-only content must be enforced by Supabase row-level security
+  and private storage. An unlisted static URL is not access control,
+  and a website redirect is only user experience.
+- Never commit secrets, member lists, raw family codes, or private
+  media to this repository.
+
+## Environment variables (names only)
+
+Server-only, set in the deployment provider — never in the repo:
+
+```text
+STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
+```
+
+Browser-safe only after Supabase RLS is applied and tested:
+
+```text
+SUPABASE_ANON_KEY
+```
+
+Public configuration, added only after the test payment passes:
+
+```text
+STRIPE_PAYMENT_LINK
+```
+
+## Launch checklist (account steps still required)
+
+1. Confirm Stripe is activated for live payments in the Stripe
+   dashboard.
+2. Create the recurring $10/month product/price and Payment Link;
+   require the buyer's email at checkout.
+3. Create the Supabase project; apply `db/database-schema.sql`, then
+   `db/supabase-auth-schema.sql`.
+4. Install `stripe` and `@supabase/supabase-js`; wire
+   `src/services/stripe-webhook-handler.js` behind a raw-body route
+   (for example `POST /api/stripe/webhook`) with server-only secrets
+   in the deployment environment.
+5. Build the family-code verification endpoint against hashed codes
+   with rate limits; only then enable the family-code form.
+6. Confirm/create the private Exclusive Facebook group, its screening
+   questions (exact checkout email; family code/member ID;
+   no-redistribution agreement), and rules.
+7. Put the tested Payment Link on `/membership/` and enable checkout.
+8. Run the test matrix before announcing: new paid checkout, duplicate
+   webhook delivery, screening-email mismatch held for review, family
+   invite redeemed once (second use rejected), renewal paid, payment
+   failed with grace process, cancel at period end, subscription
+   deleted with Facebook removal task, banned member rejoin declined.
+9. Announce in the Main Group only after every test passes.
+
+Until step 8 passes, the public copy must keep saying checkout is not
+open and the vault is a locked preview.

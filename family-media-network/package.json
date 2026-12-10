@@ -33,11 +33,11 @@
         "url": "https://github.com/orris0/orris0.git"
     },
     "scripts": {
-        "check": "node --check server.js && node --check api/index.js && node --check scripts/check-production.js",
+        "check": "node --check server.js && node --check api/index.js && node --check scripts/check-production.js && node --check src/services/stripe-webhook-handler.js",
         "dev": "nodemon server.js",
         "start": "node server.js",
         "test": "node --test tests/*.test.js",
         "verify": "npm run check && npm test && node scripts/check-production.js"
     },
-    "version": "1.1.0"
+    "version": "1.2.0"
 }
