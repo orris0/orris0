@@ -10,7 +10,7 @@ const {
   createStripeWebhookHandler,
   handleStripeEvent,
   normalizeEmail,
-  subscriptionAccessTier
+  qualifiesForLifetimeAccess
 } = require('../src/services/stripe-webhook-handler');
 
 // Minimal Supabase query-builder mock. Records every call so tests can
@@ -59,19 +59,6 @@ function mockSupabase({ existingWebhook = null } = {}) {
 }
 
 const mockStripe = {
-  subscriptions: {
-    async retrieve(id) {
-      return {
-        id,
-        customer: 'cus_1',
-        status: 'active',
-        current_period_start: 1796000000,
-        current_period_end: 1798600000,
-        cancel_at_period_end: false,
-        canceled_at: null
-      };
-    }
-  },
   customers: {
     async retrieve() { return { email: 'Member@Example.com' }; }
   },
@@ -80,17 +67,15 @@ const mockStripe = {
   }
 };
 
-test('email normalization and access-tier mapping', () => {
+test('email normalization and lifetime-donation minimum', () => {
   assert.equal(normalizeEmail('  Member@Example.COM '), 'member@example.com');
-  assert.equal(subscriptionAccessTier('active'), 'paid_subscriber');
-  assert.equal(subscriptionAccessTier('trialing'), 'paid_subscriber');
-  // Past due keeps access during the grace process.
-  assert.equal(subscriptionAccessTier('past_due'), 'paid_subscriber');
-  assert.equal(subscriptionAccessTier('canceled'), 'free');
-  assert.equal(subscriptionAccessTier('unpaid'), 'free');
+  assert.equal(qualifiesForLifetimeAccess({ payment_status: 'paid', currency: 'usd', amount_total: 1000 }), true);
+  assert.equal(qualifiesForLifetimeAccess({ payment_status: 'paid', currency: 'usd', amount_total: 2500 }), true);
+  assert.equal(qualifiesForLifetimeAccess({ payment_status: 'paid', currency: 'usd', amount_total: 999 }), false);
+  assert.equal(qualifiesForLifetimeAccess({ payment_status: 'unpaid', currency: 'usd', amount_total: 1000 }), false);
 });
 
-test('checkout completion records the member and queues manual Facebook approval', async () => {
+test('$10-or-more checkout grants lifetime access and queues manual Facebook approval', async () => {
   const supabase = mockSupabase();
   const result = await handleStripeEvent({
     stripe: mockStripe,
@@ -98,62 +83,38 @@ test('checkout completion records the member and queues manual Facebook approval
     event: {
       id: 'evt_1',
       type: 'checkout.session.completed',
-      data: { object: { id: 'cs_1', customer_details: { email: 'Member@Example.com' }, subscription: 'sub_1' } }
+      data: { object: { id: 'cs_1', customer: 'cus_1', payment_intent: 'pi_1', payment_status: 'paid', currency: 'usd', amount_total: 1500, customer_details: { email: 'Member@Example.com' } } }
     }
   });
-  assert.equal(result.handled, true);
-  const memberUpsert = supabase.calls.find((c) => c.table === 'members' && c.op === 'upsert');
-  assert.equal(memberUpsert.payload.tier, 'exclusive');
+  assert.equal(result.accessGranted, true);
+  const donation = supabase.calls.find((c) => c.table === 'donations' && c.op === 'upsert');
+  assert.equal(donation.payload.amount_cents, 1500);
   const profileUpdate = supabase.calls.find((c) => c.table === 'profiles' && c.op === 'update');
-  assert.equal(profileUpdate.payload.access_tier, 'paid_subscriber');
+  assert.equal(profileUpdate.payload.access_tier, 'lifetime_member');
+  assert.equal(profileUpdate.payload.access_expires_at, null);
   const task = supabase.calls.find((c) => c.table === 'automation_tasks' && c.op === 'insert');
   assert.equal(task.payload.kind, 'approve_facebook_member');
 });
 
-test('failed payment starts the grace process instead of canceling access', async () => {
+test('below-minimum checkout grants no access and goes to manual review', async () => {
   const supabase = mockSupabase();
-  await handleStripeEvent({
-    stripe: mockStripe,
-    supabase,
-    event: {
-      id: 'evt_2',
-      type: 'invoice.payment_failed',
-      data: { object: { customer: 'cus_1', customer_email: null } }
-    }
+  const result = await handleStripeEvent({
+    stripe: mockStripe, supabase,
+    event: { id: 'evt_2', type: 'checkout.session.completed',
+      data: { object: { id: 'cs_2', payment_status: 'paid', currency: 'usd', amount_total: 500, customer_details: { email: 'Member@Example.com' } } } }
   });
-  const memberUpsert = supabase.calls.find((c) => c.table === 'members' && c.op === 'upsert');
-  assert.equal(memberUpsert.payload.tier, 'exclusive');
-  assert.equal(memberUpsert.payload.status, 'active');
-  assert.ok(!supabase.calls.some((c) => c.table === 'profiles' && c.payload.access_tier === 'free'));
-  const task = supabase.calls.find((c) => c.table === 'automation_tasks' && c.op === 'insert');
-  assert.equal(task.payload.kind, 'send_payment_issue_email');
+  assert.equal(result.accessGranted, false);
+  assert.ok(!supabase.calls.some((c) => c.table === 'members' || c.table === 'donations' || c.table === 'profiles'));
+  assert.equal(supabase.calls.find((c) => c.table === 'automation_tasks').payload.kind, 'manual_review');
 });
 
-test('subscription deletion downgrades access and queues manual Facebook removal', async () => {
+test('refund creates a manual-review task before any revocation', async () => {
   const supabase = mockSupabase();
-  await handleStripeEvent({
-    stripe: mockStripe,
-    supabase,
-    event: {
-      id: 'evt_3',
-      type: 'customer.subscription.deleted',
-      data: {
-        object: {
-          id: 'sub_1',
-          customer: 'cus_1',
-          status: 'canceled',
-          current_period_start: 1796000000,
-          current_period_end: 1798600000,
-          cancel_at_period_end: false,
-          canceled_at: 1798600000
-        }
-      }
-    }
-  });
-  const profileUpdate = supabase.calls.find((c) => c.table === 'profiles' && c.op === 'update');
-  assert.equal(profileUpdate.payload.access_tier, 'free');
-  const task = supabase.calls.find((c) => c.table === 'automation_tasks' && c.op === 'insert');
-  assert.equal(task.payload.kind, 'remove_facebook_member');
+  await handleStripeEvent({ stripe: mockStripe, supabase,
+    event: { id: 'evt_3', type: 'charge.refunded', data: { object: { id: 'ch_1' } } } });
+  const task = supabase.calls.find((c) => c.table === 'automation_tasks');
+  assert.equal(task.payload.kind, 'manual_review');
+  assert.match(task.payload.instructions, /may revoke lifetime access/);
 });
 
 test('duplicate webhook delivery is acknowledged without reprocessing', async () => {
@@ -191,19 +152,31 @@ test('public membership pages stay honest while launch is blocked', () => {
   assert.match(membership, /Page-only preview/);
   assert.doesNotMatch(membership, /1,248|12 members/);
 
+  assert.match(membership, /one-time donation of \$10 or more/);
+  assert.match(membership, /lifetime access/);
+  assert.match(membership, /No monthly subscription/);
+  const home = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  for (const page of [membership, home]) {
+    assert.doesNotMatch(page, /\$10\/month|Paid monthly|tax-deductible|501\(c\)/);
+  }
+
   const vault = fs.readFileSync(path.join(projectRoot, 'public/media-vault/index.html'), 'utf8');
   assert.match(vault, /sign-in is not connected yet/);
   assert.match(vault, /no member content is published/);
   assert.match(vault, /name="robots" content="noindex, nofollow"/);
   assert.match(vault, /Locked preview/);
   assert.match(vault, /Stripe and Supabase are not connected/);
+  assert.match(vault, /one-time donation of \$10 or more/);
+  assert.doesNotMatch(vault, /\$10\/month/);
 });
 
 test('schemas hash family codes and enforce row-level security', () => {
   const schema = fs.readFileSync(path.join(projectRoot, 'db/database-schema.sql'), 'utf8');
   assert.match(schema, /code_hash TEXT NOT NULL UNIQUE/);
   assert.doesNotMatch(schema, /invite_code TEXT/);
-  assert.match(schema, /'exclusive-monthly'.*1000, 'month', false/);
+  assert.match(schema, /'exclusive-lifetime'.*1000, 'one_time', false/);
+  assert.match(schema, /amount_cents >= 1000/);
+  assert.doesNotMatch(schema, /CREATE TABLE subscriptions/);
 
   const auth = fs.readFileSync(path.join(projectRoot, 'db/supabase-auth-schema.sql'), 'utf8');
   assert.match(auth, /ALTER TABLE profiles ENABLE ROW LEVEL SECURITY/);

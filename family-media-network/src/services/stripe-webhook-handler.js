@@ -23,14 +23,15 @@ function normalizeEmail(email) {
   return String(email || '').trim().toLowerCase();
 }
 
-function toIsoFromUnix(seconds) {
-  return seconds ? new Date(seconds * 1000).toISOString() : null;
-}
+const EXCLUSIVE_MINIMUM_CENTS = 1000;
 
-function subscriptionAccessTier(status) {
-  return ['active', 'trialing', 'past_due'].includes(status)
-    ? 'paid_subscriber'
-    : 'free';
+// Exclusive is a one-time donation of $10 or more for lifetime access,
+// not a subscription. Only a paid USD checkout at or above the minimum
+// qualifies; lifetime access has no expiry date.
+function qualifiesForLifetimeAccess(session) {
+  return session.payment_status === 'paid'
+    && String(session.currency || '').toLowerCase() === 'usd'
+    && Number(session.amount_total) >= EXCLUSIVE_MINIMUM_CENTS;
 }
 
 async function upsertMember(supabase, email, tier, status) {
@@ -66,7 +67,7 @@ async function updateProfileAccess(supabase, email, accessTier, expiresAt) {
     })
     .eq('email_normalized', emailNormalized);
 
-  // A missing profile is not fatal: the member/subscription record is still
+  // A missing profile is not fatal: the member/donation record is still
   // stored, and access can be linked when the person creates an account.
   if (error) throw error;
 }
@@ -82,26 +83,22 @@ async function createAdminTask(supabase, memberId, kind, title, instructions, so
   if (error) throw error;
 }
 
-async function recordSubscription(supabase, member, subscription, checkoutSessionId) {
-  const periodEnd = toIsoFromUnix(subscription.current_period_end);
-  const { error } = await supabase.from('subscriptions').upsert(
+async function recordDonation(supabase, member, session) {
+  const { error } = await supabase.from('donations').upsert(
     {
       member_id: member.id,
       provider: 'stripe',
-      stripe_customer_id: subscription.customer || null,
-      stripe_subscription_id: subscription.id,
-      stripe_checkout_session_id: checkoutSessionId || null,
-      status: subscription.status,
-      current_period_start: toIsoFromUnix(subscription.current_period_start),
-      current_period_end: periodEnd,
-      cancel_at_period_end: Boolean(subscription.cancel_at_period_end),
-      canceled_at: toIsoFromUnix(subscription.canceled_at),
+      stripe_customer_id: session.customer || null,
+      stripe_payment_intent_id: session.payment_intent || null,
+      stripe_checkout_session_id: session.id,
+      amount_cents: Number(session.amount_total),
+      currency: String(session.currency).toLowerCase(),
+      status: 'paid',
       updated_at: new Date().toISOString()
     },
-    { onConflict: 'stripe_subscription_id' }
+    { onConflict: 'stripe_checkout_session_id' }
   );
   if (error) throw error;
-  return periodEnd;
 }
 
 async function handleStripeEvent({ stripe, supabase, event }) {
@@ -110,15 +107,18 @@ async function handleStripeEvent({ stripe, supabase, event }) {
   switch (event.type) {
     case 'checkout.session.completed': {
       const email = object.customer_details?.email || object.customer_email;
-      const member = await upsertMember(supabase, email, 'exclusive', 'active');
-
-      let periodEnd = null;
-      if (object.subscription) {
-        const subscription = await stripe.subscriptions.retrieve(object.subscription);
-        periodEnd = await recordSubscription(supabase, member, subscription, object.id);
+      if (!qualifiesForLifetimeAccess(object)) {
+        await createAdminTask(
+          supabase, null, 'manual_review',
+          'Review non-qualifying Stripe checkout',
+          'Checkout was unpaid, not USD, or below the $10 Exclusive minimum. No lifetime access was granted.',
+          event.id
+        );
+        return { handled: true, accessGranted: false };
       }
-
-      await updateProfileAccess(supabase, email, 'paid_subscriber', periodEnd);
+      const member = await upsertMember(supabase, email, 'exclusive', 'active');
+      await recordDonation(supabase, member, object);
+      await updateProfileAccess(supabase, email, 'lifetime_member', null);
       await createAdminTask(
         supabase,
         member.id,
@@ -127,62 +127,7 @@ async function handleStripeEvent({ stripe, supabase, event }) {
         'Match the Facebook screening email to the Stripe checkout email before approving.',
         event.id
       );
-      return { handled: true, memberId: member.id };
-    }
-
-    case 'customer.subscription.created':
-    case 'customer.subscription.updated':
-    case 'customer.subscription.deleted': {
-      const customer = await stripe.customers.retrieve(object.customer);
-      const email = customer.email;
-      const ended = event.type === 'customer.subscription.deleted';
-      const member = await upsertMember(
-        supabase,
-        email,
-        ended ? 'free' : 'exclusive',
-        ended ? 'lapsed' : 'active'
-      );
-      const periodEnd = await recordSubscription(supabase, member, object, null);
-      await updateProfileAccess(
-        supabase,
-        email,
-        ended ? 'free' : subscriptionAccessTier(object.status),
-        periodEnd
-      );
-
-      if (ended) {
-        await createAdminTask(
-          supabase,
-          member.id,
-          'remove_facebook_member',
-          'Remove lapsed Exclusive Facebook member',
-          'Confirm the paid period has ended, then remove from the Exclusive group and record the decision.',
-          event.id
-        );
-      }
-      return { handled: true, memberId: member.id };
-    }
-
-    case 'invoice.payment_failed': {
-      // Grace process: keep Exclusive access while payment is retried.
-      // Never downgrade access on a single failed invoice.
-      let email = object.customer_email;
-      if (!email && object.customer) {
-        const customer = await stripe.customers.retrieve(object.customer);
-        email = customer.email;
-      }
-      if (email) {
-        const member = await upsertMember(supabase, email, 'exclusive', 'active');
-        await createAdminTask(
-          supabase,
-          member.id,
-          'send_payment_issue_email',
-          'Send Stripe payment-issue email',
-          'Payment failed. Keep grace-period access only if the published policy allows it.',
-          event.id
-        );
-      }
-      return { handled: true };
+      return { handled: true, accessGranted: true, memberId: member.id };
     }
 
     case 'charge.refunded':
@@ -192,7 +137,7 @@ async function handleStripeEvent({ stripe, supabase, event }) {
         null,
         'manual_review',
         event.type === 'charge.refunded' ? 'Review Stripe refund' : 'Review Stripe dispute',
-        'Review the Stripe record before changing Facebook or website access.',
+        'A confirmed refund or chargeback may revoke lifetime access. Review the Stripe record, then revoke the donation/access and remove from the Exclusive group by hand if warranted.',
         event.id
       );
       return { handled: true };
@@ -265,5 +210,6 @@ module.exports = {
   createStripeWebhookHandler,
   handleStripeEvent,
   normalizeEmail,
-  subscriptionAccessTier
+  qualifiesForLifetimeAccess,
+  EXCLUSIVE_MINIMUM_CENTS
 };

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed Exclusive membership pricing (2026-12-11) from $10/month to a one-time donation of $10 or more to support the project for lifetime access when checkout opens. Updated home, membership, Media Vault, READMEs, docs, donation schema, Stripe webhook handler, and tests. Checkout remains disabled; Stripe, Supabase, and the private group are not connected, and no tax-deductible or nonprofit claim is made.
+
 - Combined the Family Media Network Dashboard v3.5 deep-purple glass theme and features into the home page: light/dark toggle, verified site counts (5 shelter sites, 15 oversight records, 3 membership tiers, 9 feed cards), All Feeds/Projects/Resources/Updates filters, live search, section filter and counter, and real project/resource cards. Demo photos, people, member/storage counts and cloud capacity were not published; uploads remain inactive and likes are page-only.
 
 - Made StretchTek Bermuda clearly discoverable from the home page: main/mobile navigation link and a Featured Project card with actual photo directly below the hero, linking to the page and visual guide. Crisis and help prominence unchanged. Corrected hero wording from “collects accounts” to documented accounts and stated forms do not send or store accounts.

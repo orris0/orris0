@@ -11,7 +11,7 @@ surface is not described as live.
 | --- | --- | --- |
 | https://orris0.vercel.app/ | Free public hub: resources, rights, reports, letters, helplines | Live |
 | https://orris0.vercel.app/oversight/ | Shelter oversight dashboard, records, dossiers, letters, helplines | Live; report/pledge forms are browser-only |
-| https://orris0.vercel.app/membership/ | Main Free, Exclusive $10/month, Family & Advocates tiers | Live; checkout and family-code verification disabled |
+| https://orris0.vercel.app/membership/ | Main Free, Exclusive $10-or-more one-time lifetime donation, Family & Advocates tiers | Live; checkout and family-code verification disabled |
 | https://orris0.vercel.app/media-vault/ | Planned member archives and trackers | Locked `noindex` preview; sign-in not connected, no member content |
 | https://www.facebook.com/familymedianetwork | Public Family-media-network & community hub Page | Public contact email saved 2026-12-10; website, action button, About, and cleaned-up bio still pending |
 | https://facebook.com/groups/749574875706084/ | Related HTML5 Event Development & web design public group | Existing related group; prepared fix pack/cover not verified as applied |
@@ -41,7 +41,10 @@ authenticated access, row-level security, and private storage.
 ## Tiers and screening
 
 - **Main Free:** public updates and resources.
-- **Exclusive:** $10/month when checkout opens.
+- **Exclusive:** one-time donation of $10 or more to support the project
+  for lifetime access when checkout opens ($10 minimum, give more if you
+  can; no recurring charge). Lifetime means access while the project and
+  group operate and rules are followed.
 - **Family & Advocates:** free after verification.
 
 Planned private-group screening asks for:
@@ -65,7 +68,7 @@ through Stripe, Supabase, Zapier, Make, or bridge tools.
 
 - `public/membership/` — public tiers and launch-status copy.
 - `public/media-vault/` — locked preview only.
-- `db/database-schema.sql` — members, subscriptions, hashed family
+- `db/database-schema.sql` — members, one-time donations, hashed family
   invites, access grants, Facebook memberships, webhook events, admin
   tasks, and audit history. Not applied live.
 - `db/supabase-auth-schema.sql` — profiles, access tiers, media items, and
@@ -89,8 +92,10 @@ Vercel project still deploys `master`, and the root Express app still serves
 - Accounts are allegations, not findings of fact; operators have a standing
   right of reply.
 - Family invite codes are stored only as hashes.
-- Failed payment starts a grace process; cancel-at-period-end keeps access
-  through the paid period.
+- Exclusive is not a subscription: no renewals or grace period. Access
+  can be removed for rule violations or sharing member-only content, and
+  a refund or chargeback may revoke it. No tax-deductible or nonprofit
+  claim is made unless that status is confirmed with records.
 - Welcome emails contain no passwords or unprotected secret links.
 - Never commit secrets, member lists, raw codes, survivor records, evidence,
   or private media.
@@ -99,14 +104,16 @@ Vercel project still deploys `master`, and the root Express app still serves
 
 1. Finish the Facebook Page website link, Learn More action button, About
    text, cleaned-up bio, and category; verify by readback.
-2. Confirm Stripe live-payment activation and create/test the $10/month
-   Payment Link.
+2. Confirm Stripe live-payment activation and create/test the one-time
+   customer-chooses-amount donation Payment Link with its $10 minimum
+   enforced.
 3. Create Supabase, apply schemas, wire the webhook and family-code
    verification with server-only secrets.
 4. Create/confirm the private Exclusive Members group, screening questions,
    rules, and admin settings.
-5. Pass paid, family, duplicate-webhook, failed-payment, cancellation,
-   expiry, and removal tests before enabling checkout or announcing launch.
+5. Pass $10, above-$10, below-minimum, family, duplicate-webhook, refund/
+   dispute review, and rule-violation removal tests before enabling
+   checkout or announcing launch.
 
 ## Facebook-style website theme
 

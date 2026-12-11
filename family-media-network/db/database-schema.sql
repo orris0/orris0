@@ -17,11 +17,8 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TYPE member_tier AS ENUM ('free', 'exclusive', 'family_advocate');
 CREATE TYPE member_status AS ENUM ('active', 'pending', 'lapsed', 'removed', 'banned');
-CREATE TYPE subscription_status AS ENUM (
-  'incomplete', 'incomplete_expired', 'trialing', 'active',
-  'past_due', 'canceled', 'unpaid', 'paused'
-);
-CREATE TYPE access_source AS ENUM ('subscription', 'family_invite', 'manual', 'complimentary');
+CREATE TYPE donation_status AS ENUM ('paid', 'refunded', 'disputed', 'revoked');
+CREATE TYPE access_source AS ENUM ('donation', 'family_invite', 'manual', 'complimentary');
 CREATE TYPE group_kind AS ENUM ('main', 'exclusive');
 CREATE TYPE group_membership_status AS ENUM ('requested', 'approved', 'removed', 'declined', 'banned');
 CREATE TYPE task_kind AS ENUM (
@@ -54,7 +51,7 @@ CREATE TABLE plans (
   tier member_tier NOT NULL,
   amount_cents INTEGER NOT NULL DEFAULT 0 CHECK (amount_cents >= 0),
   currency TEXT NOT NULL DEFAULT 'usd' CHECK (char_length(currency) = 3),
-  billing_interval TEXT CHECK (billing_interval IN ('month', 'year')),
+  billing_type TEXT CHECK (billing_type IN ('one_time')), -- amount_cents is the minimum for one-time plans
   stripe_product_id TEXT,
   stripe_price_id TEXT UNIQUE,
   stripe_payment_link_url TEXT,
@@ -63,27 +60,26 @@ CREATE TABLE plans (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE subscriptions (
+-- One-time Exclusive donations: $10 minimum, customer may give more.
+-- Lifetime access has no expiry; revoked_at covers rule violations and
+-- confirmed refunds/chargebacks after manual review.
+CREATE TABLE donations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   member_id UUID NOT NULL REFERENCES members(id) ON DELETE RESTRICT,
   plan_id UUID REFERENCES plans(id) ON DELETE RESTRICT,
   provider TEXT NOT NULL DEFAULT 'stripe',
   stripe_customer_id TEXT,
-  stripe_subscription_id TEXT UNIQUE,
+  stripe_payment_intent_id TEXT UNIQUE,
   stripe_checkout_session_id TEXT UNIQUE,
-  status subscription_status NOT NULL,
-  current_period_start TIMESTAMPTZ,
-  current_period_end TIMESTAMPTZ,
-  cancel_at_period_end BOOLEAN NOT NULL DEFAULT false,
-  canceled_at TIMESTAMPTZ,
-  last_payment_at TIMESTAMPTZ,
-  last_payment_failed_at TIMESTAMPTZ,
+  amount_cents INTEGER NOT NULL CHECK (amount_cents >= 1000),
+  currency TEXT NOT NULL DEFAULT 'usd' CHECK (char_length(currency) = 3),
+  status donation_status NOT NULL DEFAULT 'paid',
+  paid_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  refunded_at TIMESTAMPTZ,
+  revoked_at TIMESTAMPTZ,
+  revoke_reason TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  CONSTRAINT subscriptions_period_order CHECK (
-    current_period_start IS NULL OR current_period_end IS NULL
-    OR current_period_end >= current_period_start
-  )
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE family_invites (
@@ -116,7 +112,7 @@ CREATE TABLE access_grants (
   member_id UUID NOT NULL REFERENCES members(id) ON DELETE RESTRICT,
   resource_code TEXT NOT NULL,
   source access_source NOT NULL,
-  subscription_id UUID REFERENCES subscriptions(id) ON DELETE RESTRICT,
+  donation_id UUID REFERENCES donations(id) ON DELETE RESTRICT,
   family_invite_id UUID REFERENCES family_invites(id) ON DELETE RESTRICT,
   granted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   expires_at TIMESTAMPTZ,
@@ -183,8 +179,7 @@ CREATE TABLE audit_log (
 );
 
 CREATE INDEX members_tier_status_idx ON members (tier, status);
-CREATE INDEX subscriptions_member_status_idx ON subscriptions (member_id, status);
-CREATE INDEX subscriptions_period_end_idx ON subscriptions (current_period_end);
+CREATE INDEX donations_member_status_idx ON donations (member_id, status);
 CREATE INDEX access_grants_member_resource_idx ON access_grants (member_id, resource_code);
 CREATE INDEX access_grants_expiry_idx ON access_grants (expires_at) WHERE revoked_at IS NULL;
 CREATE INDEX group_memberships_status_idx ON group_memberships (group_kind, status);
@@ -192,23 +187,24 @@ CREATE INDEX automation_tasks_pending_idx ON automation_tasks (status, due_at, c
 CREATE INDEX webhook_events_unprocessed_idx ON webhook_events (received_at) WHERE processed_at IS NULL;
 CREATE INDEX audit_log_member_created_idx ON audit_log (member_id, created_at DESC);
 
--- Current paid access. A canceled subscription can remain entitled until
--- current_period_end when cancel_at_period_end is true.
+-- Lifetime Exclusive access: a paid one-time donation of at least $10,
+-- not refunded/disputed/revoked, while the member remains active.
 CREATE VIEW active_exclusive_members AS
 SELECT
   m.id AS member_id,
   m.email_normalized,
   m.facebook_name,
-  s.stripe_customer_id,
-  s.stripe_subscription_id,
-  s.status AS subscription_status,
-  s.current_period_end
+  d.stripe_customer_id,
+  d.stripe_payment_intent_id,
+  d.amount_cents,
+  d.status AS donation_status,
+  d.paid_at
 FROM members m
-JOIN subscriptions s ON s.member_id = m.id
+JOIN donations d ON d.member_id = m.id
 WHERE m.status = 'active'
   AND m.tier = 'exclusive'
-  AND s.status IN ('trialing', 'active', 'past_due')
-  AND (s.current_period_end IS NULL OR s.current_period_end > now());
+  AND d.status = 'paid'
+  AND d.revoked_at IS NULL;
 
 CREATE VIEW active_family_advocate_members AS
 SELECT
@@ -241,11 +237,11 @@ LEFT JOIN members m ON m.id = t.member_id
 WHERE t.status IN ('pending', 'in_progress')
 ORDER BY t.due_at NULLS LAST, t.created_at;
 
--- Seed the tier definitions. Exclusive is $10/month; Stripe IDs stay inactive until created.
-INSERT INTO plans (code, name, tier, amount_cents, billing_interval, is_active)
+-- Seed tiers. Exclusive: one-time donation, 1000-cent minimum, lifetime; inactive until Stripe exists.
+INSERT INTO plans (code, name, tier, amount_cents, billing_type, is_active)
 VALUES
   ('main-free', 'Main Group — Free', 'free', 0, NULL, true),
-  ('exclusive-monthly', 'Exclusive — Paid Monthly', 'exclusive', 1000, 'month', false),
+  ('exclusive-lifetime', 'Exclusive — Lifetime Supporter', 'exclusive', 1000, 'one_time', false),
   ('family-advocate-free', 'Family & Advocate — Free', 'family_advocate', 0, NULL, true)
 ON CONFLICT (code) DO NOTHING;
 

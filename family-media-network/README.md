@@ -74,7 +74,7 @@ These limits are intentional and must stay visible in public copy until the unde
 - The home-page intake form is not active and does not send or store messages.
 - The oversight report form saves only in the visitor's browser.
 - Online giving is not active until a real payment link replaces every placeholder and a small test payment passes.
-- Membership checkout and family-code verification on `/membership/` are disabled until Stripe activation, the $10/month Payment Link, the Supabase backend, and paid/family tests are confirmed (see `docs/MEMBERSHIP.md`).
+- Membership checkout and family-code verification on `/membership/` are disabled until Stripe activation, the one-time $10-or-more lifetime-donation Payment Link, the Supabase backend, and paid/family tests are confirmed (see `docs/MEMBERSHIP.md`).
 - `/media-vault/` is a locked preview only; sign-in is not connected and no member-only content is published there.
 - Uploads handled by the root `/api/report` route do not persist on Vercel serverless storage.
 - Survivor reports, personal contact details, evidence files, and other sensitive records must never be committed to this repository.

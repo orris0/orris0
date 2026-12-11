@@ -31,12 +31,12 @@ Full operating map: [Facebook advocacy group and website integration](family-med
 ### Membership tiers
 
 1. **Main Free** — public updates, reports, rights, letters, helplines, and preview material.
-2. **Exclusive — $10/month when checkout opens** — planned private subgroup, media archives, trackers, and member tools.
+2. **Exclusive — one-time donation of $10 or more for lifetime access when checkout opens** ($10 minimum, give more if you can; no recurring charge) — planned private subgroup, media archives, trackers, and member tools.
 3. **Family & Advocates — free verified** — planned verified access for family members and key advocates.
 
-Checkout, family-code verification, and member sign-in remain disabled until Stripe live-payment activation is confirmed, the recurring $10/month Payment Link is created and test-paid, Supabase/member records are connected, the private Facebook group is confirmed, and the paid/family test matrix passes. See [Membership status and launch plan](family-media-network/docs/MEMBERSHIP.md).
+Checkout, family-code verification, and member sign-in remain disabled until Stripe live-payment activation is confirmed, the one-time $10-or-more donation Payment Link is created, its $10 minimum configured, and test-paid, Supabase/member records are connected, the private Facebook group is confirmed, and the paid/family test matrix passes. See [Membership status and launch plan](family-media-network/docs/MEMBERSHIP.md).
 
-Facebook approval and removal stay manual: an admin matches the exact checkout email, member ID, or verification code in the screening answer to an active member record. Family codes are stored only as hashes. A failed payment starts a grace process rather than instantly canceling access, and welcome emails must not contain passwords or unprotected secret links.
+Facebook approval and removal stay manual: an admin matches the exact checkout email, member ID, or verification code in the screening answer to an active member record. Family codes are stored only as hashes. Lifetime means member access while the project and group operate and rules are followed; access can be removed for rule violations or sharing member-only content, and a refund or chargeback may revoke it. Welcome emails must not contain passwords or unprotected secret links.
 
 ### Related projects
 

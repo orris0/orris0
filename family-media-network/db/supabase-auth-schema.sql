@@ -4,7 +4,7 @@
 
 BEGIN;
 
-CREATE TYPE access_tier AS ENUM ('free', 'paid_subscriber', 'family_vip');
+CREATE TYPE access_tier AS ENUM ('free', 'lifetime_member', 'family_vip');
 
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -24,7 +24,7 @@ CREATE TABLE media_items (
   title TEXT NOT NULL,
   description TEXT,
   item_kind TEXT NOT NULL CHECK (item_kind IN ('archive', 'tracker', 'tool', 'letter', 'resource')),
-  required_tier access_tier NOT NULL DEFAULT 'paid_subscriber',
+  required_tier access_tier NOT NULL DEFAULT 'lifetime_member',
   storage_bucket TEXT,
   storage_path TEXT,
   external_url TEXT,
@@ -58,7 +58,7 @@ RETURNS BOOLEAN
 LANGUAGE sql
 STABLE
 AS $$
-  SELECT current_access_tier() IN ('paid_subscriber', 'family_vip')
+  SELECT current_access_tier() IN ('lifetime_member', 'family_vip')
 $$;
 
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
@@ -71,7 +71,8 @@ CREATE POLICY profiles_select_own
   TO authenticated
   USING (id = auth.uid());
 
--- Premium rows are visible only to paid_subscriber/family_vip profiles.
+-- Lifetime access has no expiry (access_expires_at stays NULL for it).
+-- Premium rows are visible only to lifetime_member/family_vip profiles.
 -- Free published resources remain visible to signed-in free users.
 CREATE POLICY media_items_select_by_tier
   ON media_items FOR SELECT
@@ -94,6 +95,6 @@ CREATE INDEX media_items_published_kind_idx ON media_items (is_published, item_k
 COMMIT;
 
 -- Routing rule for the website:
---   paid_subscriber or family_vip -> render Media Vault & Trackers
---   free, expired, or logged out  -> redirect to the public join page
+--   lifetime_member or family_vip -> render Media Vault & Trackers
+--   free or logged out  -> redirect to the public join page
 -- The redirect is user experience only. RLS above is the data protection.
