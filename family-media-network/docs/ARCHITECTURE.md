@@ -34,6 +34,8 @@ The production surface includes:
 - `/oversight/` — shelter-oversight dashboard, records, dossiers, letters, and helplines
 - `/know-your-rights/` — rights information and letter routes
 - `/registries/` — facility registry placeholder pages
+- `/membership/` — public tiers page; checkout and family-code verification disabled
+- `/media-vault/` — locked preview; sign-in not connected and no member content
 - `/products/digital-creator-resume/` — digital product page
 - `/api/bookshelf` — small JSON endpoint from the root Express app
 
@@ -64,3 +66,12 @@ When server code is modularized, use these boundaries:
 - `src/utils/` — small shared helpers with no hidden side effects
 
 Do not create a parallel application beside `server.js`. Refactor the existing entry point in small, verified steps.
+
+
+## Facebook integration boundary
+
+The Facebook Page and related public HTML5 group link people to the free
+public website. The planned private Exclusive Members group is not verified
+as created, and membership backend code is not connected. See
+[FACEBOOK_WEBSITE_INTEGRATION.md](FACEBOOK_WEBSITE_INTEGRATION.md) for the
+verified surface map, manual approval rule, and remaining launch work.

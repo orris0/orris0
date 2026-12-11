@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Aligned the repository README and architecture documentation with the Facebook advocacy group and website integration: verified public Page and HTML5 group links, planned private membership group status, disabled checkout/sign-in, and a dedicated integration map. No production code or routes were moved.
+
 - Integrated the membership buildout pack: public `/membership/` tiers page with checkout and family-code verification disabled, locked `/media-vault/` preview with no member content, membership SQL schemas under `db/`, an unwired Stripe webhook handler under `src/services/`, membership launch documentation, and honesty checks in the production checker and tests. No payments, sign-in, or gated access are active.
 
 - Added a professional production structure with architecture, deployment, content-safety, and release documentation.
@@ -12,3 +14,4 @@
 ## 1.1.0 — 2026-12-09
 
 - Established the production project structure without changing public routes.
+

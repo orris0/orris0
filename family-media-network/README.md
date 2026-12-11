@@ -86,5 +86,7 @@ These limits are intentional and must stay visible in public copy until the unde
 - [Content and safety](docs/CONTENT_AND_SAFETY.md)
 - [Production checklist](docs/PRODUCTION_CHECKLIST.md)
 - [Membership status and launch plan](docs/MEMBERSHIP.md)
+- [Facebook advocacy group and website integration](docs/FACEBOOK_WEBSITE_INTEGRATION.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)
+
