@@ -282,6 +282,28 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
 .install-slot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
 .photo-credit{font-size:.82rem}
 @media(max-width:640px){.hero-scene .real-photo{aspect-ratio:4/3}.fb-post-photo{aspect-ratio:1/1}}
+
+/* Live install visual guide */
+.guide-grid{display:grid;gap:26px;margin-top:36px;align-items:start}
+@media(min-width:960px){.guide-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.guide-photo{position:relative;margin:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.guide-stage{position:relative}.guide-stage>img{display:block;width:100%;height:auto}
+.guide-photo figcaption{padding:13px 18px;color:var(--muted);font-size:.87rem;background:#fff}
+.guide-hotspot{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:var(--fb);color:#fff;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:2}
+.guide-hotspot[aria-pressed="true"]{background:var(--coral);transform:translate(-50%,-50%) scale(1.15)}
+.guide-hotspot:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.guide-cards{display:grid;gap:12px}
+.guide-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left}
+.guide-card.active{border-color:var(--fb);box-shadow:0 10px 28px rgba(24,119,242,.16)}
+.guide-card h3{font-size:1.12rem}.guide-card p{color:var(--muted);margin-top:6px;font-size:.95rem}
+.guide-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fb);color:#fff;font-family:var(--sans);font-size:.9rem;font-weight:900;margin-right:8px;vertical-align:middle}
+.guide-check{margin-top:26px;background:#eef6f4;border:1px solid var(--line);border-radius:20px;padding:22px}
+.guide-check ul{margin:12px 0 0;padding-left:1.2rem;color:var(--muted)}
+.guide-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+.guide-lightbox{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:1rem;background:rgba(0,0,0,.85)}
+.guide-lightbox.open{display:grid}.guide-lightbox figure{margin:0;max-width:min(94vw,720px);color:#fff}
+.guide-lightbox img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px}
+.guide-lightbox figcaption{margin-top:10px;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -298,8 +320,10 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
       <a href="#commercial">Commercial</a>
       <a href="#finishes">Finishes</a>
       <a href="#process">Process</a>
+      <a href="#visual-guide">Visual guide</a>
       <a href="#installs">Installs</a>
       <a href="#faq">FAQ</a>
+      <a href="https://orris0.vercel.app/">Family Media Network home</a>
     </nav>
     <a class="btn btn-primary nav-call" href="tel:+14415161231">Free consultation</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
@@ -310,9 +334,11 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
     <a href="#finishes">Finishes</a>
     <a href="#benefits">Benefits</a>
     <a href="#process">Process</a>
+    <a href="#visual-guide">Visual guide</a>
     <a href="#installs">Installs</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Free consultation</a>
+    <a href="https://orris0.vercel.app/">Family Media Network home</a>
   </nav>
 </header>
 
@@ -350,6 +376,7 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
       <button class="fb-tab" type="button" data-fb-tab="feed" aria-current="page">Feed</button>
       <button class="fb-tab" type="button" data-fb-tab="residential">Services</button>
       <button class="fb-tab" type="button" data-fb-tab="finishes">Finish Studio</button>
+      <button class="fb-tab" type="button" data-fb-tab="visual-guide">Visual Guide</button>
       <button class="fb-tab" type="button" data-fb-tab="installs">Installs</button>
       <button class="fb-tab" type="button" data-fb-tab="faq">FAQ</button>
       <button class="fb-tab" type="button" data-fb-tab="contact">Contact</button>
@@ -576,6 +603,51 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
     </div>
   </section>
 
+
+  <!-- LIVE INSTALL VISUAL GUIDE -->
+  <section id="visual-guide">
+    <div class="wrap reveal">
+      <span class="eyebrow">Visual guide</span>
+      <h2>Live Install — Visual Guide</h2>
+      <p class="lede">Tap a numbered marker to see what to look for in this ceiling. This is an actual StretchTek Instagram video still from <a href="https://www.instagram.com/stretchtekbermuda/" target="_blank" rel="noopener">@stretchtekbermuda</a>. Its caption was not available, so no date, location, installer, timeline, or before photo is claimed here, and it is not labelled a verified completed install.</p>
+      <div class="guide-grid">
+        <figure class="guide-photo"><div class="guide-stage">
+          <img data-img="white-ceiling-video-still.jpg" alt="Actual StretchTek Instagram video still showing a smooth bright white ceiling, a round ceiling light, window reflections and clean wall edges" width="798" height="852" loading="lazy">
+          <button class="guide-hotspot" type="button" style="left:28%;top:17%" data-guide="1" aria-pressed="true" aria-label="Feature 1: smooth suspended ceiling">1</button>
+          <button class="guide-hotspot" type="button" style="left:48%;top:40%" data-guide="2" aria-pressed="false" aria-label="Feature 2: ceiling light">2</button>
+          <button class="guide-hotspot" type="button" style="left:88%;top:24%" data-guide="3" aria-pressed="false" aria-label="Feature 3: daylight reflection">3</button>
+          <button class="guide-hotspot" type="button" style="left:13%;top:52%" data-guide="4" aria-pressed="false" aria-label="Feature 4: clean perimeter edges">4</button>
+          <button class="guide-hotspot" type="button" style="left:72%;top:72%" data-guide="5" aria-pressed="false" aria-label="Feature 5: windows and daylight">5</button></div>
+          <figcaption>Actual Instagram video still. Source: @stretchtekbermuda. <button class="btn btn-outline" id="guideZoom" type="button" style="margin-top:10px">Enlarge photo</button></figcaption>
+        </figure>
+        <div>
+          <div class="guide-cards" id="guideCards">
+            <article class="guide-card active" id="guide-card-1"><h3><span class="guide-num">1</span>Smooth, bright white ceiling</h3><p>One clean suspended ceiling plane across the room, with no visible joints or patches in this still.</p></article>
+            <article class="guide-card" id="guide-card-2"><h3><span class="guide-num">2</span>Light fitted in the ceiling</h3><p>The round ceiling light sits neatly within the finished surface. StretchTek also promotes recessed, cove, chandelier and backlit lighting options.</p></article>
+            <article class="guide-card" id="guide-card-3"><h3><span class="guide-num">3</span>Reflective finish</h3><p>Window light reflects across the ceiling, giving this white finish a glossy look in the video still.</p></article>
+            <article class="guide-card" id="guide-card-4"><h3><span class="guide-num">4</span>Clean perimeter edges</h3><p>Look where the ceiling meets the walls and doorway: the edges read straight and tidy in this view.</p></article>
+            <article class="guide-card" id="guide-card-5"><h3><span class="guide-num">5</span>Daylight in the room</h3><p>Tall windows bring in daylight, and the bright ceiling helps the whole space feel open.</p></article>
+          </div>
+          <p id="guideStatus" role="status" aria-live="polite" style="margin-top:12px;font-weight:700;color:var(--teal)">Feature 1 selected: smooth, bright white ceiling.</p>
+          <div class="guide-check">
+            <h3>What to look for</h3>
+            <ul>
+              <li>A smooth surface and tidy edges around walls, doors and lights.</li>
+              <li>How the finish handles daylight — compare matte, gloss and custom image.</li>
+              <li>Business-stated features to confirm at consultation: mold resistant, non-toxic, and quick + easy.</li>
+              <li>Lighting you want kept or added, and anything above the ceiling to conceal.</li>
+            </ul>
+          </div>
+          <div class="guide-actions">
+            <a class="btn btn-primary" href="#finishes">Try the Finish Studio</a>
+            <a class="btn btn-teal" href="#contact">Free consultation</a>
+            <a class="btn btn-outline" href="https://orris0.vercel.app/">Back to Family Media Network home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- INSTALLS -->
   <section id="installs">
     <div class="wrap reveal">
@@ -718,10 +790,11 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
         <a href="#residential">Residential</a>
         <a href="#commercial">Commercial</a>
         <a href="#finishes">Finishes</a>
+        <a href="#visual-guide">Visual guide</a>
         <a href="#installs">Installs</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Free consultation</a>
-        <a href="../">Family Media Network</a>
+        <a href="https://orris0.vercel.app/">Family Media Network home</a>
       </nav>
     </div>
     <p class="footer-note">Call <a href="tel:+14415161231">(441) 516 1231</a> or message <a href="https://www.instagram.com/stretchtekbermuda/" target="_blank" rel="noopener">@stretchtekbermuda</a> on Instagram. Photos are actual Instagram images from @stretchtekbermuda, labelled as posters, a video still, or a highlight thumbnail; the Finish Studio remains an interactive preview. Product details, pricing and timing are confirmed at your free consultation. Featured project on the <a href="../" style="color:#bfe8e2">Family Media Network</a> website, published with permission.</p>
@@ -737,6 +810,10 @@ footer{margin-top:22px;background:rgba(10,7,24,.96)}
 <div class="fb-modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
   <div class="fb-modal-box"><h2 id="fbModalTitle">Preview a ceiling idea</h2><p class="fb-muted">Page-only preview. Nothing is saved, sent, or published.</p>
   <form id="fbPreviewForm"><label for="fbPreviewTitle">Idea</label><input id="fbPreviewTitle" required maxlength="90" placeholder="Gloss aqua living-room ceiling"><label for="fbPreviewCategory">Category</label><select id="fbPreviewCategory"><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="finishes">Finishes</option></select><label for="fbPreviewNote">Note</label><input id="fbPreviewNote" maxlength="180" placeholder="Short preview note"><div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem"><button class="btn btn-ghost" id="fbModalClose" type="button">Cancel</button><button class="btn btn-primary" type="submit">Add preview card</button></div></form></div>
+</div>
+
+<div class="guide-lightbox" id="guideLightbox" role="dialog" aria-modal="true" aria-label="Enlarged StretchTek ceiling photo">
+  <figure><img data-img="white-ceiling-video-still.jpg" alt="Enlarged actual StretchTek Instagram video still of a bright white ceiling" width="798" height="852"><figcaption>Actual StretchTek Instagram video still · @stretchtekbermuda <button class="btn btn-primary" id="guideZoomClose" type="button" style="margin-left:10px">Close</button></figcaption></figure>
 </div>
 <div class="fb-toast" id="fbToast" role="status" aria-live="polite"></div>
 <script>
@@ -970,6 +1047,20 @@ modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.r
 document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("open")});
 document.getElementById("fbPreviewForm").addEventListener("submit",function(e){e.preventDefault();var title=document.getElementById("fbPreviewTitle").value.trim();if(!title)return;posts.unshift({id:"preview",category:document.getElementById("fbPreviewCategory").value,label:"Page-only ceiling idea preview",title:title,body:document.getElementById("fbPreviewNote").value.trim()||"Preview card only. Nothing was saved or published.",action:"Try the Finish Studio",href:"#finishes"});active="all";if(search)search.value="";render();modal.classList.remove("open");e.target.reset();show("Preview card added on this page only.")});
 render();
+})();
+</script>
+
+<script>
+(function(){
+var names={1:"smooth, bright white ceiling",2:"light fitted in the ceiling",3:"reflective finish",4:"clean perimeter edges",5:"daylight in the room"};
+var spots=document.querySelectorAll("[data-guide]"),status=document.getElementById("guideStatus");
+spots.forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-guide");spots.forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});document.querySelectorAll(".guide-card").forEach(function(c){c.classList.toggle("active",c.id==="guide-card-"+n)});status.textContent="Feature "+n+" selected: "+names[n]+".";})});
+var box=document.getElementById("guideLightbox");
+document.getElementById("guideZoom").addEventListener("click",function(){box.classList.add("open");document.getElementById("guideZoomClose").focus()});
+function close(){box.classList.remove("open")}
+document.getElementById("guideZoomClose").addEventListener("click",close);
+box.addEventListener("click",function(e){if(e.target===box)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 })();
 </script>
 </body>
