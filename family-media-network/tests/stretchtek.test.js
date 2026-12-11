@@ -34,3 +34,18 @@ test('StretchTek featured project is linked and stays honest', () => {
   assert.ok(home.indexOf('featured-stretchtek') < home.indexOf('id="mission"'));
   assert.match(read('public/membership/index.html'), /\.\.\/stretchtek-bermuda\//);
 });
+
+test('home dashboard uses real counts and cards only', () => {
+  const home = read('public/index.html');
+  assert.match(home, /id="dashboard"/);
+  assert.match(home, /CSS Secrets &amp; jQuery Novice to Ninja Experience/);
+  assert.match(home, /Shelter sites listed<\/span><b>5<\/b>/);
+  assert.match(home, /Oversight records<\/span><b>15<\/b>/);
+  assert.match(home, /Membership tiers<\/span><b>3<\/b>/);
+  assert.equal((home.match(/class="feed-card"/g) || []).length, 9);
+  assert.match(home, /id="themeToggle"/);
+  assert.match(home, /id="dashSearch"/);
+  assert.match(home, /Uploads are not active here/);
+  assert.match(home, /crisis-banner/);
+  assert.doesNotMatch(home, /1,248|42\.8 GB|Sarah \(Mom\)|Robert \(Dad\)|Cloud Capacity|Active now/);
+});

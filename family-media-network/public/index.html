@@ -16,6 +16,51 @@
     .featured-actions a{background:#fff;color:#17102b;padding:.55rem .8rem;border-radius:999px;font-weight:800;text-decoration:none}
     .featured-actions a+ a{background:transparent;color:#fff;border:1px solid #fff}
     @media(max-width:560px){.featured-card{align-items:flex-start}.featured-card img{width:96px;height:118px}}
+
+    /* Family Media Network Dashboard v3.5 theme — deep-purple glass (demo data not used) */
+    :root{--bg:#120a24;--bg-alt:#1a0f33;--card:rgba(255,255,255,.07);--text:#f3efff;--text-muted:#c4b5e8;--accent:#c084fc;--accent-dark:#a855f7;--accent-soft:rgba(168,85,247,.18);--radius:18px;--shadow:0 14px 40px rgba(0,0,0,.35)}
+    body{background:radial-gradient(900px 500px at 15% -5%,rgba(217,70,239,.28),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(56,189,248,.16),transparent 60%),var(--bg);color:var(--text)}
+    body.light-theme{--bg:#f4f0ff;--bg-alt:#e9e2ff;--card:rgba(255,255,255,.9);--text:#24143f;--text-muted:#5b4a7a;--accent:#7c3aed;--accent-dark:#6d28d9}
+    .crisis-banner{background:#b83a08;color:#fff}
+    .site-header{background:rgba(24,12,48,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(192,132,252,.35)}
+    body.light-theme .site-header{background:rgba(255,255,255,.92)}
+    .brand-mark{background:linear-gradient(135deg,#d946ef,#7c3aed 55%,#0ea5e9);border-radius:12px}
+    .hero{background:linear-gradient(120deg,rgba(18,8,40,.94),rgba(76,29,149,.78) 55%,rgba(14,60,90,.65));color:#fff}
+    .trust-list{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:18px;backdrop-filter:blur(12px)}
+    .trust-list li::before{color:#5eead4}
+    .section-intro{color:var(--text-muted)} .card,.notice-card,.faq-list details{background:var(--card);border:1px solid rgba(192,132,252,.28);backdrop-filter:blur(10px);color:var(--text)}
+    .notice-card{border-left:5px solid #d946ef}.email-card pre{background:rgba(0,0,0,.35);color:var(--text);border-color:rgba(192,132,252,.3)}
+    body.light-theme .email-card pre{background:#fff}
+    .form-alert{background:var(--accent-soft);color:var(--text)}
+    .contact-form input,.contact-form select,.contact-form textarea,.contact-form input:disabled,.contact-form select:disabled,.contact-form textarea:disabled{background:var(--card);color:var(--text-muted);border-color:rgba(192,132,252,.35)}
+    .btn{background:linear-gradient(90deg,#d946ef,#7c3aed);border-color:transparent;border-radius:999px}
+    .crisis-banner .btn,.sticky-help{background:#b83a08}
+    .closing-cta{background:linear-gradient(120deg,#2e1065,#120a24)} .site-footer{background:#0d0620;color:#e9d5ff}
+    .theme-toggle{background:rgba(255,255,255,.12);color:var(--text);border:1px solid rgba(192,132,252,.5);border-radius:999px;padding:.45rem .8rem;font-weight:800;cursor:pointer}
+    .dash{padding:1.4rem 0}.glass{background:var(--card);border:1px solid rgba(192,132,252,.35);border-radius:24px;backdrop-filter:blur(14px);box-shadow:var(--shadow);padding:1.2rem}
+    .dash-head{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.dash-logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;color:#fff;background:linear-gradient(135deg,#e879f9,#7c3aed 55%,#0ea5e9)}
+    .dash h2{margin:0;font-size:clamp(1.6rem,5vw,2.4rem)} .ver{font-size:.75rem;border:1px solid rgba(192,132,252,.6);border-radius:999px;padding:.15rem .5rem;vertical-align:middle}
+    .dash-sub{color:var(--text-muted);margin:.2rem 0 0}
+    .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.1rem 0}
+    .dash-stat{border:1px solid rgba(192,132,252,.4);border-radius:18px;padding:.9rem;text-align:center;background:rgba(0,0,0,.18)}
+    body.light-theme .dash-stat{background:#fff}
+    .dash-stat b{display:block;font-size:1.7rem}.dash-stat span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+    .dash-stat:nth-child(1) b{color:#f472b6}.dash-stat:nth-child(2) b{color:#c084fc}.dash-stat:nth-child(3) b{color:#a5b4fc}.dash-stat:nth-child(4) b{color:#34d399}
+    .dash-tabs{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+    .dash-cat{border:0;background:transparent;color:var(--text);font-weight:800;padding:.7rem 1rem;border-radius:16px;cursor:pointer}
+    .dash-cat.active{background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff}
+    .dash-count{margin-left:auto;border:1px solid rgba(192,132,252,.4);border-radius:999px;padding:.45rem .8rem;font-size:.85rem}
+    .dash-tools{display:grid;gap:.8rem;margin-bottom:1rem}.dash-tools input,.dash-tools select{width:100%;padding:.85rem 1rem;border-radius:14px;border:1px solid rgba(192,132,252,.4);background:rgba(0,0,0,.25);color:var(--text);font:inherit}
+    body.light-theme .dash-tools input,body.light-theme .dash-tools select{background:#fff}
+    .feed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .feed-card{border:1px solid rgba(192,132,252,.32);border-radius:20px;overflow:hidden;background:var(--card)}
+    .feed-art{min-height:110px;display:grid;place-items:center;font-size:2.2rem;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777)}
+    .feed-card:nth-child(2n) .feed-art{background:linear-gradient(135deg,#0f766e,#2563eb)}
+    .feed-card:nth-child(3n) .feed-art{background:linear-gradient(135deg,#b45309,#db2777)}
+    .feed-body{padding:1rem}.feed-body h3{margin:.3rem 0}.feed-tag{background:#db2777;color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.72rem;font-weight:900}
+    .feed-body a{color:var(--accent);font-weight:850}.like-btn{margin-left:.7rem;background:transparent;border:1px solid rgba(192,132,252,.5);color:var(--text);border-radius:999px;padding:.3rem .7rem;cursor:pointer}
+    .dash-plus{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff!important;font-size:1.8rem;text-decoration:none}
+    @media(max-width:760px){.dash-stats{grid-template-columns:repeat(2,1fr)}.feed-grid{grid-template-columns:1fr}.dash-count{margin-left:0}}
   </style>
 </head>
 <body>
@@ -34,6 +79,7 @@
       </a>
       <div class="header-actions">
         <a class="btn btn-small" href="oversight/#helplines">Get Help</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">☀ Light</button>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
       </div>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
@@ -47,6 +93,7 @@
           <li><a href="membership/">Membership</a></li>
           <li><a href="products/digital-creator-resume/">Resume Template — $5</a></li>
           <li><a href="stretchtek-bermuda/">StretchTek Bermuda</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
         </ul>
       </nav>
     </div>
@@ -84,6 +131,48 @@
             <div class="featured-actions"><a href="stretchtek-bermuda/">Open StretchTek</a><a href="stretchtek-bermuda/#visual-guide">Visual guide</a></div>
           </div>
         </article>
+      </div>
+    </section>
+
+
+    <section class="dash" id="dashboard" aria-labelledby="dash-title">
+      <div class="container">
+        <div class="glass">
+          <div class="dash-head"><div class="dash-logo" aria-hidden="true">⬡</div><div>
+            <h2 id="dash-title">Family Media Network <span class="ver">v3.5</span></h2>
+            <p class="dash-sub">CSS Secrets &amp; jQuery Novice to Ninja Experience — real projects, resources and updates</p>
+          </div></div>
+          <div class="dash-stats" aria-label="Verified site counts">
+            <div class="dash-stat"><span>Shelter sites listed</span><b>5</b></div>
+            <div class="dash-stat"><span>Oversight records</span><b>15</b></div>
+            <div class="dash-stat"><span>Membership tiers</span><b>3</b></div>
+            <div class="dash-stat"><span>Feed cards below</span><b>9</b></div>
+          </div>
+          <div class="dash-tabs" role="group" aria-label="Filter dashboard feed">
+            <button type="button" class="dash-cat active" data-cat="all">All Feeds</button>
+            <button type="button" class="dash-cat" data-cat="projects">Projects</button>
+            <button type="button" class="dash-cat" data-cat="resources">Resources</button>
+            <button type="button" class="dash-cat" data-cat="media">Updates / Media</button>
+            <span class="dash-count" id="dashCount" aria-live="polite">Showing 9 items</span>
+          </div>
+          <div class="dash-tools">
+            <label>Search the feed<input id="dashSearch" type="search" placeholder="Search projects, resources, or tags..."></label>
+            <label>Filter by section<select id="dashSection"><option value="all">Everything</option><option>Advocacy</option><option>Community</option><option>Projects</option></select></label>
+          </div>
+          <div class="feed-grid" id="feedGrid">
+<article class="feed-card" data-cat="resources" data-section="Advocacy" data-search="shelter oversight oversight records shelters reports helplines"><div class="feed-art" aria-hidden="true">🛡</div><div class="feed-body"><span class="feed-tag">Advocacy</span><h3>Shelter Oversight</h3><p>15 documented incident records, dossiers, letters and helplines. Accounts are allegations.</p><a href="oversight/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="resources" data-section="Advocacy" data-search="know your rights rights legal accommodation interpreter"><div class="feed-art" aria-hidden="true">⚖</div><div class="feed-body"><span class="feed-tag">Advocacy</span><h3>Know Your Rights</h3><p>Plain-language rights guidance. General information, not legal advice.</p><a href="know-your-rights/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="projects" data-section="Community" data-search="membership hub membership facebook tiers exclusive"><div class="feed-art" aria-hidden="true">👥</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Membership Hub</h3><p>Main Free, Exclusive $10/month when checkout opens, and Family & Advocates. Checkout is disabled.</p><a href="membership/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="media" data-section="Community" data-search="media vault — locked media vault locked trackers"><div class="feed-art" aria-hidden="true">🔒</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Media Vault — locked</h3><p>Locked preview. Sign-in is not connected and no member content is published there.</p><a href="media-vault/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="projects" data-section="Projects" data-search="stretchtek bermuda stretchtek bermuda ceiling visual guide"><div class="feed-art" aria-hidden="true">✦</div><div class="feed-body"><span class="feed-tag">Projects</span><h3>StretchTek Bermuda</h3><p>Featured stretch-ceiling project, published with permission, with a live-install visual guide.</p><a href="stretchtek-bermuda/#visual-guide">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="projects" data-section="Projects" data-search="digital creator resume template resume template creator"><div class="feed-art" aria-hidden="true">▣</div><div class="feed-body"><span class="feed-tag">Projects</span><h3>Digital Creator Resume Template</h3><p>$5 template page. Online checkout is not active yet.</p><a href="products/digital-creator-resume/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="media" data-section="Community" data-search="facebook page facebook page community"><div class="feed-art" aria-hidden="true">f</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Facebook Page</h3><p>Family-media-network & community hub on Facebook.</p><a href="https://www.facebook.com/familymedianetwork">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="media" data-section="Community" data-search="html5 event development html5 facebook group web design jquery css"><div class="feed-art" aria-hidden="true">&lt;/&gt;</div><div class="feed-body"><span class="feed-tag">Community</span><h3>HTML5 Event Development</h3><p>Related public HTML5, web design and app-development group.</p><a href="https://facebook.com/groups/749574875706084/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="resources" data-section="Advocacy" data-search="letters you can send letters templates officials complaint"><div class="feed-art" aria-hidden="true">✉</div><div class="feed-body"><span class="feed-tag">Advocacy</span><h3>Letters you can send</h3><p>Templates for officials, oversight bodies and legal-help contacts.</p><a href="#letters">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+          </div>
+          <p id="dashEmpty" hidden>No real cards match that search yet.</p>
+          <p><a class="dash-plus" href="membership/" aria-label="Open the Membership Hub">+</a> <strong>Add your voice through the Membership Hub.</strong> Uploads are not active here, and likes on this page are page-only — nothing is sent or saved.</p>
+        </div>
       </div>
     </section>
 
@@ -390,5 +479,21 @@ Sincerely,
 
   <a class="sticky-help" href="oversight/#helplines">Get Help</a>
   <script src="assets/js/main.js"></script>
+
+  <script>
+  (function(){
+    var t=document.getElementById('themeToggle');
+    try{if(localStorage.getItem('fmn-theme')==='light')document.body.classList.add('light-theme');}catch(e){}
+    function label(){var l=document.body.classList.contains('light-theme');t.textContent=l?'🌙 Dark':'☀ Light';t.setAttribute('aria-pressed',l);}
+    label();
+    t.addEventListener('click',function(){document.body.classList.toggle('light-theme');try{localStorage.setItem('fmn-theme',document.body.classList.contains('light-theme')?'light':'dark');}catch(e){}label();});
+    var cat='all',cards=[].slice.call(document.querySelectorAll('.feed-card')),q=document.getElementById('dashSearch'),sec=document.getElementById('dashSection'),count=document.getElementById('dashCount'),empty=document.getElementById('dashEmpty');
+    function apply(){var n=0,term=q.value.trim().toLowerCase();cards.forEach(function(c){var ok=(cat==='all'||c.dataset.cat===cat)&&(sec.value==='all'||c.dataset.section===sec.value)&&(!term||c.dataset.search.indexOf(term)>-1||c.textContent.toLowerCase().indexOf(term)>-1);c.hidden=!ok;if(ok)n++;});count.textContent='Showing '+n+' item'+(n===1?'':'s');empty.hidden=n!==0;}
+    document.querySelectorAll('.dash-cat').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('.dash-cat').forEach(function(x){x.classList.toggle('active',x===b);});apply();});});
+    q.addEventListener('input',apply);sec.addEventListener('change',apply);
+    document.querySelectorAll('.like-btn').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ Liked (page-only)':'♡ Like';});});
+    apply();
+  })();
+  </script>
 </body>
 </html>
