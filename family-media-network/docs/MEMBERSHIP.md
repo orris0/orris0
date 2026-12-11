@@ -113,3 +113,7 @@ STRIPE_PAYMENT_LINK
 
 Until step 8 passes, the public copy must keep saying checkout is not
 open and the vault is a locked preview.
+
+## Facebook-style website theme
+
+The December 9 standalone deep-purple glass dashboard/Facebook-group design is now the shared theme for `/membership/` and the locked `/media-vault/`: top bar, cover and profile header, section tabs, shortcuts, pinned status announcement, real project-update feed cards, sidebars, and planned rules. Like, comment, composer, and upload previews are page-only and are not sent or stored; Share uses only the public membership URL. This visual integration does not connect Stripe or Supabase, create the private group, or enable checkout, sign-in, or family-code verification.

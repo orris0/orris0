@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Brought the December 9 Facebook-style deep-purple glass theme fully into `/membership/` and `/media-vault/`: top bar, cover/profile header, section tabs, community shortcuts, pinned announcement, page-only composer/feed interactions, sidebars, and planned group rules. Feed cards are real project updates; checkout, sign-in, and family-code verification remain disabled and no private-group link or member content is published.
+
 - Aligned the repository README and architecture documentation with the Facebook advocacy group and website integration: verified public Page and HTML5 group links, planned private membership group status, disabled checkout/sign-in, and a dedicated integration map. No production code or routes were moved.
 
 - Integrated the membership buildout pack: public `/membership/` tiers page with checkout and family-code verification disabled, locked `/media-vault/` preview with no member content, membership SQL schemas under `db/`, an unwired Stripe webhook handler under `src/services/`, membership launch documentation, and honesty checks in the production checker and tests. No payments, sign-in, or gated access are active.

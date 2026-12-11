@@ -182,11 +182,21 @@ test('public membership pages stay honest while launch is blocked', () => {
   assert.doesNotMatch(membership, /data-stripe-link="https:/);
   assert.match(membership, /id="family-code"[^>]*disabled/);
   assert.match(membership, /Emergency help, helplines, rights, public reports, and letters stay free/);
+  // Facebook-style theme/features from the Dec 9 standalone, with real
+  // project updates and no invented group, people, counts, or posts.
+  assert.match(membership, /Pinned announcement/);
+  assert.match(membership, /Community shortcuts/);
+  assert.match(membership, /facebook\.com\/groups\/749574875706084/);
+  assert.match(membership, /private Exclusive Members group has not been verified as created/);
+  assert.match(membership, /Page-only preview/);
+  assert.doesNotMatch(membership, /1,248|12 members/);
 
   const vault = fs.readFileSync(path.join(projectRoot, 'public/media-vault/index.html'), 'utf8');
   assert.match(vault, /sign-in is not connected yet/);
   assert.match(vault, /no member content is published/);
   assert.match(vault, /name="robots" content="noindex, nofollow"/);
+  assert.match(vault, /Locked preview/);
+  assert.match(vault, /Stripe and Supabase are not connected/);
 });
 
 test('schemas hash family codes and enforce row-level security', () => {

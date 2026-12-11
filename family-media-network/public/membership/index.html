@@ -27,7 +27,7 @@ h1{max-width:14ch;margin:0;font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.02;l
 .profile h2{margin:0;font-size:clamp(1.55rem,4vw,2.4rem)}.meta{color:var(--muted);margin:.25rem 0 0}.profile-actions{margin-left:auto;display:flex;gap:.6rem;flex-wrap:wrap}
 .btn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;border:0;border-radius:10px;padding:.72rem 1.05rem;background:var(--fb);color:#fff;font-weight:900;text-decoration:none}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.gradient{background:linear-gradient(90deg,var(--pink),var(--purple),var(--fb))}.btn[aria-disabled="true"],button:disabled{opacity:.58;cursor:not-allowed}
 .tabs{display:flex;gap:.35rem;overflow:auto;padding:.7rem clamp(1rem,4vw,2.5rem);border-top:1px solid var(--line);background:var(--panel)}
-.tab{border:0;border-radius:10px;padding:.7rem 1rem;background:transparent;color:var(--muted);font-weight:900;white-space:nowrap}.tab[aria-selected="true"]{background:rgba(24,119,242,.18);color:var(--text);box-shadow:inset 0 -3px var(--fb)}
+.tab{border:0;border-radius:10px;padding:.7rem 1rem;background:transparent;color:var(--muted);font-weight:900;white-space:nowrap}.tab[aria-current="page"]{background:rgba(24,119,242,.18);color:var(--text);box-shadow:inset 0 -3px var(--fb)}
 .layout{display:grid;grid-template-columns:290px minmax(0,1fr) 310px;gap:1rem;margin-top:1rem;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.14);padding:1.1rem;margin-bottom:1rem;backdrop-filter:blur(14px)}
 .card h2,.card h3{margin:.1rem 0 .65rem}.muted{color:var(--muted)}.small{font-size:.92rem}.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:.28rem .65rem;margin:.15rem .2rem .15rem 0;background:var(--panel2);font-size:.86rem;font-weight:800}
@@ -44,6 +44,8 @@ details{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.7re
 footer{text-align:center;color:var(--muted);padding:2rem 1rem}.hidden{display:none!important}
 @media(max-width:1020px){.layout{grid-template-columns:250px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.right .card{margin:0}}
 @media(max-width:760px){.search{display:none}.layout,.tiers,.right{grid-template-columns:1fr}.profile{align-items:flex-start;flex-wrap:wrap}.avatar{width:82px;height:82px;font-size:2.3rem}.profile-actions{margin-left:0;width:100%}.profile-actions .btn{flex:1}.stats{grid-template-columns:repeat(2,1fr)}.cover-art{min-height:270px}}
+.shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:0 0 1rem}.shortcut{display:grid;justify-items:center;gap:.35rem;text-align:center;text-decoration:none;font-size:.82rem;font-weight:850}.shortcut span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:3px solid var(--fb);background:linear-gradient(135deg,rgba(24,119,242,.35),rgba(236,72,153,.3));font-size:1.35rem}.pinned{border:2px solid var(--fb)}.composer{display:flex;gap:.75rem;align-items:center}.composer button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--muted);text-align:left;padding:.7rem 1rem;font-weight:800}.comment-box{margin-top:.8rem}.comment-box input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;background:var(--panel2);color:var(--text)}.local-comment{margin:.6rem 0 0;padding:.65rem .85rem;border-radius:14px;background:var(--panel2)}.rules{padding-left:1.2rem;color:var(--muted)}.rules li{margin:.45rem 0}
+@media(max-width:760px){.shortcuts{grid-template-columns:repeat(5,minmax(58px,1fr));overflow-x:auto}.top-actions .icon-btn{padding:.5rem .65rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -59,32 +61,42 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}.hidden{display:no
     <div class="cover-art">
       <p class="eyebrow">Family Media Network · NYC Shelter Oversight and Survivor Support</p>
       <h1 id="page-title">What happens inside should not stay inside.</h1>
-      <p class="lede">Start with the free public record—shelter reports, plain-language rights, letters anyone can send, and direct legal-help contacts. Join Exclusive for the private community, member archives, trackers, and tools.</p>
+      <p class="lede">Start with the free public record—shelter reports, plain-language rights, letters anyone can send, and direct legal-help contacts. Exclusive membership, the private community, member archives, trackers, and tools are planned — paid checkout is not open yet.</p>
     </div>
     <div class="profile">
       <div class="avatar" aria-hidden="true">F</div>
-      <div><h2>Family Media Network</h2><p class="meta">Public hub · Private Exclusive subgroup · Free verified Family &amp; Advocate access</p><p class="meta"><strong>Launch status:</strong> paid checkout is not open yet.</p></div>
-      <div class="profile-actions"><a class="btn" href="#membership">Join Exclusive — $10/month</a><a class="btn secondary" href="https://www.facebook.com/familymedianetwork">Facebook Page</a></div>
+      <div><h2>Family Media Network</h2><p class="meta">Public hub · Planned private Exclusive Members group · Free verified Family &amp; Advocate access when launch opens</p><p class="meta"><strong>Launch status:</strong> paid checkout is not open yet.</p></div>
+      <div class="profile-actions"><a class="btn" href="#membership">Exclusive — $10/month planned</a><a class="btn secondary" href="https://www.facebook.com/familymedianetwork">Facebook Page</a></div>
     </div>
     <nav class="tabs" aria-label="Membership sections">
-      <button class="tab" type="button" data-tab="feed" aria-selected="true">Feed</button>
-      <button class="tab" type="button" data-tab="membership" aria-selected="false">Membership</button>
-      <button class="tab" type="button" data-tab="vault" aria-selected="false">Media Vault</button>
-      <button class="tab" type="button" data-tab="trackers" aria-selected="false">Trackers</button>
-      <button class="tab" type="button" data-tab="faq" aria-selected="false">FAQ</button>
+      <button class="tab" type="button" data-tab="feed" aria-current="page">Feed</button>
+      <button class="tab" type="button" data-tab="membership">Membership</button>
+      <button class="tab" type="button" data-tab="vault">Media Vault</button>
+      <button class="tab" type="button" data-tab="trackers">Trackers</button>
+      <button class="tab" type="button" data-tab="faq">FAQ</button>
     </nav>
   </section>
 
   <div class="layout">
     <aside>
       <section class="card"><h2>About</h2><p class="muted">A public record and member community documenting shelter reports, survivor rights, letters, oversight, and direct help contacts.</p><span class="pill">Reports</span><span class="pill">Rights</span><span class="pill">Letters</span><span class="pill">Archives</span><span class="pill">Trackers</span></section>
-      <section class="card quick"><h3>Free public hub</h3><a href="../">🏠 Main hub</a><a href="../oversight/">🛡️ Shelter Oversight</a><a href="../oversight/#helplines">☎️ Helplines</a><a href="../oversight/#log">🗂️ Incident log</a><a href="../media-vault/">🔒 Media Vault preview (locked)</a></section>
-      <section class="card"><h3>Safety first</h3><p class="muted">Emergency help, helplines, rights, public reports, and letters stay free. Membership does not buy legal advice, a private intake service, or emergency help.</p></section>
+      <section class="card quick"><h3>Free public hub</h3><a href="../">🏠 Main hub</a><a href="../oversight/">🛡️ Shelter Oversight</a><a href="../oversight/#helplines">☎️ Helplines</a><a href="../oversight/#log">🗂️ Incident log</a><a href="../know-your-rights">⚖️ Know Your Rights</a><a href="../media-vault/">🔒 Media Vault preview (locked)</a></section>
+      <section class="card quick"><h3>Facebook community</h3><a href="https://www.facebook.com/familymedianetwork">📘 Family Media Network Page</a><a href="https://facebook.com/groups/749574875706084/">💻 HTML5 Event Development &amp; web design</a><p class="muted small">The planned private Exclusive Members group has not been verified as created, so no group link is published here.</p></section>
+      <section class="card"><h3>Safety first</h3><p class="muted">Emergency help, helplines, rights, public reports, and letters stay free. Membership does not buy legal advice, a private intake service, or emergency help. Accounts are allegations, not findings of fact, and operators have a standing right of reply. Call 911 in immediate danger.</p></section>
     </aside>
 
     <section id="feed-panel">
+      <nav class="shortcuts" aria-label="Community shortcuts">
+        <a class="shortcut" href="../oversight/"><span aria-hidden="true">🛡️</span>Oversight</a>
+        <a class="shortcut" href="../know-your-rights"><span aria-hidden="true">⚖️</span>Rights</a>
+        <a class="shortcut" href="https://www.facebook.com/familymedianetwork"><span aria-hidden="true">📘</span>FB Page</a>
+        <a class="shortcut" href="https://facebook.com/groups/749574875706084/"><span aria-hidden="true">💻</span>HTML5</a>
+        <a class="shortcut" href="../media-vault/"><span aria-hidden="true">🔒</span>Vault</a>
+      </nav>
+      <section class="card pinned"><p class="eyebrow">📌 Pinned announcement</p><h3>Membership hub is live; checkout is not</h3><p class="muted">The public tiers page and locked Media Vault preview were integrated on December 10, 2026. Stripe and Supabase are not connected, sign-in and family-code verification are disabled, and the private Exclusive Members group has not been verified as created.</p></section>
+      <section class="card"><div class="composer"><div class="mini-avatar" aria-hidden="true">F</div><button id="composer-preview" type="button">Preview a member post…</button></div><p class="muted small">Page-only preview — nothing you type here is sent, saved, or published.</p></section>
       <div class="stats" aria-label="Membership preview summary">
-        <div class="stat"><b>5</b><span>Residences</span></div><div class="stat"><b>3</b><span>Access tiers</span></div><div class="stat"><b>2</b><span>Weekly drops</span></div><div class="stat"><b>$10</b><span>Exclusive / month</span></div>
+        <div class="stat"><b>Free</b><span>Public resources</span></div><div class="stat"><b>3</b><span>Access tiers</span></div><div class="stat"><b>Locked</b><span>Media Vault</span></div><div class="stat"><b>$10</b><span>Exclusive planned / month</span></div>
       </div>
       <div class="filters" aria-label="Preview filters">
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="public" aria-pressed="false">Public</button><button class="filter" type="button" data-filter="community" aria-pressed="false">Community</button><button class="filter" type="button" data-filter="archives" aria-pressed="false">Archives</button><button class="filter" type="button" data-filter="trackers" aria-pressed="false">Trackers</button>
@@ -94,27 +106,27 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}.hidden{display:no
     </section>
 
     <aside class="right">
-      <section class="card"><h3>Membership</h3><p><strong>Main Group</strong><br><span class="muted">Free public access</span></p><p><strong>Exclusive</strong><br><span class="muted">$10/month when checkout opens</span></p><p><strong>Family &amp; Advocates</strong><br><span class="muted">Free verified access</span></p><a class="btn" href="#membership" style="width:100%">Compare tiers</a></section>
-      <section class="card"><h3>Weekly cadence</h3><p>📚 <strong>Tuesdays</strong><br><span class="muted">Media Vault archive drops</span></p><p>🧰 <strong>Thursdays</strong><br><span class="muted">Trackers and member tools</span></p></section>
-      <section class="card"><h3>Group rules</h3><p class="muted">Do not copy, forward, or publish member-only links, archives, codes, or tracker access outside the group.</p></section>
+      <section class="card"><h3>Membership</h3><p><strong>Main Free</strong><br><span class="muted">Free public access</span></p><p><strong>Exclusive</strong><br><span class="muted">$10/month when checkout opens</span></p><p><strong>Family &amp; Advocates</strong><br><span class="muted">Free verified access</span></p><a class="btn" href="#membership" style="width:100%">Compare tiers</a></section>
+      <section class="card"><h3>Weekly cadence</h3><p>📚 <strong>Tuesdays</strong><br><span class="muted">Planned Media Vault archive drops</span></p><p>🧰 <strong>Thursdays</strong><br><span class="muted">Planned trackers and member tools</span></p></section>
+      <section class="card"><h3>Planned group rules</h3><ol class="rules"><li>Do not copy, forward, or publish member-only links, archives, codes, screenshots, or tracker access outside the group.</li><li>Do not post shelter room details, medical information, passwords, payment-card information, or other sensitive personal information.</li><li>Accounts are allegations; keep discussion factual and respectful.</li><li>Emergency help, rights, public reports, and letters stay free for everyone.</li></ol></section>
     </aside>
   </div>
 
   <section id="membership" style="margin-top:2rem" aria-labelledby="membership-title">
     <p class="eyebrow">Choose your access</p><h2 id="membership-title" style="font-size:clamp(2rem,5vw,3.4rem);margin:.2rem 0 1rem">Membership options</h2>
     <div class="tiers">
-      <article class="card tier"><span class="pill">Main Group</span><h3>Free</h3><p class="price">$0</p><p class="muted">For community members and supporters.</p><ul><li>Public updates and discussion</li><li>Reports, rights, letters, and helplines</li><li>Preview material</li></ul><div class="spacer"></div><a class="btn secondary" href="../">Visit the public hub</a></article>
-      <article class="card tier featured"><span class="pill">Exclusive</span><h3>Paid monthly</h3><p class="price">$10/month</p><p class="muted">For premium subscribers and paid advocates.</p><ul><li>Private Exclusive subgroup</li><li>Media Vault archives</li><li>Trackers and member tools</li><li>Archives Tuesdays, tools Thursdays</li></ul><div class="spacer"></div><a class="btn gradient" id="exclusive-button" href="#" data-stripe-link="" aria-disabled="true">Checkout opening soon</a><p class="muted small">When checkout opens, use the same email at Stripe and in the Facebook screening question.</p></article>
-      <article class="card tier"><span class="pill">Family &amp; Advocates</span><h3>Free verified</h3><p class="price">$0</p><p class="muted">For verified family members and key advocates.</p><ul><li>Full premium archives and tools</li><li>Private Exclusive subgroup access</li><li>Whitelist or one-time verification code</li></ul><div class="spacer"></div><form id="family-code-form"><label for="family-code"><strong>Have a family invite code?</strong></label><input id="family-code" type="text" autocomplete="one-time-code" placeholder="Enter invite code" disabled><button class="btn secondary" type="submit" disabled style="width:100%">Verify Access — opening soon</button></form><p class="muted small">Do not post a verification code publicly. <a href="mailto:bakerorris0@gmail.com?subject=Family%20%26%20Advocate%20verification">Request verification by email</a>.</p></article>
+      <article class="card tier"><span class="pill">Main Free</span><h3>Free</h3><p class="price">$0</p><p class="muted">For community members and supporters.</p><ul><li>Public updates and discussion</li><li>Reports, rights, letters, and helplines</li><li>Preview material</li></ul><div class="spacer"></div><a class="btn secondary" href="../">Visit the public hub</a></article>
+      <article class="card tier featured"><span class="pill">Exclusive</span><h3>Paid monthly</h3><p class="price">$10/month</p><p class="muted">For premium subscribers and paid advocates.</p><ul><li>Planned private Exclusive Members group</li><li>Media Vault archives</li><li>Trackers and member tools</li><li>Archives Tuesdays, tools Thursdays</li></ul><div class="spacer"></div><a class="btn gradient" id="exclusive-button" href="#" data-stripe-link="" aria-disabled="true">Checkout opening soon</a><p class="muted small">When checkout opens, use the same email at Stripe and in the Facebook screening question.</p></article>
+      <article class="card tier"><span class="pill">Family &amp; Advocates</span><h3>Free verified</h3><p class="price">$0</p><p class="muted">For verified family members and key advocates.</p><ul><li>Planned premium archives and tools</li><li>Planned private Exclusive Members group access</li><li>Whitelist or one-time verification code</li></ul><div class="spacer"></div><form id="family-code-form"><label for="family-code"><strong>Have a family invite code?</strong></label><input id="family-code" type="text" autocomplete="one-time-code" placeholder="Enter invite code" disabled><button class="btn secondary" type="submit" disabled style="width:100%">Verify Access — opening soon</button></form><p class="muted small">Do not post a verification code publicly. <a href="mailto:bakerorris0@gmail.com?subject=Family%20%26%20Advocate%20verification">Request verification by email</a>.</p></article>
     </div>
   </section>
 
-  <section class="card" style="margin-top:1rem"><h2>After signup</h2><p class="muted">Use the private subgroup link provided after checkout or family verification. Click <strong>Join Group</strong> on Facebook and enter the exact email used at checkout in Question 1 so an admin can match and approve your request. Approval is matched to the active member record; it is not instant or automatic.</p></section>
+  <section class="card" style="margin-top:1rem"><h2>When launch opens</h2><p class="muted">After Stripe, Supabase, the private group, and launch tests are confirmed, members will request to join on Facebook using the exact checkout email — or a member ID/verification code for Family &amp; Advocates — so an admin can match the active record by hand. Approval will not be instant or automatic. No private-group link is published until an admin verifies the group.</p></section>
 
   <section id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Questions</h2>
     <details><summary>Do I need membership to get help or read my rights?</summary><p class="muted">No. Emergency contacts, helplines, public reports, rights guidance, and public letters remain free on the main hub.</p></details>
-    <details><summary>I paid. Why am I not approved yet?</summary><p class="muted">Check that the email in your Facebook screening answer matches your Stripe checkout email exactly.</p></details>
+    <details><summary>When checkout opens, why might approval take time?</summary><p class="muted">An admin must match the Facebook screening answer to the exact Stripe checkout email or verified family record by hand.</p></details>
     <details><summary>How does family verification work?</summary><p class="muted">An admin confirms eligibility and issues a whitelist record or one-time verification code. Codes are never published here.</p></details>
     <details><summary>What happens if I cancel?</summary><p class="muted">Exclusive access continues through the paid period. After it ends, private group and subscriber-tool access is removed.</p></details>
     <details><summary>Is checkout taking payments now?</summary><p class="muted">No. The button stays disabled until Stripe activation, the Payment Link, and a test payment are confirmed.</p></details>
@@ -133,10 +145,13 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem}.hidden{display:no
 (function(){
 "use strict";
 var posts=[
- {id:"public-record",category:"public",label:"Public hub",title:"The public record stays free",body:"Shelter reports, Know Your Rights guidance, letters, oversight records, and helplines remain open on the main hub.",action:"Open public hub",href:"https://orris0.vercel.app/"},
- {id:"private-community",category:"community",label:"Exclusive community",title:"A smaller room for members",body:"Exclusive and verified Family & Advocate members get the private Facebook subgroup for discussion, updates, and early previews.",action:"Compare membership",href:"#membership"},
- {id:"media-vault",category:"archives",label:"Media Vault · Tuesdays",title:"Archive drops for members",body:"Curated media collections and member archives are planned for the Tuesday drop.",action:"See Exclusive",href:"#membership"},
- {id:"trackers",category:"trackers",label:"Trackers · Thursdays",title:"Tools that keep the record organized",body:"Subscriber trackers, templates, and practical tools are planned for the Thursday drop.",action:"See Exclusive",href:"#membership"}
+ {id:"membership-hub",category:"community",label:"Project update · December 10, 2026",title:"Membership hub integrated",body:"The public tiers page is live with Main Free, Exclusive at $10/month when checkout opens, and Family & Advocates free verified. Checkout, family-code verification, and sign-in remain disabled.",action:"Compare membership",href:"#membership"},
+ {id:"oversight",category:"public",label:"Public hub",title:"Shelter Oversight stays free",body:"The public dashboard, records, dossiers, letters, and helplines are live. Its report and pledge forms save only in the visitor's browser.",action:"Open Shelter Oversight",href:"../oversight/"},
+ {id:"rights",category:"public",label:"Know Your Rights",title:"Plain-language rights information",body:"Rights information is free and is not legal advice. Call 911 in immediate danger.",action:"Read Know Your Rights",href:"../know-your-rights"},
+ {id:"facebook-page",category:"community",label:"Facebook Page update",title:"Page setup is still being finished",body:"The public contact email is saved. The website link, Learn More button, About text, and cleaned-up bio still need to be finished in Facebook.",action:"Visit Facebook Page",href:"https://www.facebook.com/familymedianetwork"},
+ {id:"html5",category:"community",label:"Related public group",title:"HTML5 Event Development & web design",body:"A related public developer and community group for HTML5, web design, and app-development collaboration.",action:"Visit HTML5 group",href:"https://facebook.com/groups/749574875706084/"},
+ {id:"media-vault",category:"archives",label:"Media Vault · Locked preview",title:"Archive drops are planned for Tuesdays",body:"Sign-in is not connected and no member content is published in the vault.",action:"See locked vault",href:"../media-vault/"},
+ {id:"trackers",category:"trackers",label:"Trackers · Planned",title:"Tools are planned for Thursdays",body:"Subscriber trackers and templates wait for authenticated member records and row-level security.",action:"See membership status",href:"#membership"}
 ];
 var feed=document.getElementById("feed"),search=document.getElementById("search"),toast=document.getElementById("toast"),activeFilter="all";
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -145,19 +160,20 @@ function render(){
  var q=search.value.trim().toLowerCase();
  var visible=posts.filter(function(p){return(activeFilter==="all"||p.category===activeFilter)&&(!q||(p.label+" "+p.title+" "+p.body).toLowerCase().includes(q))});
  feed.innerHTML=visible.length?visible.map(function(p){
-  return '<article class="card" data-category="'+esc(p.category)+'"><div class="post-head"><div class="mini-avatar">F</div><div><p><strong>Family Media Network</strong></p><p class="muted small">'+esc(p.label)+' · Preview</p></div></div><h3 style="margin-top:1rem">'+esc(p.title)+'</h3><p class="muted">'+esc(p.body)+'</p><a class="btn secondary" href="'+esc(p.href)+'">'+esc(p.action)+'</a><div class="post-actions"><button type="button" data-like="'+esc(p.id)+'">👍 Like</button><button type="button" data-comment="'+esc(p.id)+'">💬 Comment</button><button type="button" data-share="'+esc(p.id)+'">↗ Share</button></div></article>';
+  return '<article class="card" data-category="'+esc(p.category)+'"><div class="post-head"><div class="mini-avatar">F</div><div><p><strong>Family Media Network</strong></p><p class="muted small">'+esc(p.label)+'</p></div></div><h3 style="margin-top:1rem">'+esc(p.title)+'</h3><p class="muted">'+esc(p.body)+'</p><a class="btn secondary" href="'+esc(p.href)+'">'+esc(p.action)+'</a><div class="post-actions"><button type="button" data-like="'+esc(p.id)+'" aria-pressed="false">👍 Like</button><button type="button" data-comment="'+esc(p.id)+'">💬 Comment</button><button type="button" data-share="'+esc(p.id)+'">↗ Share</button></div><div class="comment-slot"></div></article>';
  }).join(""):'<section class="card"><h3>No preview cards match</h3><p class="muted">Try another search or filter.</p></section>';
 }
 feed.addEventListener("click",function(e){
  var like=e.target.closest("[data-like]"),comment=e.target.closest("[data-comment]"),share=e.target.closest("[data-share]");
- if(like){like.classList.toggle("liked");like.textContent=like.classList.contains("liked")?"👍 Liked":"👍 Like";showToast("Preview reaction updated on this page only.")}
- if(comment){showToast("Comments open inside the member community after approval.")}
- if(share){showToast("Share the public hub link; do not share member-only links.")}
+ if(like){like.classList.toggle("liked");var on=like.classList.contains("liked");like.setAttribute("aria-pressed",String(on));like.textContent=on?"👍 Liked":"👍 Like";showToast("Page-only preview reaction — not sent or stored.")}
+ if(comment){var slot=comment.closest("article").querySelector(".comment-slot");if(slot.innerHTML){slot.innerHTML="";return}slot.innerHTML='<form class="comment-box"><label class="small muted">Page-only comment preview — not sent, saved, or published.<input required maxlength="280" placeholder="Write a preview comment…"></label><button class="btn secondary" type="submit" style="margin-top:.5rem">Add preview</button></form>';slot.querySelector("input").focus()}
+ if(share){var url="https://orris0.vercel.app/membership/";if(navigator.share){navigator.share({title:"Family Media Network Membership Hub",url:url}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){showToast("Public membership link copied.")})}else{showToast(url)}}
 });
+feed.addEventListener("submit",function(e){if(!e.target.classList.contains("comment-box"))return;e.preventDefault();var input=e.target.querySelector("input"),value=input.value.trim();if(!value)return;var note=document.createElement("p");note.className="local-comment";note.textContent=value+" (page-only preview)";e.target.replaceWith(note);showToast("Preview comment added on this page only.")});
 document.querySelectorAll(".filter").forEach(function(btn){btn.addEventListener("click",function(){activeFilter=btn.dataset.filter;document.querySelectorAll(".filter").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn))});render()})});
 search.addEventListener("input",render);
 document.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("click",function(){
- document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",String(t===tab))});
+ document.querySelectorAll(".tab").forEach(function(t){t===tab?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")});
  var target=tab.dataset.tab;
  if(target==="vault"||target==="trackers"){activeFilter=target==="vault"?"archives":"trackers";document.querySelectorAll(".filter").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.filter===activeFilter))});render();document.getElementById("feed-panel").scrollIntoView({behavior:"smooth"})}
  else if(target==="membership"){document.getElementById("membership").scrollIntoView({behavior:"smooth"})}
@@ -167,7 +183,10 @@ document.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("cl
 var theme=document.getElementById("theme-toggle");
 theme.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;theme.textContent=next==="dark"?"Light mode":"Dark mode"});
 var modal=document.getElementById("upload-modal");
-document.getElementById("open-upload").addEventListener("click",function(){modal.classList.add("open");document.getElementById("upload-title-input").focus()});
+function openModal(){modal.classList.add("open");document.getElementById("upload-title-input").focus()}
+document.getElementById("open-upload").addEventListener("click",openModal);
+document.getElementById("composer-preview").addEventListener("click",openModal);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("open")});
 document.getElementById("close-upload").addEventListener("click",function(){modal.classList.remove("open")});
 modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open")});
 document.getElementById("upload-form").addEventListener("submit",function(e){e.preventDefault();var title=document.getElementById("upload-title-input").value.trim();if(!title)return;posts.unshift({id:"preview-"+Date.now(),category:document.getElementById("upload-category").value,label:"Member upload preview",title:title,body:document.getElementById("upload-note").value.trim()||"Page-only preview card. Nothing was saved or published.",action:"Compare membership",href:"#membership"});activeFilter="all";search.value="";render();modal.classList.remove("open");e.target.reset();showToast("Preview card added on this page only.")});
