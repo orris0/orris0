@@ -80,6 +80,7 @@ function checkProduction(root, structureOnly = false) {
       'public/registries/brc-25th-street.html',
       'public/membership/index.html',
       'public/media-vault/index.html',
+      'public/stretchtek-bermuda/index.html',
       'docs/MEMBERSHIP.md',
       'db/database-schema.sql',
       'db/supabase-auth-schema.sql',
@@ -119,7 +120,8 @@ function checkProduction(root, structureOnly = false) {
     'public/oversight/index.html',
     'public/know-your-rights/index.html',
     'public/membership/index.html',
-    'public/media-vault/index.html'
+    'public/media-vault/index.html',
+    'public/stretchtek-bermuda/index.html'
   ];
   const forbiddenClaims = [
     'confidential intake',

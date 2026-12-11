@@ -37,6 +37,7 @@ The production surface includes:
 - `/membership/` — public tiers page; checkout and family-code verification disabled
 - `/media-vault/` — locked preview; sign-in not connected and no member content
 - `/products/digital-creator-resume/` — digital product page
+- `/stretchtek-bermuda/` — featured StretchTek Bermuda stretch-ceiling project, published with permission; Instagram photos are embedded as data URIs because snapshot pushes are UTF-8 text only, and the enquiry builder does not submit anything
 - `/api/bookshelf` — small JSON endpoint from the root Express app
 
 Route names are public commitments. Preserve them or add redirects before renaming anything.

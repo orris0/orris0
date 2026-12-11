@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `/stretchtek-bermuda/`, the StretchTek Bermuda stretch-ceiling featured project (published with permission), with Facebook-style theme, actual Instagram photos embedded as data URIs, interactive Finish Studio, and a copyable enquiry builder that does not submit anything. Linked from the home page and membership hub without changing emergency or rights prominence.
+
 - Brought the December 9 Facebook-style deep-purple glass theme fully into `/membership/` and `/media-vault/`: top bar, cover/profile header, section tabs, community shortcuts, pinned announcement, page-only composer/feed interactions, sidebars, and planned group rules. Feed cards are real project updates; checkout, sign-in, and family-code verification remain disabled and no private-group link or member content is published.
 
 - Aligned the repository README and architecture documentation with the Facebook advocacy group and website integration: verified public Page and HTML5 group links, planned private membership group status, disabled checkout/sign-in, and a dedicated integration map. No production code or routes were moved.
