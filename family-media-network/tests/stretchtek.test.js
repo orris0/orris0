@@ -24,6 +24,13 @@ test('StretchTek featured project is linked and stays honest', () => {
   assert.ok((page.match(/https:\/\/orris0\.vercel\.app\//g) || []).length >= 4);
   assert.ok((page.match(/data:image\/jpeg;base64,/g) || []).length >= 5);
   assert.doesNotMatch(page, /src="images\//);
-  assert.match(read('public/index.html'), /href="stretchtek-bermuda\/"/);
+  const home = read('public/index.html');
+  assert.match(home, /<li><a href="stretchtek-bermuda\/">StretchTek Bermuda<\/a><\/li>/);
+  assert.match(home, /id="featured-stretchtek"/);
+  assert.match(home, /stretchtek-bermuda\/#visual-guide/);
+  assert.match(home, /data:image\/jpeg;base64,/);
+  assert.match(home, /Forms on this site do not send or store your account/);
+  assert.doesNotMatch(home, /Family Media Network collects accounts/);
+  assert.ok(home.indexOf('featured-stretchtek') < home.indexOf('id="mission"'));
   assert.match(read('public/membership/index.html'), /\.\.\/stretchtek-bermuda\//);
 });

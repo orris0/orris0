@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Made StretchTek Bermuda clearly discoverable from the home page: main/mobile navigation link and a Featured Project card with actual photo directly below the hero, linking to the page and visual guide. Crisis and help prominence unchanged. Corrected hero wording from “collects accounts” to documented accounts and stated forms do not send or store accounts.
+
 - Added a Live Install visual guide to `/stretchtek-bermuda/`: annotated hotspots on the actual Instagram video still, feature cards, what-to-look-for checklist, photo enlargement, and clear links back to the Family Media Network home page. Caption, date, location and before-photo limits stay stated.
 
 - Added `/stretchtek-bermuda/`, the StretchTek Bermuda stretch-ceiling featured project (published with permission), with Facebook-style theme, actual Instagram photos embedded as data URIs, interactive Finish Studio, and a copyable enquiry builder that does not submit anything. Linked from the home page and membership hub without changing emergency or rights prominence.
