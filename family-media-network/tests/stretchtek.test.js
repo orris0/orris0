@@ -59,3 +59,13 @@ test('home repair keeps demo and membership status honest', () => {
   assert.match(home, /max-width:1180px/);
   assert.match(home, /rel="canonical"/);
 });
+
+test('retail ceiling photo is actual and claims only what is visible', () => {
+  const page = read('public/stretchtek-bermuda/index.html');
+  assert.match(page, /id="retail-ceiling"/);
+  assert.match(page, /Retail ceiling with linear LED/);
+  assert.equal((page.match(/data-retail=/g) || []).length, 4);
+  assert.match(page, /Source: StretchTek Bda on Facebook/);
+  assert.match(page, /No client, location, date, price, timeline, or warranty is claimed/);
+  assert.ok((page.match(/data:image\/jpeg;base64,/g) || []).length >= 6);
+});
