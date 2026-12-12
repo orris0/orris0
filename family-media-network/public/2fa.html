@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Factor Authentication | Family Media Network</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  input, button { font-size: 1rem; padding: .4rem .6rem; margin: .25rem 0; }
+  button { cursor: pointer; }
+  #qr { display: block; margin: 1rem 0; max-width: 220px; }
+  code { background: #f0f0f0; padding: .1rem .3rem; border-radius: 4px; word-break: break-all; }
+  .ok { color: green; font-weight: bold; }
+  .bad { color: red; font-weight: bold; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>Two-Factor Authentication</h1>
+<p>Set up TOTP two-factor authentication with Google Authenticator or any
+TOTP app. <small>Secrets are encrypted before storage and backup codes are
+stored only as hashes. Where they persist depends on the server setup —
+memory by default, an encrypted file, or Vercel KV. See 2FA-SETUP.md.</small></p>
+
+<section>
+  <h2>1. Set up</h2>
+  <input id="setup-user" placeholder="username" autocomplete="username">
+  <button onclick="setup()">Generate secret &amp; QR code</button>
+  <div id="setup-out"></div>
+</section>
+
+<section>
+  <h2>2. Verify a code</h2>
+  <input id="verify-user" placeholder="username" autocomplete="username">
+  <input id="verify-token" placeholder="6-digit code" inputmode="numeric" maxlength="6">
+  <button onclick="verify()">Verify</button>
+  <div id="verify-out"></div>
+</section>
+
+<p><a href="/">Back to the home page</a></p>
+<p><small>How it works: the server creates a random secret and shows it as a
+QR code. Your authenticator app and the server both compute a 6-digit code
+from that secret and the current time (30-second steps). Matching codes prove
+you hold the secret. Backup codes are shown once at setup; each works once.
+Secrets are encrypted with a server key before storage. If the server key
+changes, existing secrets cannot be read and users must run setup again.</small></p>
+
+<script>
+async function setup() {
+  const username = document.getElementById('setup-user').value.trim();
+  const out = document.getElementById('setup-out');
+  if (!username) { out.textContent = 'Enter a username first.'; return; }
+  const r = await fetch('/api/2fa/setup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username }) });
+  const d = await r.json();
+  if (d.error) { out.textContent = d.error; return; }
+  document.getElementById('verify-user').value = username;
+  out.innerHTML = '<p>Scan with Google Authenticator:</p>'
+    + '<img id="qr" src="' + d.qrDataUrl + '" alt="QR code">'
+    + '<p>Or enter this secret manually: <code>' + d.secret + '</code></p>'
+    + '<p>Backup codes (save these, each works once): <code>' + d.backupCodes.join(', ') + '</code></p>';
+}
+async function verify() {
+  const username = document.getElementById('verify-user').value.trim();
+  const token = document.getElementById('verify-token').value.trim();
+  const out = document.getElementById('verify-out');
+  const r = await fetch('/api/2fa/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, token }) });
+  const d = await r.json();
+  out.innerHTML = d.valid
+    ? '<p class="ok">Valid code' + (d.method === 'backup-code' ? ' (backup code, now used up)' : '') + '.</p>'
+    : '<p class="bad">Invalid code' + (d.error ? ' — ' + d.error : '.') + '</p>';
+}
+</script>
+</body>
+</html>
