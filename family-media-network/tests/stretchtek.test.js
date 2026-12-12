@@ -42,10 +42,20 @@ test('home dashboard uses real counts and cards only', () => {
   assert.match(home, /Shelter sites listed<\/span><b>5<\/b>/);
   assert.match(home, /Oversight records<\/span><b>15<\/b>/);
   assert.match(home, /Membership tiers<\/span><b>3<\/b>/);
-  assert.equal((home.match(/class="feed-card"/g) || []).length, 9);
+  assert.equal((home.match(/class="feed-card"/g) || []).length, 11);
   assert.match(home, /id="themeToggle"/);
   assert.match(home, /id="dashSearch"/);
   assert.match(home, /Uploads are not active here/);
   assert.match(home, /crisis-banner/);
   assert.doesNotMatch(home, /1,248|42\.8 GB|Sarah \(Mom\)|Robert \(Dad\)|Cloud Capacity|Active now/);
+});
+
+test('home repair keeps demo and membership status honest', () => {
+  const home = read('public/index.html');
+  assert.match(home, /Tourorris Rural Retreats — demo/);
+  assert.match(home, /No real properties, prices, availability or booking/);
+  assert.match(home, /orris0\.github\.io\/Creating-a-website\//);
+  assert.match(home, /paid membership is not open/);
+  assert.match(home, /max-width:1180px/);
+  assert.match(home, /rel="canonical"/);
 });

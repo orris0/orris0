@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Family Media Network — documented NYC shelter reports, survivor rights, letters anyone can send, and contacts for independent legal help.">
   <title>Family Media Network | NYC Shelter Reports &amp; Survivor Rights</title>
+  <link rel="canonical" href="https://orris0.vercel.app/">
+  <meta name="theme-color" content="#120a24">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Family Media Network">
+  <meta property="og:title" content="Family Media Network | NYC Shelter Reports &amp; Survivor Rights">
+  <meta property="og:description" content="Documented NYC shelter reports, plain-language rights, letters anyone can send, and direct legal-help contacts. Emergency resources stay free.">
+  <meta property="og:url" content="https://orris0.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Family Media Network">
+  <meta name="twitter:description" content="NYC shelter oversight, survivor rights, letters and helplines.">
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
     .featured-strip{background:#17102b;color:#fff;padding:1.25rem 0}
@@ -61,6 +72,30 @@
     .feed-body a{color:var(--accent);font-weight:850}.like-btn{margin-left:.7rem;background:transparent;border:1px solid rgba(192,132,252,.5);color:var(--text);border-radius:999px;padding:.3rem .7rem;cursor:pointer}
     .dash-plus{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff!important;font-size:1.8rem;text-decoration:none}
     @media(max-width:760px){.dash-stats{grid-template-columns:repeat(2,1fr)}.feed-grid{grid-template-columns:1fr}.dash-count{margin-left:0}}
+
+    /* 2026-12-11 home repair: compact header, readable hero, quick actions */
+    html{scroll-behavior:smooth} section[id]{scroll-margin-top:110px}
+    :focus-visible{outline:3px solid #5eead4!important;outline-offset:3px}
+    .hero{padding:clamp(2.6rem,6vw,4.5rem) 0 clamp(2.2rem,5vw,3.5rem)}
+    .hero h1{font-size:clamp(2.35rem,5.6vw,4.6rem);line-height:1.04;max-width:760px}
+    .hero-copy{font-size:clamp(1rem,1.7vw,1.2rem)}
+    .quick-actions{background:#0d0620;padding:.8rem 0;border-bottom:1px solid rgba(192,132,252,.3)}
+    .quick-actions .container{display:flex;gap:.6rem;flex-wrap:wrap}
+    .quick-actions a{color:#fff;text-decoration:none;font-weight:800;border:1px solid rgba(192,132,252,.55);border-radius:999px;padding:.55rem .9rem}
+    .quick-actions a:first-child{background:#b83a08;border-color:#b83a08}
+    .quick-actions a:hover{text-decoration:underline}
+    body.light-theme .quick-actions{background:#e9e2ff} body.light-theme .quick-actions a{color:#24143f} body.light-theme .quick-actions a:first-child{color:#fff}
+    .back-top{position:fixed;right:1rem;bottom:5.2rem;z-index:160;display:none;border:1px solid rgba(192,132,252,.6);background:#24143f;color:#fff;border-radius:999px;padding:.65rem .9rem;font-weight:850;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .back-top.show{display:block}
+    @media(max-width:1180px){
+      .nav-toggle{display:block!important;min-width:44px;min-height:44px}
+      .main-nav{display:none;width:100%}
+      .main-nav.is-open{display:block}
+      .main-nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;padding:.7rem 0 1rem}
+      .main-nav a{display:block;padding:.7rem .6rem;border-radius:10px}
+    }
+    @media(max-width:520px){.main-nav ul{grid-template-columns:1fr}.brand{font-size:1.05rem}.theme-toggle{padding:.4rem .6rem}.quick-actions a{flex:1 1 42%;text-align:center}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -118,7 +153,9 @@
         </ul>
       </div>
     </section>
-
+    <nav class="quick-actions" aria-label="Quick actions"><div class="container">
+      <a href="oversight/#helplines">Get help</a><a href="know-your-rights/">Know your rights</a><a href="#letters">Letters</a><a href="oversight/#log">Reports</a><a href="#dashboard">Projects</a><a href="membership/">Membership</a>
+    </div></nav>
 
     <section class="featured-strip" aria-labelledby="featured-stretchtek">
       <div class="container">
@@ -146,14 +183,14 @@
             <div class="dash-stat"><span>Shelter sites listed</span><b>5</b></div>
             <div class="dash-stat"><span>Oversight records</span><b>15</b></div>
             <div class="dash-stat"><span>Membership tiers</span><b>3</b></div>
-            <div class="dash-stat"><span>Feed cards below</span><b>9</b></div>
+            <div class="dash-stat"><span>Feed cards below</span><b>11</b></div>
           </div>
           <div class="dash-tabs" role="group" aria-label="Filter dashboard feed">
-            <button type="button" class="dash-cat active" data-cat="all">All Feeds</button>
-            <button type="button" class="dash-cat" data-cat="projects">Projects</button>
-            <button type="button" class="dash-cat" data-cat="resources">Resources</button>
-            <button type="button" class="dash-cat" data-cat="media">Updates / Media</button>
-            <span class="dash-count" id="dashCount" aria-live="polite">Showing 9 items</span>
+            <button type="button" class="dash-cat active" data-cat="all" aria-pressed="true">All Feeds</button>
+            <button type="button" class="dash-cat" data-cat="projects" aria-pressed="false">Projects</button>
+            <button type="button" class="dash-cat" data-cat="resources" aria-pressed="false">Resources</button>
+            <button type="button" class="dash-cat" data-cat="media" aria-pressed="false">Updates / Media</button>
+            <span class="dash-count" id="dashCount" aria-live="polite">Showing 11 items</span>
           </div>
           <div class="dash-tools">
             <label>Search the feed<input id="dashSearch" type="search" placeholder="Search projects, resources, or tags..."></label>
@@ -162,13 +199,15 @@
           <div class="feed-grid" id="feedGrid">
 <article class="feed-card" data-cat="resources" data-section="Advocacy" data-search="shelter oversight oversight records shelters reports helplines"><div class="feed-art" aria-hidden="true">🛡</div><div class="feed-body"><span class="feed-tag">Advocacy</span><h3>Shelter Oversight</h3><p>15 documented incident records, dossiers, letters and helplines. Accounts are allegations.</p><a href="oversight/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="resources" data-section="Advocacy" data-search="know your rights rights legal accommodation interpreter"><div class="feed-art" aria-hidden="true">⚖</div><div class="feed-body"><span class="feed-tag">Advocacy</span><h3>Know Your Rights</h3><p>Plain-language rights guidance. General information, not legal advice.</p><a href="know-your-rights/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
-<article class="feed-card" data-cat="projects" data-section="Community" data-search="membership hub membership facebook tiers exclusive"><div class="feed-art" aria-hidden="true">👥</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Membership Hub</h3><p>Main Free, Exclusive for a one-time donation of $10 or more — lifetime access when checkout opens, and Family & Advocates. Checkout is disabled.</p><a href="membership/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="projects" data-section="Community" data-search="membership hub membership facebook tiers exclusive"><div class="feed-art" aria-hidden="true">👥</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Membership Hub</h3><p>Main Free, Exclusive for a one-time donation of $10 or more — lifetime access when checkout opens, and Family & Advocates. Checkout is disabled. The existing private Archive of Accountability group was chosen for membership; paid membership is not open and screening questions are held until checkout is tested.</p><a href="membership/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="media" data-section="Community" data-search="media vault — locked media vault locked trackers"><div class="feed-art" aria-hidden="true">🔒</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Media Vault — locked</h3><p>Locked preview. Sign-in is not connected and no member content is published there.</p><a href="media-vault/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="projects" data-section="Projects" data-search="stretchtek bermuda stretchtek bermuda ceiling visual guide"><div class="feed-art" aria-hidden="true">✦</div><div class="feed-body"><span class="feed-tag">Projects</span><h3>StretchTek Bermuda</h3><p>Featured stretch-ceiling project, published with permission, with a live-install visual guide.</p><a href="stretchtek-bermuda/#visual-guide">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="projects" data-section="Projects" data-search="digital creator resume template resume template creator"><div class="feed-art" aria-hidden="true">▣</div><div class="feed-body"><span class="feed-tag">Projects</span><h3>Digital Creator Resume Template</h3><p>$5 template page. Online checkout is not active yet.</p><a href="products/digital-creator-resume/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="media" data-section="Community" data-search="facebook page facebook page community"><div class="feed-art" aria-hidden="true">f</div><div class="feed-body"><span class="feed-tag">Community</span><h3>Facebook Page</h3><p>Family-media-network & community hub on Facebook.</p><a href="https://www.facebook.com/familymedianetwork">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="media" data-section="Community" data-search="html5 event development html5 facebook group web design jquery css"><div class="feed-art" aria-hidden="true">&lt;/&gt;</div><div class="feed-body"><span class="feed-tag">Community</span><h3>HTML5 Event Development</h3><p>Related public HTML5, web design and app-development group.</p><a href="https://facebook.com/groups/749574875706084/">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
 <article class="feed-card" data-cat="resources" data-section="Advocacy" data-search="letters you can send letters templates officials complaint"><div class="feed-art" aria-hidden="true">✉</div><div class="feed-body"><span class="feed-tag">Advocacy</span><h3>Letters you can send</h3><p>Templates for officials, oversight bodies and legal-help contacts.</p><a href="#letters">Open →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="projects" data-section="Projects" data-search="tourorris rural retreats demo bermuda cottages template ai images"><div class="feed-art" aria-hidden="true">⌂</div><div class="feed-body"><span class="feed-tag">Projects</span><h3>Tourorris Rural Retreats — demo</h3><p>Demo only, with AI-generated demo imagery for now. No real properties, prices, availability or booking.</p><a href="https://orris0.github.io/orris0/">Open demo →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
+<article class="feed-card" data-cat="projects" data-section="Projects" data-search="creating a website html5 event lab delegation lessons hub"><div class="feed-art" aria-hidden="true">⬡</div><div class="feed-body"><span class="feed-tag">Projects</span><h3>Creating a Website</h3><p>Live project hub with a working Event Lab and Lesson 1 on event delegation.</p><a href="https://orris0.github.io/Creating-a-website/">Open hub →</a><button type="button" class="like-btn" aria-pressed="false">♡ Like</button></div></article>
           </div>
           <p id="dashEmpty" hidden>No real cards match that search yet.</p>
           <p><a class="dash-plus" href="membership/" aria-label="Open the Membership Hub">+</a> <strong>Add your voice through the Membership Hub.</strong> Uploads are not active here, and likes on this page are page-only — nothing is sent or saved.</p>
@@ -439,8 +478,8 @@ Sincerely,
         <h2>Resources &amp; learn</h2>
         <p class="section-intro">This site is built in the open. These repositories hold code, templates and reference material behind it.</p>
         <div class="grid grid-3 resource-grid">
-          <article class="card"><h3><a href="https://github.com/orris0/academicpages.github.io" target="_blank" rel="noopener">academicpages.github.io</a></h3><p>Reference site structure and long-form documentation layout.</p></article>
-          <article class="card"><h3><a href="https://github.com/orris0/Creating-a-website" target="_blank" rel="noopener">Creating-a-website</a></h3><p>Notes on building and publishing a static site.</p></article>
+          <article class="card"><h3><a href="https://orris0.github.io/academicpages.github.io/">Academic Pages profile</a></h3><p>Professional profile, portfolio and teaching.</p></article>
+          <article class="card"><h3><a href="https://orris0.github.io/Creating-a-website/">Creating a Website</a></h3><p>Live project hub, Event Lab and lessons. <a href="https://github.com/orris0/Creating-a-website" target="_blank" rel="noopener">Source code</a></p></article>
           <article class="card"><h3><a href="https://github.com/orris0/orris0" target="_blank" rel="noopener">orris0</a></h3><p>Practical HTML5 project exercises and the Family Media Network site code.</p></article>
           <article class="card"><h3><a href="https://github.com/orris0/jquery-novice-to-ninja" target="_blank" rel="noopener">jquery-novice-to-ninja</a></h3><p>jQuery Novice to Ninja exercise files.</p></article>
           <article class="card"><h3><a href="https://github.com/orris0/css-secrets" target="_blank" rel="noopener">css-secrets</a></h3><p>CSS Secrets exercise files.</p></article>
@@ -471,6 +510,8 @@ Sincerely,
         <a href="#products">The fund</a>
         <a href="membership/">Membership</a>
         <a href="stretchtek-bermuda/">StretchTek Bermuda</a>
+        <a href="https://orris0.github.io/Creating-a-website/">Creating a Website</a>
+        <a href="https://orris0.github.io/orris0/">Tourorris demo</a>
         <a href="oversight/#helplines">Get help</a>
       </nav>
       <p class="small">Not affiliated with NYC agencies. Informational only. © 2026 Family Media Network</p>
@@ -478,7 +519,8 @@ Sincerely,
   </footer>
 
   <a class="sticky-help" href="oversight/#helplines">Get Help</a>
-  <script src="assets/js/main.js"></script>
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top">↑ Top</button>
+  <script src="assets/js/main.js" defer></script>
 
   <script>
   (function(){
@@ -489,10 +531,15 @@ Sincerely,
     t.addEventListener('click',function(){document.body.classList.toggle('light-theme');try{localStorage.setItem('fmn-theme',document.body.classList.contains('light-theme')?'light':'dark');}catch(e){}label();});
     var cat='all',cards=[].slice.call(document.querySelectorAll('.feed-card')),q=document.getElementById('dashSearch'),sec=document.getElementById('dashSection'),count=document.getElementById('dashCount'),empty=document.getElementById('dashEmpty');
     function apply(){var n=0,term=q.value.trim().toLowerCase();cards.forEach(function(c){var ok=(cat==='all'||c.dataset.cat===cat)&&(sec.value==='all'||c.dataset.section===sec.value)&&(!term||c.dataset.search.indexOf(term)>-1||c.textContent.toLowerCase().indexOf(term)>-1);c.hidden=!ok;if(ok)n++;});count.textContent='Showing '+n+' item'+(n===1?'':'s');empty.hidden=n!==0;}
-    document.querySelectorAll('.dash-cat').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('.dash-cat').forEach(function(x){x.classList.toggle('active',x===b);});apply();});});
+    document.querySelectorAll('.dash-cat').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('.dash-cat').forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});apply();});});
     q.addEventListener('input',apply);sec.addEventListener('change',apply);
     document.querySelectorAll('.like-btn').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥ Liked (page-only)':'♡ Like';});});
     apply();
+    var topBtn=document.getElementById('backTop');
+    function onScroll(){topBtn.classList.toggle('show',window.scrollY>700);}
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.brand').focus();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){var n=document.getElementById('main-nav'),b=document.querySelector('.nav-toggle');if(n&&n.classList.contains('is-open')){n.classList.remove('is-open');b.setAttribute('aria-expanded','false');b.focus();}}});
   })();
   </script>
 </body>
