@@ -53,7 +53,7 @@ test('home dashboard uses real counts and cards only', () => {
 test('home repair keeps demo and membership status honest', () => {
   const home = read('public/index.html');
   assert.match(home, /Tourorris Rural Retreats — demo/);
-  assert.match(home, /No real properties, prices, availability or booking/);
+  assert.match(home, /Clear View Suites\/Villas photos provided by Orris\. Not an official booking site; no prices, availability or booking/);
   assert.match(home, /orris0\.github\.io\/Creating-a-website\//);
   assert.match(home, /paid membership is not open/);
   assert.match(home, /max-width:1180px/);
