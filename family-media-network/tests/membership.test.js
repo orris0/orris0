@@ -148,7 +148,9 @@ test('public membership pages stay honest while launch is blocked', () => {
   assert.match(membership, /Pinned announcement/);
   assert.match(membership, /Community shortcuts/);
   assert.match(membership, /facebook\.com\/groups\/749574875706084/);
-  assert.match(membership, /private Exclusive Members group has not been verified as created/);
+  assert.match(membership, /existing Archive of Accountability group was chosen for membership on December 11, 2026/);
+  assert.match(membership, /screening is held until checkout is tested/);
+  assert.doesNotMatch(membership, /has not been verified as created/);
   assert.match(membership, /Page-only preview/);
   assert.doesNotMatch(membership, /1,248|12 members/);
 
@@ -168,6 +170,8 @@ test('public membership pages stay honest while launch is blocked', () => {
   assert.match(vault, /Stripe and Supabase are not connected/);
   assert.match(vault, /one-time donation of \$10 or more/);
   assert.doesNotMatch(vault, /\$10\/month/);
+  assert.match(vault, /existing Archive of Accountability group was chosen/);
+  assert.doesNotMatch(vault, /has not been verified as created/);
 });
 
 test('schemas hash family codes and enforce row-level security', () => {
