@@ -1,17 +1,16 @@
 const express = require('express');
 const helmet = require('helmet');
-const cors = require('cors');
 const path = require('path');
-const multer = require('multer');
 const fs = require('fs');
 
 const app = express();
 
 // Absolute privacy shield hiding backend technologies from scanning malicious software
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.disable('x-powered-by');
+// Same-origin site: no open CORS policy is needed.
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
 // Serve frontend directories
 app.use(express.static(path.join(__dirname, 'public')));
@@ -42,34 +41,6 @@ function sendHomePage(req, res) {
 app.get('/', sendHomePage);
 app.get('/home', sendHomePage);
 
-// Secure Media Pipeline: Encrypts incoming files and isolates metadata
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        const uploadPath = path.join(__dirname, 'uploads');
-        if (!fs.existsSync(uploadPath)) fs.mkdirSync(uploadPath);
-        cb(null, uploadPath);
-    },
-    filename: (req, file, cb) => {
-        // Obfuscate filenames completely to break tracking matrices
-        const randomString = Math.random().toString(36).substring(2, 15);
-        const fileExt = path.extname(file.originalname).toLowerCase();
-        cb(null, `EVIDENCE-${Date.now()}-${randomString}${fileExt}`);
-    }
-});
-
-// Enforce strict file filters protecting server from exploit uploads
-const upload = multer({
-    storage: storage,
-    limits: { fileSize: 10 * 1024 * 1024 }, // Max 10MB per document
-    fileFilter: (req, file, cb) => {
-        const allowedTypes = /jpeg|jpg|png|pdf|doc|docx/;
-        const mimeType = allowedTypes.test(file.mimetype);
-        const extName = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-        if (mimeType && extName) return cb(null, true);
-        cb(new Error("File structure type forbidden. Only standard images and docs allowed."));
-    }
-});
-
 // Dynamic API Endpoints
 app.get('/api/bookshelf', (req, res) => {
     res.json([
@@ -80,21 +51,10 @@ app.get('/api/bookshelf', (req, res) => {
     ]);
 });
 
-// Incident Logger API with Anonymity Enforcement
-app.post('/api/report', upload.single('evidenceFile'), (req, res) => {
-    try {
-        const { shelter, description } = req.body;
-        if (!shelter || !description) {
-            return res.status(400).json({ error: "Missing required tracking data matrices." });
-        }
-        
-        // PRIVACY ENFORCEMENT: Never write req.ip, req.headers, or user geolocations to memory.
-        console.log(`[SECURE INCIDENT LOGGED] Target: ${shelter} | File Stored: ${req.file ? req.file.filename : 'None'}`);
-        
-        res.status(200).json({ status: "success", message: "Data packet locked down anonymously." });
-    } catch (err) {
-        res.status(500).json({ error: "Secure pipeline transmission fault occurred." });
-    }
+// Report intake is NOT connected: Vercel serverless storage does not
+// persist and no reviewed backend exists yet. Never claim success.
+app.post('/api/report', (req, res) => {
+    res.status(503).json({ error: "Report intake is not connected yet. Nothing was received or stored." });
 });
 
 // Explicit Facility Array Router
@@ -112,12 +72,15 @@ app.use('/api/*', (req, res) => res.status(404).json({ error: "API data target m
 // FIX (2026-12-04): Root public/index.html does not exist, so the old
 // catch-all would fail. Reuse sendHomePage, which falls back to the
 // family-media-network home page.
-app.get('*', sendHomePage);
+app.use((req, res) => {
+    if (req.method !== 'GET') return res.status(404).json({ error: "Not found." });
+    return res.status(404).sendFile(path.join(__dirname, 'family-media-network', 'public', '404.html'));
+});
 
 // Error Interceptor Layer
 app.use((err, req, res, next) => {
-    if (req.originalUrl.startsWith('/api/')) return res.status(500).json({ error: err.message || "Internal system block." });
-    res.status(500).send("A secure structural system redirect occurred. No tracking profiles were logged.");
+    if (req.originalUrl.startsWith('/api/')) return res.status(500).json({ error: "Internal server error." });
+    res.status(500).send("Internal server error.");
 });
 
 // FIX (2026-12-02): The second error handler below was in the
