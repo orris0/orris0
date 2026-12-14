@@ -42,7 +42,7 @@ test('home dashboard uses real counts and cards only', () => {
   assert.match(home, /Shelter sites listed<\/span><b>5<\/b>/);
   assert.match(home, /Oversight records<\/span><b>15<\/b>/);
   assert.match(home, /Membership tiers<\/span><b>3<\/b>/);
-  assert.equal((home.match(/class="feed-card"/g) || []).length, 11);
+  assert.equal((home.match(/class="feed-card"/g) || []).length, 12);
   assert.match(home, /id="themeToggle"/);
   assert.match(home, /id="dashSearch"/);
   assert.match(home, /Uploads are not active here/);
@@ -68,4 +68,14 @@ test('retail ceiling photo is actual and claims only what is visible', () => {
   assert.match(page, /Source: StretchTek Bda on Facebook/);
   assert.match(page, /No client, location, date, price, timeline, or warranty is claimed/);
   assert.ok((page.match(/data:image\/jpeg;base64,/g) || []).length >= 6);
+});
+
+test('Healing Coalition page is linked and makes no medical promises', () => {
+  const page = read('public/healing-coalition/index.html');
+  assert.match(page, /The Healing Coalition against Cancer/);
+  assert.match(page, /facebook\.com\/hempifesto/);
+  assert.match(page, /not medical advice/);
+  assert.match(page, /data:image\/jpeg;base64,/);
+  assert.doesNotMatch(page, /noindex|perfect health/i);
+  assert.match(read('public/index.html'), /href="healing-coalition\/"/);
 });
