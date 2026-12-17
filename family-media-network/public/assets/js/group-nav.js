@@ -44,6 +44,7 @@
     '<a href="/membership/">Membership</a>' +
     '<a href="/volunteer-advocates/">Volunteer Advocates</a>' +
     '<a href="/healing-coalition/">Healing Coalition</a>' +
+    '<a href="/shelter-media/">Shelter Media</a>' +
     '<a href="/learn/">Learn</a>' +
     '<a href="https://www.facebook.com/familymedianetwork">Facebook Page</a></nav>' +
     '<div class="gmn-welcome" id="gmn-welcome"><strong>WELCOME:</strong> Family Media Network public hub for group members &amp; family media sharing preview \u2014 private member access is not open yet.' +
