@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Web Development — Family Media Network</title>
+<meta name="description" content="Free step-by-step HTML, CSS, JavaScript, Bootstrap, PHP and MySQL learning path built from Orris's Folder-projects course folders.">
+<link rel="canonical" href="https://orris0.vercel.app/learn/">
+<meta property="og:title" content="Learn Web Development — Family Media Network"><meta property="og:description" content="17 sections, 131 lessons. Free learning, no enrollment."><meta property="og:type" content="website">
+<style>
+:root{--bg:#120a24;--card:rgba(255,255,255,.07);--text:#f3efff;--muted:#c4b5e8;--accent:#c084fc;--line:rgba(192,132,252,.35)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:9}
+header,main,footer{max-width:980px;margin:auto;padding:1rem}
+.fmn-logo img{height:48px;width:auto;display:block}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;margin:.5rem 0}
+.meta,.muted{color:var(--muted)}
+.tools{position:sticky;top:0;background:rgba(18,10,36,.96);padding:.7rem 0;z-index:5;border-bottom:1px solid var(--line)}
+.tools input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1a0f33;color:var(--text);padding:.7rem;font-size:1rem}
+nav.courses{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 0}nav.courses a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.course{margin:2rem 0}.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
+pre{overflow-x:auto;background:#0a0618;border-radius:12px;padding:1rem}code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+.copy{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#2a1650;color:var(--text);padding:.5rem 1rem;cursor:pointer}
+.done{display:flex;gap:.6rem;align-items:center;min-height:44px}.done input{width:24px;height:24px}
+progress{width:100%;height:22px}footer{border-top:1px solid var(--line);color:var(--muted)}
+:focus-visible{outline:3px solid #f5b921;outline-offset:2px}
+</style></head><body>
+<a class="skip" href="#main">Skip to lessons</a>
+<header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
+<h1>Learn Web Development</h1>
+<p>A free, step-by-step learning path — HTML, CSS, JavaScript, Bootstrap, PHP, forms, cookies, sessions and MySQL — organized from the complete Folder-projects course structure: <strong>17 sections</strong> and <strong>131 lessons</strong>, in the original folder order.</p>
+<p class="muted">No enrollment, no price, and no certificate is offered here. Your progress checkmarks are saved only in this browser. Lesson summaries, code examples and exercises on this page were newly written for this site from the folder structure; your original project files stay in your Google Drive.</p>
+<p><label for="progressBar"><strong>Your progress:</strong> <span id="progressText">0 of 131 lessons</span></label><progress id="progressBar" max="131" value="0"></progress></p>
+</header>
+<main id="main">
+<div class="tools"><label for="search"><strong>Search lessons</strong></label><input id="search" type="search" placeholder="Try: forms, arrays, MySQL, Bootstrap…" autocomplete="off"><p id="searchStatus" class="muted" aria-live="polite"></p>
+<nav class="courses" aria-label="Course sections"><a href="#1-introduction-to-html">1-Introduction to HTML</a><a href="#2-intermediate-html">2-Intermediate HTML</a><a href="#3-introduction-to-css">3-Introduction to CSS</a><a href="#4-intermediate-css">4-Intermediate CSS</a><a href="#5-html-and-css-projects">5-HTML and CSS Projects</a><a href="#6-introduction-to-javascript">6-Introduction to JavaScript</a><a href="#7-javascript-language-syntax">7-JavaScript Language Syntax</a><a href="#8-intermediate-javascript">8-Intermediate JavaScript</a><a href="#9-projects-in-javascript">9-Projects in JavaScript</a><a href="#10-bootstrap">10-Bootstrap</a><a href="#11-forms-cookies-and-sessions">11-Forms, Cookies and Sessions</a><a href="#12-mysql-basics">12-MySQL Basics</a><a href="#13-phpmyadmin">13-PhpMyAdmin</a><a href="#14-mysql-statements">14-MySQL Statements</a><a href="#15-mysql-with-pdo">15-MySQL with PDO</a><a href="#16-mysql-with-mysqli">16-MySQL with MySQLi</a><a href="#17-phpkart-com">17-PHPKart.com</a></nav></div>
+<section class="course" id="1-introduction-to-html" data-section="introduction to html"><h2>1. Introduction to HTML</h2><p class="meta">14 lessons · built from the “1-Introduction to HTML” folder in Folder-projects</p><article class="lesson" data-search="introduction to html what is html">
+<h3>1.1 What is HTML</h3><p>Learn What is HTML step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for What is HTML">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “What is HTML”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-0-what-is-html"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html structure of html">
+<h3>1.2 Structure of HTML</h3><p>Learn Structure of HTML step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Structure of HTML">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Structure of HTML”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-1-structure-of-html"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html first html page">
+<h3>1.3 First HTML Page</h3><p>Learn First HTML Page step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for First HTML Page">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “First HTML Page”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-2-first-html-page"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html html boilerplate">
+<h3>1.4 HTML Boilerplate</h3><p>Learn HTML Boilerplate step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for HTML Boilerplate">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “HTML Boilerplate”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-3-html-boilerplate"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html headings">
+<h3>1.5 Headings</h3><p>Learn Headings step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Headings">Copy code</button><pre><code>&lt;h1&gt;Main title&lt;/h1&gt;
+&lt;h2&gt;Section title&lt;/h2&gt;
+&lt;p&gt;Use headings in order.&lt;/p&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Headings”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-4-headings"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html paragraphs and comments">
+<h3>1.6 Paragraphs and Comments</h3><p>Learn Paragraphs and Comments step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Paragraphs and Comments">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Paragraphs and Comments”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-5-paragraphs-and-comments"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html horizontal lines and line breaks">
+<h3>1.7 Horizontal Lines and Line Breaks</h3><p>Learn Horizontal Lines and Line Breaks step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Horizontal Lines and Line Breaks">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Horizontal Lines and Line Breaks”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-6-horizontal-lines-and-line-breaks"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html strong, emphasis, underline and italics">
+<h3>1.8 Strong, Emphasis, Underline and Italics</h3><p>Learn Strong, Emphasis, Underline and Italics step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Strong, Emphasis, Underline and Italics">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Strong, Emphasis, Underline and Italics”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-7-strong-emphasis-underline-and-italics"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html pre and code tags">
+<h3>1.9 Pre and Code Tags</h3><p>Learn Pre and Code Tags step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Pre and Code Tags">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Pre and Code Tags”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-8-pre-and-code-tags"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html lists">
+<h3>1.10 Lists</h3><p>Learn Lists step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Lists">Copy code</button><pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Lists”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-9-lists"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html links">
+<h3>1.11 Links</h3><p>Learn Links step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Links">Copy code</button><pre><code>&lt;a href=&quot;https://orris0.vercel.app/learn/&quot;&gt;Open the learning hub&lt;/a&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Links”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-10-links"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html article">
+<h3>1.12 Article</h3><p>Learn Article step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Article">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Article”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-11-article"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html additional tags">
+<h3>1.13 Additional Tags</h3><p>Learn Additional Tags step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Additional Tags">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Additional Tags”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-12-additional-tags"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to html newspaper exercise">
+<h3>1.14 NewsPaper Exercise</h3><p>Learn NewsPaper Exercise step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for NewsPaper Exercise">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “NewsPaper Exercise”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="1-introduction-to-html-13-newspaper-exercise"> Mark lesson complete</label></article></section><section class="course" id="2-intermediate-html" data-section="intermediate html"><h2>2. Intermediate HTML</h2><p class="meta">13 lessons · built from the “2-Intermediate HTML” folder in Folder-projects</p><article class="lesson" data-search="intermediate html creating tables">
+<h3>2.1 Creating Tables</h3><p>Learn Creating Tables step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Creating Tables">Copy code</button><pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Topic&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Learning&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Creating Tables”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-1-creating-tables"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html embed contents">
+<h3>2.2 Embed Contents</h3><p>Learn Embed Contents step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Embed Contents">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Embed Contents”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-2-embed-contents"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html project-download audio files">
+<h3>2.3 Project-Download Audio Files</h3><p>Learn Project-Download Audio Files step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project-Download Audio Files">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Project-Download Audio Files”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-3-project-download-audio-files"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html working with forms">
+<h3>2.4 Working with Forms</h3><p>Learn Working with Forms step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Working with Forms">Copy code</button><pre><code>&lt;form&gt;
+  &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
+  &lt;input id=&quot;name&quot; name=&quot;name&quot; required&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Working with Forms”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-4-working-with-forms"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html project-contact form">
+<h3>2.5 Project-Contact Form</h3><p>Learn Project-Contact Form step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project-Contact Form">Copy code</button><pre><code>&lt;form&gt;
+  &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
+  &lt;input id=&quot;name&quot; name=&quot;name&quot; required&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Project-Contact Form”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-5-project-contact-form"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html meta tags">
+<h3>2.6 Meta Tags</h3><p>Learn Meta Tags step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Meta Tags">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Meta Tags”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-6-meta-tags"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html div and span">
+<h3>2.7 Div and Span</h3><p>Learn Div and Span step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Div and Span">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Div and Span”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-7-div-and-span"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html whitespaces">
+<h3>2.8 Whitespaces</h3><p>Learn Whitespaces step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Whitespaces">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Whitespaces”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-8-whitespaces"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html iframes">
+<h3>2.9 iFrames</h3><p>Learn iFrames step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for iFrames">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “iFrames”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-9-iframes"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html project-documentation website">
+<h3>2.10 Project-Documentation Website</h3><p>Learn Project-Documentation Website step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project-Documentation Website">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Project-Documentation Website”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-10-project-documentation-website"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html additional html tags">
+<h3>2.11 Additional HTML Tags</h3><p>Learn Additional HTML Tags step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Additional HTML Tags">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Additional HTML Tags”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-11-additional-html-tags"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html list all html tags in single page">
+<h3>2.12 List all HTML Tags in Single Page</h3><p>Learn List all HTML Tags in Single Page step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for List all HTML Tags in Single Page">Copy code</button><pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “List all HTML Tags in Single Page”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-12-list-all-html-tags-in-single-page"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate html personal website">
+<h3>2.13 Personal Website</h3><p>Learn Personal Website step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Personal Website">Copy code</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;My first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Create a small practice page for “Personal Website”, open it in your browser, and fix anything that does not look or read as expected.</p>
+<label class="done"><input type="checkbox" data-progress="2-intermediate-html-13-personal-website"> Mark lesson complete</label></article></section><section class="course" id="3-introduction-to-css" data-section="introduction to css"><h2>3. Introduction to CSS</h2><p class="meta">12 lessons · built from the “3-Introduction to CSS” folder in Folder-projects</p><article class="lesson" data-search="introduction to css what is css">
+<h3>3.1 What is CSS</h3><p>Learn What is CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for What is CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “What is CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-1-what-is-css"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css inline css">
+<h3>3.2 Inline CSS</h3><p>Learn Inline CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Inline CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Inline CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-2-inline-css"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css css comments">
+<h3>3.3 CSS Comments</h3><p>Learn CSS Comments step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for CSS Comments">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “CSS Comments”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-3-css-comments"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css internal css">
+<h3>3.4 Internal CSS</h3><p>Learn Internal CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Internal CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Internal CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-4-internal-css"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css external css">
+<h3>3.5 External CSS</h3><p>Learn External CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for External CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “External CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-5-external-css"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css linking css">
+<h3>3.6 Linking CSS</h3><p>Learn Linking CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Linking CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Linking CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-6-linking-css"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css how to debug css">
+<h3>3.7 How to Debug CSS</h3><p>Learn How to Debug CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for How to Debug CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “How to Debug CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-7-how-to-debug-css"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css css selectors">
+<h3>3.8 CSS Selectors</h3><p>Learn CSS Selectors step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for CSS Selectors">Copy code</button><pre><code>h1 { color: #7c3aed; }
+.intro { font-size: 1.1rem; }
+#main { max-width: 70ch; margin: auto; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “CSS Selectors”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-8-css-selectors"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css pseudo class and elements">
+<h3>3.9 Pseudo Class and Elements</h3><p>Learn Pseudo Class and Elements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Pseudo Class and Elements">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Pseudo Class and Elements”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-9-pseudo-class-and-elements"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css css rules">
+<h3>3.10 CSS Rules</h3><p>Learn CSS Rules step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for CSS Rules">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “CSS Rules”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-10-css-rules"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css colors and text">
+<h3>3.11 Colors and Text</h3><p>Learn Colors and Text step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Colors and Text">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Colors and Text”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-11-colors-and-text"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to css project">
+<h3>3.12 Project</h3><p>Learn Project step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Project”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="3-introduction-to-css-12-project"> Mark lesson complete</label></article></section><section class="course" id="4-intermediate-css" data-section="intermediate css"><h2>4. Intermediate CSS</h2><p class="meta">7 lessons · built from the “4-Intermediate CSS” folder in Folder-projects</p><article class="lesson" data-search="intermediate css css box">
+<h3>4.1 CSS Box</h3><p>Learn CSS Box step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for CSS Box">Copy code</button><pre><code>.box {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #7c3aed;
+  margin: 16px auto;
+  box-sizing: border-box;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “CSS Box”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-1-css-box"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate css css floating columns">
+<h3>4.2 CSS Floating Columns</h3><p>Learn CSS Floating Columns step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for CSS Floating Columns">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “CSS Floating Columns”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-2-css-floating-columns"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate css positioning elements">
+<h3>4.3 Positioning Elements</h3><p>Learn Positioning Elements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Positioning Elements">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Positioning Elements”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-3-positioning-elements"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate css display inline or block">
+<h3>4.4 Display Inline or Block</h3><p>Learn Display Inline or Block step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Display Inline or Block">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Display Inline or Block”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-4-display-inline-or-block"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate css layout with css">
+<h3>4.5 Layout with CSS</h3><p>Learn Layout with CSS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Layout with CSS">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Layout with CSS”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-6-layout-with-css"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate css import google fonts">
+<h3>4.6 Import Google Fonts</h3><p>Learn Import Google Fonts step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Import Google Fonts">Copy code</button><pre><code>@import url(&#x27;https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap&#x27;);
+body { font-family: Inter, Arial, sans-serif; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Import Google Fonts”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-7-import-google-fonts"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate css favicons">
+<h3>4.7 Favicons</h3><p>Learn Favicons step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Favicons">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Favicons”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="4-intermediate-css-8-favicons"> Mark lesson complete</label></article></section><section class="course" id="5-html-and-css-projects" data-section="html and css projects"><h2>5. HTML and CSS Projects</h2><p class="meta">6 lessons · built from the “5-HTML and CSS Projects” folder in Folder-projects</p><article class="lesson" data-search="html and css projects website layout">
+<h3>5.1 Website Layout</h3><p>Learn Website Layout step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Website Layout">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Website Layout”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="5-html-and-css-projects-1-website-layout"> Mark lesson complete</label></article><article class="lesson" data-search="html and css projects personal website">
+<h3>5.2 Personal Website</h3><p>Learn Personal Website step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Personal Website">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Personal Website”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="5-html-and-css-projects-2-personal-website"> Mark lesson complete</label></article><article class="lesson" data-search="html and css projects product landing page">
+<h3>5.3 Product Landing Page</h3><p>Learn Product Landing Page step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Product Landing Page">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Product Landing Page”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="5-html-and-css-projects-3-product-landing-page"> Mark lesson complete</label></article><article class="lesson" data-search="html and css projects survey page">
+<h3>5.4 Survey Page</h3><p>Learn Survey Page step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Survey Page">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Survey Page”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="5-html-and-css-projects-4-survey-page"> Mark lesson complete</label></article><article class="lesson" data-search="html and css projects google home page">
+<h3>5.5 Google Home Page</h3><p>Learn Google Home Page step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Google Home Page">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Google Home Page”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="5-html-and-css-projects-5-google-home-page"> Mark lesson complete</label></article><article class="lesson" data-search="html and css projects coming soon page">
+<h3>5.6 Coming Soon Page</h3><p>Learn Coming Soon Page step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Coming Soon Page">Copy code</button><pre><code>/* Example */
+.card {
+  background: #1a0f33;
+  color: #f3efff;
+  padding: 1rem;
+  border-radius: 16px;
+}</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Style a practice page for “Coming Soon Page”. Test it on a narrow phone width and a wide screen, and keep text readable in both.</p>
+<label class="done"><input type="checkbox" data-progress="5-html-and-css-projects-6-coming-soon-page"> Mark lesson complete</label></article></section><section class="course" id="6-introduction-to-javascript" data-section="introduction to javascript"><h2>6. Introduction to JavaScript</h2><p class="meta">8 lessons · built from the “6-Introduction to JavaScript” folder in Folder-projects</p><article class="lesson" data-search="introduction to javascript introduction to javascript">
+<h3>6.1 Introduction to JavaScript</h3><p>Learn Introduction to JavaScript step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Introduction to JavaScript">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Introduction to JavaScript”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-1-introduction-to-javascript"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript internal js">
+<h3>6.2 Internal JS</h3><p>Learn Internal JS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Internal JS">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Internal JS”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-2-internal-js"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript comments">
+<h3>6.3 Comments</h3><p>Learn Comments step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Comments">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Comments”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-3-comments"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript external js">
+<h3>6.4 External JS</h3><p>Learn External JS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for External JS">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “External JS”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-4-external-js"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript inline js">
+<h3>6.5 Inline JS</h3><p>Learn Inline JS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Inline JS">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Inline JS”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-5-inline-js"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript exercise with js">
+<h3>6.6 Exercise with JS</h3><p>Learn Exercise with JS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Exercise with JS">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Exercise with JS”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-6-exercise-with-js"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript javascript terminology">
+<h3>6.7 JavaScript Terminology</h3><p>Learn JavaScript Terminology step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for JavaScript Terminology">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “JavaScript Terminology”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-7-javascript-terminology"> Mark lesson complete</label></article><article class="lesson" data-search="introduction to javascript debug js">
+<h3>6.8 Debug JS</h3><p>Learn Debug JS step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Debug JS">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Debug JS”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="6-introduction-to-javascript-8-debug-js"> Mark lesson complete</label></article></section><section class="course" id="7-javascript-language-syntax" data-section="javascript language syntax"><h2>7. JavaScript Language Syntax</h2><p class="meta">18 lessons · built from the “7-JavaScript Language Syntax” folder in Folder-projects</p><article class="lesson" data-search="javascript language syntax identifiers">
+<h3>7.1 Identifiers</h3><p>Learn Identifiers step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Identifiers">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Identifiers”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-1-identifiers"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax variables &amp; constants">
+<h3>7.2 Variables &amp; Constants</h3><p>Learn Variables &amp; Constants step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Variables &amp; Constants">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Variables &amp; Constants”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-2-variables-constants"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax primitives">
+<h3>7.3 Primitives</h3><p>Learn Primitives step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Primitives">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Primitives”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-3-primitives"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax keywords">
+<h3>7.4 Keywords</h3><p>Learn Keywords step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Keywords">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Keywords”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-4-keywords"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax reserved words">
+<h3>7.5 Reserved Words</h3><p>Learn Reserved Words step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Reserved Words">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Reserved Words”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-5-reserved-words"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax assignments">
+<h3>7.6 Assignments</h3><p>Learn Assignments step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Assignments">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Assignments”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-6-assignments"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax comparison">
+<h3>7.7 Comparison</h3><p>Learn Comparison step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Comparison">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Comparison”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-7-comparison"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax arithmetic">
+<h3>7.8 Arithmetic</h3><p>Learn Arithmetic step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Arithmetic">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Arithmetic”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-8-arithmetic"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax logical">
+<h3>7.9 Logical</h3><p>Learn Logical step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Logical">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Logical”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-9-logical"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax strings operations">
+<h3>7.10 Strings Operations</h3><p>Learn Strings Operations step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Strings Operations">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Strings Operations”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-10-strings-operations"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax quotes">
+<h3>7.11 Quotes</h3><p>Learn Quotes step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Quotes">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Quotes”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-11-quotes"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax boolean">
+<h3>7.12 Boolean</h3><p>Learn Boolean step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Boolean">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Boolean”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-12-boolean"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax arrays">
+<h3>7.13 Arrays</h3><p>Learn Arrays step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Arrays">Copy code</button><pre><code>const topics = [&#x27;HTML&#x27;,&#x27;CSS&#x27;,&#x27;JavaScript&#x27;];
+topics.push(&#x27;Bootstrap&#x27;);
+console.log(topics.join(&#x27;, &#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Arrays”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-13-arrays"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax date and time">
+<h3>7.14 Date and Time</h3><p>Learn Date and Time step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Date and Time">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Date and Time”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-14-date-and-time"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax if statements">
+<h3>7.15 If Statements</h3><p>Learn If Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for If Statements">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “If Statements”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-15-if-statements"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax switch statements">
+<h3>7.16 Switch Statements</h3><p>Learn Switch Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Switch Statements">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Switch Statements”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-16-switch-statements"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax while statements">
+<h3>7.17 While Statements</h3><p>Learn While Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for While Statements">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “While Statements”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-17-while-statements"> Mark lesson complete</label></article><article class="lesson" data-search="javascript language syntax for statements">
+<h3>7.18 for Statements</h3><p>Learn for Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for for Statements">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “for Statements”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="7-javascript-language-syntax-18-for-statements"> Mark lesson complete</label></article></section><section class="course" id="8-intermediate-javascript" data-section="intermediate javascript"><h2>8. Intermediate JavaScript</h2><p class="meta">9 lessons · built from the “8-Intermediate JavaScript” folder in Folder-projects</p><article class="lesson" data-search="intermediate javascript functions">
+<h3>8.1 Functions</h3><p>Learn Functions step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Functions">Copy code</button><pre><code>function add(a, b) { return a + b; }
+console.log(add(2, 3)); // 5</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Functions”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-1-functions"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript objects">
+<h3>8.2 Objects</h3><p>Learn Objects step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Objects">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Objects”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-2-objects"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript events">
+<h3>8.3 Events</h3><p>Learn Events step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Events">Copy code</button><pre><code>document.querySelector(&#x27;button&#x27;)
+  .addEventListener(&#x27;click&#x27;, () =&gt; alert(&#x27;Clicked!&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Events”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-3-events"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript debugging">
+<h3>8.4 Debugging</h3><p>Learn Debugging step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Debugging">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Debugging”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-4-debugging"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript common errors">
+<h3>8.5 Common Errors</h3><p>Learn Common Errors step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Common Errors">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Common Errors”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-5-common-errors"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript try catch block">
+<h3>8.6 Try Catch Block</h3><p>Learn Try Catch Block step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Try Catch Block">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Try Catch Block”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-6-try-catch-block"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript find an element by id">
+<h3>8.7 Find an Element by ID</h3><p>Learn Find an Element by ID step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Find an Element by ID">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Find an Element by ID”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-7-find-an-element-by-id"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript update the element data">
+<h3>8.8 Update the Element Data</h3><p>Learn Update the Element Data step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Update the Element Data">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Update the Element Data”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-8-update-the-element-data"> Mark lesson complete</label></article><article class="lesson" data-search="intermediate javascript access form elements">
+<h3>8.9 Access Form Elements</h3><p>Learn Access Form Elements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Access Form Elements">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Access Form Elements”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="8-intermediate-javascript-9-access-form-elements"> Mark lesson complete</label></article></section><section class="course" id="9-projects-in-javascript" data-section="projects in javascript"><h2>9. Projects in JavaScript</h2><p class="meta">4 lessons · built from the “9-Projects in JavaScript” folder in Folder-projects</p><article class="lesson" data-search="projects in javascript project 1 - access browser url">
+<h3>9.1 Project 1 - Access Browser URL</h3><p>Learn Project 1 - Access Browser URL step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project 1 - Access Browser URL">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Project 1 - Access Browser URL”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="9-projects-in-javascript-1-project-1-access-browser-url"> Mark lesson complete</label></article><article class="lesson" data-search="projects in javascript project 2 - form validation">
+<h3>9.2 Project 2 - Form Validation</h3><p>Learn Project 2 - Form Validation step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project 2 - Form Validation">Copy code</button><pre><code>// Example
+const topic = &#x27;JavaScript&#x27;;
+function greet(name) {
+  return `Hello ${name}, let&#x27;s learn ${topic}!`;
+}
+console.log(greet(&#x27;learner&#x27;));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Project 2 - Form Validation”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="9-projects-in-javascript-2-project-2-form-validation"> Mark lesson complete</label></article><article class="lesson" data-search="projects in javascript project 3 - guessing number game">
+<h3>9.3 Project 3 - Guessing Number Game</h3><p>Learn Project 3 - Guessing Number Game step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project 3 - Guessing Number Game">Copy code</button><pre><code>const secret = Math.floor(Math.random()*10)+1;
+let guess = 5;
+console.log(guess === secret ? &#x27;Correct!&#x27; : &#x27;Try again&#x27;);</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Project 3 - Guessing Number Game”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="9-projects-in-javascript-3-project-3-guessing-number-game"> Mark lesson complete</label></article><article class="lesson" data-search="projects in javascript project 4 - calculator - try yourself">
+<h3>9.4 Project 4 - Calculator - Try Yourself</h3><p>Learn Project 4 - Calculator - Try Yourself step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Project 4 - Calculator - Try Yourself">Copy code</button><pre><code>const add = (a,b) =&gt; a + b;
+const subtract = (a,b) =&gt; a - b;
+console.log(add(8,2), subtract(8,2));</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “Project 4 - Calculator - Try Yourself”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="9-projects-in-javascript-4-project-4-calculator-try-yourself"> Mark lesson complete</label></article></section><section class="course" id="10-bootstrap" data-section="bootstrap"><h2>10. Bootstrap</h2><p class="meta">2 lessons · built from the “10-Bootstrap” folder in Folder-projects</p><article class="lesson" data-search="bootstrap startertemplate">
+<h3>10.1 startertemplate</h3><p>Learn startertemplate step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for startertemplate">Copy code</button><pre><code>&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;button class=&quot;btn btn-primary&quot;&gt;Start learning&lt;/button&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “startertemplate”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="10-bootstrap-1-startertemplate"> Mark lesson complete</label></article><article class="lesson" data-search="bootstrap myportfolio">
+<h3>10.2 myportfolio</h3><p>Learn myportfolio step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for myportfolio">Copy code</button><pre><code>&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;button class=&quot;btn btn-primary&quot;&gt;Start learning&lt;/button&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Build a small demo for “myportfolio”, change one value at a time, and check the result in the browser console.</p>
+<label class="done"><input type="checkbox" data-progress="10-bootstrap-2-myportfolio"> Mark lesson complete</label></article></section><section class="course" id="11-forms-cookies-and-sessions" data-section="forms, cookies and sessions"><h2>11. Forms, Cookies and Sessions</h2><p class="meta">7 lessons · built from the “11-Forms, Cookies and Sessions” folder in Folder-projects</p><article class="lesson" data-search="forms, cookies and sessions form get method">
+<h3>11.1 Form GET Method</h3><p>Learn Form GET Method step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Form GET Method">Copy code</button><pre><code>&lt;form method=&quot;post&quot; action=&quot;save.php&quot;&gt;
+  &lt;label&gt;Name &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Form GET Method” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-1-form-get-method"> Mark lesson complete</label></article><article class="lesson" data-search="forms, cookies and sessions form post method">
+<h3>11.2 Form POST Method</h3><p>Learn Form POST Method step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Form POST Method">Copy code</button><pre><code>&lt;form method=&quot;post&quot; action=&quot;save.php&quot;&gt;
+  &lt;label&gt;Name &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Form POST Method” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-2-form-post-method"> Mark lesson complete</label></article><article class="lesson" data-search="forms, cookies and sessions working with cookies">
+<h3>11.3 Working with Cookies</h3><p>Learn Working with Cookies step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Working with Cookies">Copy code</button><pre><code>&lt;?php
+setcookie(&#x27;learner&#x27;, &#x27;Ada&#x27;, time() + 86400, &#x27;/&#x27;);
+echo $_COOKIE[&#x27;learner&#x27;] ?? &#x27;Guest&#x27;;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Working with Cookies” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-3-working-with-cookies"> Mark lesson complete</label></article><article class="lesson" data-search="forms, cookies and sessions working with sessions">
+<h3>11.4 Working with Sessions</h3><p>Learn Working with Sessions step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Working with Sessions">Copy code</button><pre><code>&lt;?php
+session_start();
+$_SESSION[&#x27;learner&#x27;] = &#x27;Ada&#x27;;
+echo $_SESSION[&#x27;learner&#x27;];</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Working with Sessions” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-4-working-with-sessions"> Mark lesson complete</label></article><article class="lesson" data-search="forms, cookies and sessions save data to file">
+<h3>11.5 Save Data to File</h3><p>Learn Save Data to File step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Save Data to File">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Save Data to File” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-5-save-data-to-file"> Mark lesson complete</label></article><article class="lesson" data-search="forms, cookies and sessions online test project">
+<h3>11.6 Online Test Project</h3><p>Learn Online Test Project step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Online Test Project">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Online Test Project” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-6-online-test-project"> Mark lesson complete</label></article><article class="lesson" data-search="forms, cookies and sessions online calculator">
+<h3>11.7 Online Calculator</h3><p>Learn Online Calculator step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Online Calculator">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Online Calculator” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="11-forms-cookies-and-sessions-7-online-calculator"> Mark lesson complete</label></article></section><section class="course" id="12-mysql-basics" data-section="mysql basics"><h2>12. MySQL Basics</h2><p class="meta">5 lessons · built from the “12-MySQL Basics” folder in Folder-projects</p><article class="lesson" data-search="mysql basics introduction to database and mysql">
+<h3>12.1 Introduction to Database and MySQL</h3><p>Learn Introduction to Database and MySQL step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Introduction to Database and MySQL">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Introduction to Database and MySQL” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="12-mysql-basics-1-introduction-to-database-and-mysql"> Mark lesson complete</label></article><article class="lesson" data-search="mysql basics what is mysql">
+<h3>12.2 What is MySQL</h3><p>Learn What is MySQL step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for What is MySQL">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “What is MySQL” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="12-mysql-basics-2-what-is-mysql"> Mark lesson complete</label></article><article class="lesson" data-search="mysql basics what is phpmyadmin">
+<h3>12.3 What is PhpMyAdmin</h3><p>Learn What is PhpMyAdmin step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for What is PhpMyAdmin">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “What is PhpMyAdmin” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="12-mysql-basics-3-what-is-phpmyadmin"> Mark lesson complete</label></article><article class="lesson" data-search="mysql basics datatypes in mysql">
+<h3>12.4 Datatypes in MySQL</h3><p>Learn Datatypes in MySQL step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Datatypes in MySQL">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Datatypes in MySQL” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="12-mysql-basics-4-datatypes-in-mysql"> Mark lesson complete</label></article><article class="lesson" data-search="mysql basics keywords in mysql">
+<h3>12.5 Keywords in MySQL</h3><p>Learn Keywords in MySQL step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Keywords in MySQL">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Keywords in MySQL” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="12-mysql-basics-5-keywords-in-mysql"> Mark lesson complete</label></article></section><section class="course" id="13-phpmyadmin" data-section="phpmyadmin"><h2>13. PhpMyAdmin</h2><p class="meta">3 lessons · built from the “13-PhpMyAdmin” folder in Folder-projects</p><article class="lesson" data-search="phpmyadmin login and logout phpmyadmin">
+<h3>13.1 Login and Logout phpMyAdmin</h3><p>Learn Login and Logout phpMyAdmin step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Login and Logout phpMyAdmin">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Login and Logout phpMyAdmin” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="13-phpmyadmin-1-login-and-logout-phpmyadmin"> Mark lesson complete</label></article><article class="lesson" data-search="phpmyadmin create users, database and table">
+<h3>13.2 Create Users, Database and Table</h3><p>Learn Create Users, Database and Table step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Create Users, Database and Table">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Create Users, Database and Table” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="13-phpmyadmin-2-create-users-database-and-table"> Mark lesson complete</label></article><article class="lesson" data-search="phpmyadmin run sql statements">
+<h3>13.3 Run SQL Statements</h3><p>Learn Run SQL Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Run SQL Statements">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Run SQL Statements” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="13-phpmyadmin-3-run-sql-statements"> Mark lesson complete</label></article></section><section class="course" id="14-mysql-statements" data-section="mysql statements"><h2>14. MySQL Statements</h2><p class="meta">8 lessons · built from the “14-MySQL Statements” folder in Folder-projects</p><article class="lesson" data-search="mysql statements create table">
+<h3>14.1 Create Table</h3><p>Learn Create Table step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Create Table">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Create Table” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-1-create-table"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements drop table">
+<h3>14.2 Drop Table</h3><p>Learn Drop Table step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Drop Table">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Drop Table” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-2-drop-table"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements insert statements">
+<h3>14.3 Insert Statements</h3><p>Learn Insert Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Insert Statements">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Insert Statements” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-3-insert-statements"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements select statements">
+<h3>14.4 Select Statements</h3><p>Learn Select Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Select Statements">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Select Statements” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-4-select-statements"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements clause - where, limit">
+<h3>14.5 Clause - Where, Limit</h3><p>Learn Clause - Where, Limit step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Clause - Where, Limit">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Clause - Where, Limit” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-5-clause-where-limit"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements operators - isnull, like, orderby">
+<h3>14.6 Operators - ISNULL, LIKE, ORDERBY</h3><p>Learn Operators - ISNULL, LIKE, ORDERBY step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Operators - ISNULL, LIKE, ORDERBY">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Operators - ISNULL, LIKE, ORDERBY” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-6-operators-isnull-like-orderby"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements update statements">
+<h3>14.7 Update Statements</h3><p>Learn Update Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Update Statements">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Update Statements” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-7-update-statements"> Mark lesson complete</label></article><article class="lesson" data-search="mysql statements delete statements">
+<h3>14.8 Delete Statements</h3><p>Learn Delete Statements step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Delete Statements">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Delete Statements” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="14-mysql-statements-8-delete-statements"> Mark lesson complete</label></article></section><section class="course" id="15-mysql-with-pdo" data-section="mysql with pdo"><h2>15. MySQL with PDO</h2><p class="meta">7 lessons · built from the “15-MySQL with PDO” folder in Folder-projects</p><article class="lesson" data-search="mysql with pdo create table">
+<h3>15.1 Create Table</h3><p>Learn Create Table step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Create Table">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Create Table” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-1-create-table"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with pdo database connection">
+<h3>15.2 Database Connection</h3><p>Learn Database Connection step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Database Connection">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Database Connection” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-2-database-connection"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with pdo display records">
+<h3>15.3 Display Records</h3><p>Learn Display Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Display Records">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Display Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-3-display-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with pdo insert records">
+<h3>15.4 Insert Records</h3><p>Learn Insert Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Insert Records">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Insert Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-4-insert-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with pdo update records">
+<h3>15.5 Update Records</h3><p>Learn Update Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Update Records">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Update Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-5-update-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with pdo delete records">
+<h3>15.6 Delete Records</h3><p>Learn Delete Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Delete Records">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Delete Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-6-delete-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with pdo testing the application">
+<h3>15.7 Testing the Application</h3><p>Learn Testing the Application step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Testing the Application">Copy code</button><pre><code>&lt;?php
+$pdo = new PDO(&#x27;mysql:host=localhost;dbname=learn&#x27;, $user, $pass);
+$stmt = $pdo-&gt;prepare(&#x27;SELECT * FROM learners WHERE topic = ?&#x27;);
+$stmt-&gt;execute([&#x27;HTML&#x27;]);
+print_r($stmt-&gt;fetchAll());</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Testing the Application” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="15-mysql-with-pdo-7-testing-the-application"> Mark lesson complete</label></article></section><section class="course" id="16-mysql-with-mysqli" data-section="mysql with mysqli"><h2>16. MySQL with MySQLi</h2><p class="meta">7 lessons · built from the “16-MySQL with MySQLi” folder in Folder-projects</p><article class="lesson" data-search="mysql with mysqli create table">
+<h3>16.1 Create Table</h3><p>Learn Create Table step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Create Table">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Create Table” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-1-create-table"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with mysqli database connection">
+<h3>16.2 Database Connection</h3><p>Learn Database Connection step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Database Connection">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Database Connection” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-2-database-connection"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with mysqli display records">
+<h3>16.3 Display Records</h3><p>Learn Display Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Display Records">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Display Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-3-display-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with mysqli insert records">
+<h3>16.4 Insert Records</h3><p>Learn Insert Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Insert Records">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Insert Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-4-insert-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with mysqli update records">
+<h3>16.5 Update Records</h3><p>Learn Update Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Update Records">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Update Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-5-update-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with mysqli delete records">
+<h3>16.6 Delete Records</h3><p>Learn Delete Records step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Delete Records">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Delete Records” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-6-delete-records"> Mark lesson complete</label></article><article class="lesson" data-search="mysql with mysqli testing the application">
+<h3>16.7 Testing the Application</h3><p>Learn Testing the Application step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Testing the Application">Copy code</button><pre><code>&lt;?php
+$conn = new mysqli(&#x27;localhost&#x27;, $user, $pass, &#x27;learn&#x27;);
+$result = $conn-&gt;query(&#x27;SELECT * FROM learners&#x27;);
+while ($row = $result-&gt;fetch_assoc()) { echo $row[&#x27;name&#x27;]; }</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Testing the Application” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="16-mysql-with-mysqli-7-testing-the-application"> Mark lesson complete</label></article></section><section class="course" id="17-phpkart-com" data-section="phpkart.com"><h2>17. PHPKart.com</h2><p class="meta">1 lessons · built from the “17-PHPKart.com” folder in Folder-projects</p><article class="lesson" data-search="phpkart.com projects">
+<h3>17.1 Projects</h3><p>Learn Projects step by step, in the same order as the original Folder-projects course folders. Read the idea, try the code, then do the exercise before marking the lesson complete.</p>
+<div class="codewrap"><button type="button" class="copy" aria-label="Copy code for Projects">Copy code</button><pre><code>-- Example
+CREATE TABLE learners (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  topic VARCHAR(100)
+);
+INSERT INTO learners (name, topic) VALUES (&#x27;Ada&#x27;, &#x27;HTML&#x27;);
+SELECT * FROM learners;</code></pre></div>
+<p class="exercise"><strong>Exercise:</strong> Practice “Projects” in your own test database or local server, then write down what changed and how you checked it. Never use real passwords or personal data in practice code.</p>
+<label class="done"><input type="checkbox" data-progress="17-phpkart-com-projects"> Mark lesson complete</label></article></section>
+<section class="course" id="more-folders"><h2>More in Folder-projects</h2><p>The complete folder also holds these project and reference folders. They are listed here so the full structure is visible; the numbered course above is the guided path.</p><ul><li>9780596515867-master-eea9a00640f3ab768a56c2336266282913d074b3</li><li>appbuilder</li><li>Bernstein Texts of Psalms for Ch</li><li>buttonbuilder.html</li><li>cannabisinaction</li><li>chapter07</li><li>Confident Web Design Files</li><li>creating-a-Website</li><li>dream-cannabis.jpg</li><li>ebooks</li><li>Full-Stack</li><li>gallery</li><li>javascript&amp;jquery</li><li>Jquery-ui-mobile-master</li><li>js3e-master</li><li>Order -Form</li><li>Order_form_site</li><li>pro-html5-with-css-js-multimedia-master</li><li>pro-jquery-master</li><li>sample-site</li><li>test</li><li>Website Templates</li><li>www.hempsmarts</li><li>www.hempsmarts.com</li></ul>
+<p class="muted">The numbered course folders and lesson folders above are in their original Drive order. A deeper file-by-file count was paused by Drive request limits after more than 14,000 items were seen, so no total file count is claimed here.</p></section>
+</main>
+<footer><p><a href="/">Family Media Network home</a> · <a href="/volunteer-advocates/">Volunteer Advocates</a> · <a href="/membership/">Membership</a> · <a href="/healing-coalition/">Healing Coalition</a> · <a href="https://www.facebook.com/familymedianetwork">Facebook Page</a></p>
+<p>Free learning for the community. Practice code uses example data only — never put real passwords or personal information in practice projects.</p></footer>
+<script src="/assets/js/group-nav.js" defer></script>
+<script>
+(function(){
+var boxes=[].slice.call(document.querySelectorAll('[data-progress]'));
+var key='fmn-learn-progress-v1';var saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+function update(){var done=boxes.filter(function(b){return b.checked}).length;
+document.getElementById('progressBar').value=done;
+document.getElementById('progressText').textContent=done+' of '+boxes.length+' lessons';}
+boxes.forEach(function(b){b.checked=!!saved[b.dataset.progress];
+b.addEventListener('change',function(){saved[b.dataset.progress]=b.checked;
+try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}update();});});
+update();
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
+var code=btn.parentElement.querySelector('code').innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(code).then(function(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy code'},1500);});}
+});});
+var search=document.getElementById('search'),status=document.getElementById('searchStatus');
+search.addEventListener('input',function(){var q=search.value.trim().toLowerCase(),shown=0;
+document.querySelectorAll('.lesson').forEach(function(l){var ok=!q||l.dataset.search.indexOf(q)>-1;l.style.display=ok?'':'none';if(ok)shown++;});
+document.querySelectorAll('.course').forEach(function(c){var any=[].some.call(c.querySelectorAll('.lesson'),function(l){return l.style.display!=='none'});c.style.display=(!q||any||c.id==='more-folders')?'':'none';});
+status.textContent=q?shown+' lesson(s) match “'+search.value+'”':'';});
+})();
+</script></body></html>

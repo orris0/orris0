@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const page=fs.readFileSync(__dirname+'/../public/learn/index.html','utf8');
+const home=fs.readFileSync(__dirname+'/../public/index.html','utf8');
+const nav=fs.readFileSync(__dirname+'/../public/assets/js/group-nav.js','utf8');
+assert(page.includes('17 sections')&&page.includes('131 lessons'));
+assert.strictEqual((page.match(/data-progress=/g)||[]).length,131);
+assert(page.includes('localStorage')&&page.includes('Copy code')&&page.includes('id="search"'));
+assert(page.includes('No enrollment, no price, and no certificate'));
+assert(home.includes('href="learn/"')&&nav.includes('/learn/'));
+console.log('learn tests passed');
