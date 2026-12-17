@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hemp Smarts Site Planner — Family Media Network Apps</title>
+<meta name="description" content="Plan an educational hemp-information website: pages, sources and honesty rules.">
+<link rel="canonical" href="https://orris0.vercel.app/apps/hemp-smarts-site-planner/">
+<meta property="og:title" content="Hemp Smarts Site Planner — Family Media Network"><meta property="og:description" content="Plan an educational hemp-information website: pages, sources and honesty rules."><meta property="og:type" content="website">
+<style>:root{--bg:#120a24;--card:rgba(255,255,255,.07);--text:#f3efff;--muted:#c4b5e8;--accent:#c084fc;--line:rgba(192,132,252,.35);--gold:#f5b921}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3b1470,var(--bg));color:var(--text);line-height:1.6}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:9}
+header,main,footer{max-width:1020px;margin:auto;padding:1rem}.fmn-logo img{height:48px;width:auto;display:block}
+h1{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.1;margin:.5rem 0}.muted{color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem}
+label{display:block;font-weight:700;margin:.6rem 0 .25rem}input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1a0f33;color:var(--text);padding:.65rem;font-size:1rem}
+textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace}button,.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#2a1650;color:var(--text);padding:.6rem 1.1rem;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;margin:.25rem .25rem .25rem 0}
+button:hover,.btn:hover{background:#3b1d6e}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+pre{overflow-x:auto;background:#0a0618;border-radius:12px;padding:1rem}code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem;text-align:left}th{background:#2a1650}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);color:var(--muted)}.out{white-space:pre-wrap;background:#0a0618;border-radius:12px;padding:1rem;min-height:3rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}</style></head><body>
+<a class="skip" href="#main">Skip to app</a>
+<header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
+<p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/">Learn Web Development</a></p>
+<h1>Hemp Smarts Site Planner</h1><p>Plan an educational hemp-information website: pages, sources and honesty rules.</p>
+<p class="muted">Free practice app built from the “www.hempsmarts.com” folder project, with newly written content. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
+<main id="main"><section class="panel"><div class="row"><div><label for="f0">Site name</label><input id="f0" value="Hemp Smarts"></div><div><label for="f1">Audience</label><input id="f1" value="Curious learners"></div><div><label for="f2">Pages (comma list)</label><input id="f2" value="Home, History, Industry, Policy, Sources"></div><div><label for="f3">Source rule</label><input id="f3" value="Cite official and peer-reviewed sources"></div><div><label for="f4">What we never do</label><input id="f4" value="Sell products or promise medical benefits"></div></div>
+<div class="row"><button id="gen">Generate plan</button><button id="copy">Copy plan</button><button id="dl">Download plan</button></div></section>
+<section class="panel"><h2>Your plan</h2><div class="out" id="out" aria-live="polite"></div></section></main>
+<footer><p><a href="/apps/">Apps hub</a> · <a href="/learn/">Learn</a> · <a href="/">Family Media Network home</a></p>
+<p>Built from Orris's Folder-projects structure. Simulations and demos are labeled; no live backend, sales, or checkout is connected to this app.</p></footer>
+<script src="/assets/js/group-nav.js"></script>
+<script>function $(i){return document.getElementById(i)}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t)}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+var TPL="EDUCATIONAL SITE PLAN: {0}\nAudience: {1}\nPages: {2}\nSource rule: {3}\nNever: {4}\n\nBefore publishing:\n- Every claim sourced and dated.\n- No sales, medical promises, or growing instructions.\n- Clear disclaimer: education only.";
+function gen(){var vals=[$('f0').value,$('f1').value,$('f2').value,$('f3').value,$('f4').value];
+var out=TPL;vals.forEach(function(v,i){out=out.split('{'+i+'}').join(v||'(blank)')});
+$('out').textContent=out;save('b2-hemp-smarts-site-planner',vals);return out}
+var saved=load('b2-hemp-smarts-site-planner',null);if(saved)saved.forEach(function(v,i){var el=$('f'+i);if(el)el.value=v});
+$('gen').onclick=gen;$('copy').onclick=function(){copyText(gen())};$('dl').onclick=function(){download('hemp-smarts-site-planner-plan.txt',gen())};gen();</script></body></html>
