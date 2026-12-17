@@ -248,6 +248,15 @@
   .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
   .faq summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
   .faq p{color:var(--muted);margin:8px 0 4px;max-width:72ch}
+
+/* Family Media Network logo home button */
+.fmn-logo-btn{display:inline-flex!important;align-items:center;gap:9px;min-height:44px;padding:5px 14px 5px 8px!important;border-radius:999px;background:linear-gradient(135deg,#2b1055,#4c1d95 55%,#0d2447);border:1px solid rgba(255,255,255,.35);color:#fff!important;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(43,16,85,.35);vertical-align:middle}
+.fmn-logo-btn:hover,.fmn-logo-btn:focus-visible{background:linear-gradient(135deg,#3b1470,#5b21b6 55%,#132c57);color:#fff!important;outline:2px solid #f5b921;outline-offset:2px}
+.fmn-logo-mark{display:inline-flex;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);align-items:center;justify-content:center;flex:0 0 auto}
+.fmn-logo-mark svg{width:26px;height:26px;display:block}
+.fmn-logo-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.fmn-logo-text strong{font-size:.95rem;letter-spacing:.14em}
+.fmn-logo-text small{font-size:.62rem;font-weight:700;letter-spacing:.04em;color:#dbe7ff}
 </style>
 </head>
 <body>
@@ -530,7 +539,7 @@
     <p class="brand">R.A.S.T.A.</p>
     <p>Responsible Americans Spreading Truthful Activism — Housing Resource Navigation &amp; Advocacy, with The Shelter Justice Project and the Family Media Network.</p>
     <div class="links">
-      <a href="../">Family Media Network home</a>
+      <a class="fmn-logo-btn" href="../" aria-label="Family Media Network home" title="Family Media Network home"><span class="fmn-logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M8 25 24 10l16 15" fill="none" stroke="#f5b921" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 23v15h22V23" fill="none" stroke="#ff7a59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 27v7l6-3.5z" fill="#fff"/></svg></span><span class="fmn-logo-text"><strong>FMN</strong><small>Family Media</small></span></a>
       <a href="../oversight/">Shelter Oversight</a>
       <a href="../know-your-rights/">Know Your Rights</a>
       <a href="../membership/">Membership</a>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 48" role="img" aria-labelledby="title desc">
+  <title id="title">Family Media Network</title>
+  <desc id="desc">Family Media Network logo button</desc>
+  <defs>
+    <linearGradient id="fmn-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1055"/>
+      <stop offset=".55" stop-color="#4c1d95"/>
+      <stop offset="1" stop-color="#0d2447"/>
+    </linearGradient>
+    <linearGradient id="fmn-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5b921"/>
+      <stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="166" height="46" rx="23" fill="url(#fmn-bg)" stroke="rgba(255,255,255,.35)"/>
+  <g fill="none" stroke="url(#fmn-mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 27 26 15l12 12"/>
+    <path d="M18 25v11h16V25"/>
+  </g>
+  <path d="M24 27.5v6l5-3z" fill="#fff"/>
+  <text x="46" y="22" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" letter-spacing="1.5" fill="#ffffff">FMN</text>
+  <text x="46" y="36" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing=".4" fill="#dbe7ff">Family Media</text>
+</svg>

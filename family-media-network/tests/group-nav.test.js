@@ -10,3 +10,12 @@ test('group nav on every FMN public page, honest welcome', () => {
   assert.ok(!nav.includes('This is a secure private space'));
   assert.ok(!fs.readFileSync(path.join(root,'public/stretchtek-bermuda/index.html'),'utf8').includes('group-nav.js'));
 });
+test('FMN logo home button replaces wrapping text', () => {
+  const stretch = fs.readFileSync(path.join(root,'public/stretchtek-bermuda/index.html'),'utf8');
+  assert.equal((stretch.match(/class="fmn-logo-btn"/g)||[]).length, 3);
+  assert.ok(!stretch.includes('>Family Media Network home</a>'));
+  assert.ok(stretch.includes('aria-label="Family Media Network home"'));
+  const vol = fs.readFileSync(path.join(root,'public/volunteer-advocates/index.html'),'utf8');
+  assert.ok(vol.includes('class="fmn-logo-btn"'));
+  assert.ok(fs.existsSync(path.join(root,'public/assets/fmn-logo-button.svg')));
+});
