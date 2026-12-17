@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript Syntax Drills — Family Media Network Apps</title>
+<meta name="description" content="Quiz yourself on variables, arrays, loops and conditionals. Score saves on this device.">
+<link rel="canonical" href="https://orris0.vercel.app/apps/syntax-drills/">
+<meta property="og:title" content="JavaScript Syntax Drills — Family Media Network"><meta property="og:description" content="Quiz yourself on variables, arrays, loops and conditionals. Score saves on this device."><meta property="og:type" content="website">
+<style>:root{--bg:#120a24;--card:rgba(255,255,255,.07);--text:#f3efff;--muted:#c4b5e8;--accent:#c084fc;--line:rgba(192,132,252,.35);--gold:#f5b921}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3b1470,var(--bg));color:var(--text);line-height:1.6}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:9}
+header,main,footer{max-width:1020px;margin:auto;padding:1rem}.fmn-logo img{height:48px;width:auto;display:block}
+h1{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.1;margin:.5rem 0}.muted{color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem}
+label{display:block;font-weight:700;margin:.6rem 0 .25rem}input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1a0f33;color:var(--text);padding:.65rem;font-size:1rem}
+textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace}button,.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#2a1650;color:var(--text);padding:.6rem 1.1rem;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;margin:.25rem .25rem .25rem 0}
+button:hover,.btn:hover{background:#3b1d6e}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+pre{overflow-x:auto;background:#0a0618;border-radius:12px;padding:1rem}code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem;text-align:left}th{background:#2a1650}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);color:var(--muted)}.out{white-space:pre-wrap;background:#0a0618;border-radius:12px;padding:1rem;min-height:3rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}</style></head><body>
+<a class="skip" href="#main">Skip to app</a>
+<header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
+<p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/#7-javascript-language-syntax">Matching lessons: 7-JavaScript Language Syntax</a></p>
+<h1>JavaScript Syntax Drills</h1><p>Quiz yourself on variables, arrays, loops and conditionals. Score saves on this device.</p>
+<p class="muted">Free practice app built from the “7-JavaScript Language Syntax” folder project. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
+<main id="main"><section class="panel"><p id="prog" aria-live="polite"></p><h2 id="q"></h2><pre><code id="code"></code></pre>
+<div id="opts"></div><p id="fb" aria-live="polite"></p>
+<div class="row"><button id="next">Next question</button><button id="restart">Restart quiz</button></div>
+<p class="muted">Best score saved on this device: <span id="best">—</span></p></section></main>
+<footer><p><a href="/apps/">Apps hub</a> · <a href="/learn/#7-javascript-language-syntax">Learn: 7-JavaScript Language Syntax</a> · <a href="/">Family Media Network home</a></p>
+<p>Built from Orris's Folder-projects structure. Simulations are labeled; no live backend is connected to this app.</p></footer>
+<script src="/assets/js/group-nav.js"></script>
+<script>function $(i){return document.getElementById(i)}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t)}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+var QS=[
+{q:'What does this print?',c:'let x = 5; x += 3; console.log(x);',o:['5','8','53','Error'],a:1},
+{q:'Which declares a constant?',c:'___ PI = 3.14;',o:['var','let','const','static'],a:2},
+{q:'What is arr[1]?',c:'const arr = ["a","b","c"];',o:['a','b','c','undefined'],a:1},
+{q:'What does this print?',c:'console.log(10 % 3);',o:['3','1','0','3.33'],a:1},
+{q:'Which loop checks the condition first?',c:'___ (i < 5) { i++; }',o:['for','while','do','switch'],a:1},
+{q:'What does this print?',c:'console.log("5" + 5);',o:['10','55','Error','NaN'],a:1},
+{q:'Which is a boolean?',c:'let ready = ___;',o:['"true"','1','true','yes'],a:2},
+{q:'What does this print?',c:'if (7 > 5) console.log("big"); else console.log("small");',o:['big','small','both','nothing'],a:0}];
+var i=0,score=0,answered=false;
+function show(){answered=false;var q=QS[i];$('prog').textContent='Question '+(i+1)+' of '+QS.length+' · Score '+score;
+$('q').textContent=q.q;$('code').textContent=q.c;$('fb').textContent='';$('opts').innerHTML='';
+q.o.forEach(function(o,j){var b=document.createElement('button');b.textContent=o;b.onclick=function(){if(answered)return;answered=true;
+if(j===q.a){score++;$('fb').textContent='Correct.'}else{$('fb').textContent='Not quite — answer: '+q.o[q.a]}};$('opts').appendChild(b)});}
+$('next').onclick=function(){i++;if(i>=QS.length){var best=Math.max(score,load('app-drills-best',0));save('app-drills-best',best);$('best').textContent=best+' / '+QS.length;
+$('q').textContent='Quiz complete — you scored '+score+' of '+QS.length;$('code').textContent='';$('opts').innerHTML='';$('prog').textContent='';return}show()};
+$('restart').onclick=function(){i=0;score=0;show()};
+$('best').textContent=load('app-drills-best','—');show();</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML Playground — Family Media Network Apps</title>
+<meta name="description" content="Write HTML, see it live, and download your first page.">
+<link rel="canonical" href="https://orris0.vercel.app/apps/html-playground/">
+<meta property="og:title" content="HTML Playground — Family Media Network"><meta property="og:description" content="Write HTML, see it live, and download your first page."><meta property="og:type" content="website">
+<style>:root{--bg:#120a24;--card:rgba(255,255,255,.07);--text:#f3efff;--muted:#c4b5e8;--accent:#c084fc;--line:rgba(192,132,252,.35);--gold:#f5b921}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3b1470,var(--bg));color:var(--text);line-height:1.6}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:9}
+header,main,footer{max-width:1020px;margin:auto;padding:1rem}.fmn-logo img{height:48px;width:auto;display:block}
+h1{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.1;margin:.5rem 0}.muted{color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem}
+label{display:block;font-weight:700;margin:.6rem 0 .25rem}input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1a0f33;color:var(--text);padding:.65rem;font-size:1rem}
+textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace}button,.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#2a1650;color:var(--text);padding:.6rem 1.1rem;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;margin:.25rem .25rem .25rem 0}
+button:hover,.btn:hover{background:#3b1d6e}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+pre{overflow-x:auto;background:#0a0618;border-radius:12px;padding:1rem}code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem;text-align:left}th{background:#2a1650}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);color:var(--muted)}.out{white-space:pre-wrap;background:#0a0618;border-radius:12px;padding:1rem;min-height:3rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}</style></head><body>
+<a class="skip" href="#main">Skip to app</a>
+<header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
+<p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/#1-introduction-to-html">Matching lessons: 1-Introduction to HTML</a></p>
+<h1>HTML Playground</h1><p>Write HTML, see it live, and download your first page.</p>
+<p class="muted">Free practice app built from the “1-Introduction to HTML” folder project. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
+<main id="main"><section class="panel"><label for="code">Your HTML</label><textarea id="code" aria-label="HTML code"></textarea>
+<div class="row"><button id="run">Update preview</button><button id="copy">Copy code</button><button id="dl">Download index.html</button><button id="reset">Reset example</button></div></section>
+<section class="panel"><h2>Live preview</h2><iframe class="preview" id="prev" title="HTML preview" sandbox=""></iframe></section></main>
+<footer><p><a href="/apps/">Apps hub</a> · <a href="/learn/#1-introduction-to-html">Learn: 1-Introduction to HTML</a> · <a href="/">Family Media Network home</a></p>
+<p>Built from Orris's Folder-projects structure. Simulations are labeled; no live backend is connected to this app.</p></footer>
+<script src="/assets/js/group-nav.js"></script>
+<script>function $(i){return document.getElementById(i)}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t)}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+var ex='<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>My Page</title></head>\n<body>\n<h1>Hello, web!</h1>\n<p>My first page.</p>\n<ul><li>One</li><li>Two</li></ul>\n</body></html>';
+$('code').value=load('app-html',ex);
+function run(){$('prev').srcdoc=$('code').value;save('app-html',$('code').value)}
+$('run').onclick=run;$('code').addEventListener('input',run);
+$('copy').onclick=function(){copyText($('code').value)};
+$('dl').onclick=function(){download('index.html',$('code').value)};
+$('reset').onclick=function(){$('code').value=ex;run()};run();</script></body></html>
