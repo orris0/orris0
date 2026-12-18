@@ -19,11 +19,17 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
 table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem;text-align:left}th{background:#2a1650}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);font-size:.85rem}
 footer{border-top:1px solid var(--line);color:var(--muted)}.out{white-space:pre-wrap;background:#0a0618;border-radius:12px;padding:1rem;min-height:3rem}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}</style></head><body>
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}.app-preview{position:relative;height:132px;border-radius:13px;overflow:hidden;margin:-.25rem -.25rem .85rem;border:1px solid rgba(255,255,255,.18)}
+.app-preview svg{position:absolute;inset:0;width:100%;height:100%}
+.app-preview .glyph{position:absolute;right:.7rem;bottom:.35rem;font-size:2rem;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.55);line-height:1}
+.app-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,4,24,.45))}
+.app-hero{height:150px;margin:.8rem 0 1rem}
+@media(max-width:560px){.app-preview{height:112px}.app-hero{height:124px}}
+</style></head><body>
 <a class="skip" href="#main">Skip to app</a>
 <header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
 <p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/">Learn Web Development</a></p>
-<h1>Hemp Smarts Site Planner</h1><p>Plan an educational hemp-information website: pages, sources and honesty rules.</p>
+<div class="app-preview app-hero" aria-hidden="true" style="background:radial-gradient(320px 160px at 18% 0%,#bef264,transparent 70%),linear-gradient(135deg,#bef264,#365314)"><svg viewBox="0 0 220 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M110 18 C125 45 125 75 110 108 C95 75 95 45 110 18 Z M110 108 C82 88 62 66 58 38 C88 44 104 66 110 92 M110 108 C138 88 158 66 162 38 C132 44 116 66 110 92 M110 108 V122" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/></svg><span class="glyph">🌿</span></div><h1>Hemp Smarts Site Planner</h1><p>Plan an educational hemp-information website: pages, sources and honesty rules.</p>
 <p class="muted">Free practice app built from the “www.hempsmarts.com” folder project, with newly written content. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
 <main id="main"><section class="panel"><div class="row"><div><label for="f0">Site name</label><input id="f0" value="Hemp Smarts"></div><div><label for="f1">Audience</label><input id="f1" value="Curious learners"></div><div><label for="f2">Pages (comma list)</label><input id="f2" value="Home, History, Industry, Policy, Sources"></div><div><label for="f3">Source rule</label><input id="f3" value="Cite official and peer-reviewed sources"></div><div><label for="f4">What we never do</label><input id="f4" value="Sell products or promise medical benefits"></div></div>
 <div class="row"><button id="gen">Generate plan</button><button id="copy">Copy plan</button><button id="dl">Download plan</button></div></section>

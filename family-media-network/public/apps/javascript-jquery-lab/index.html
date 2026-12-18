@@ -19,11 +19,17 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
 table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem;text-align:left}th{background:#2a1650}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);font-size:.85rem}
 footer{border-top:1px solid var(--line);color:var(--muted)}.out{white-space:pre-wrap;background:#0a0618;border-radius:12px;padding:1rem;min-height:3rem}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}</style></head><body>
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}.app-preview{position:relative;height:132px;border-radius:13px;overflow:hidden;margin:-.25rem -.25rem .85rem;border:1px solid rgba(255,255,255,.18)}
+.app-preview svg{position:absolute;inset:0;width:100%;height:100%}
+.app-preview .glyph{position:absolute;right:.7rem;bottom:.35rem;font-size:2rem;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.55);line-height:1}
+.app-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,4,24,.45))}
+.app-hero{height:150px;margin:.8rem 0 1rem}
+@media(max-width:560px){.app-preview{height:112px}.app-hero{height:124px}}
+</style></head><body>
 <a class="skip" href="#main">Skip to app</a>
 <header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
 <p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/">Learn Web Development</a></p>
-<h1>JavaScript &amp; jQuery Lab</h1><p>Practice DOM selection and events — jQuery-style ideas with modern vanilla JavaScript, no library needed.</p>
+<div class="app-preview app-hero" aria-hidden="true" style="background:radial-gradient(320px 160px at 18% 0%,#fde047,transparent 70%),linear-gradient(135deg,#fde047,#422006)"><svg viewBox="0 0 220 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M110 24 a42 42 0 1 1 -42 42 a30 30 0 1 0 30 -30 a18 18 0 1 1 -18 18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/></svg><span class="glyph">jQ</span></div><h1>JavaScript &amp; jQuery Lab</h1><p>Practice DOM selection and events — jQuery-style ideas with modern vanilla JavaScript, no library needed.</p>
 <p class="muted">Free practice app built from the “javascript&amp;jquery” folder project, with newly written content. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
 <main id="main"><section class="panel"><p>Run the code: it selects elements, listens for clicks, and updates text — the same jobs jQuery popularized, in today&#x27;s plain JavaScript.</p>
 <label for="code">Code</label><textarea id="code" aria-label="Code editor"></textarea>
