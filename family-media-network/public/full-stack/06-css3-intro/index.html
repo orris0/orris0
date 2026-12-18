@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 Introduction to CSS3 — Selectors — Full-Stack Projects | Family Media Network</title><meta name="description" content="Try element, class and ID selectors and see specificity in action.">
+<link rel="canonical" href="https://orris0.vercel.app/full-stack/06-css3-intro/"><meta property="og:title" content="06 Introduction to CSS3 — Selectors — Full-Stack Projects"><meta property="og:description" content="Try element, class and ID selectors and see specificity in action."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#14092b;color:#f5f0ff;line-height:1.55}
+a{color:#c4b5fd}header,footer{background:#1e0a45;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+nav a{margin-right:14px;text-decoration:none;font-weight:600}.logo{display:inline-flex;gap:8px;align-items:center;background:linear-gradient(135deg,#4c1d95,#db2777);color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:800;min-height:44px}
+main{max-width:1080px;margin:auto;padding:22px 16px 60px}.hero{background:linear-gradient(135deg,#2e1065,#831843);border-radius:24px;padding:34px 24px;margin:14px 0}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:.2em 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#22104d;border:1px solid #4c1d95;border-radius:18px;padding:0 0 16px;overflow:hidden}.card .body{padding:0 16px}
+.cover{height:130px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;color:#fff;text-shadow:0 3px 14px #0009}
+.tag{display:inline-block;background:#4c1d95;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+label{display:block;margin:12px 0;font-weight:600}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #7c3aed;background:#1e0a45;color:#fff;margin-top:5px;font:inherit}
+input[type=checkbox]{width:auto}input[type=color]{height:48px;padding:4px}button{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;min-height:44px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.stage{background:#22104d;border:1px solid #4c1d95;border-radius:16px;padding:18px;margin:16px 0}
+#box{background:linear-gradient(135deg,#7c3aed,#06b6d4);padding:34px;border-radius:18px;text-align:center;font-weight:900;font-size:26px;max-width:420px;margin:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pill{background:#4c1d95;padding:8px 14px;border-radius:999px}
+pre{background:#0f0524;border:1px solid #4c1d95;border-radius:14px;padding:16px;overflow:auto;white-space:pre-wrap}
+.demoNav{display:inline-block;padding:12px 16px;border-radius:12px;background:#4c1d95;color:#fff;text-decoration:none;margin:4px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px;z-index:9}
+@media print{header,footer,nav,button{display:none}body{background:#fff;color:#000}}</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="/" aria-label="Family Media Network home">⌂ FMN · Family Media</a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/full-stack/">Full-Stack</a><a href="/practical-html5/">Practical HTML5</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="/creating-a-website/">Creating a Website</a></nav></header>
+<main id="main"><p><a href="../">← Full-Stack Projects hub</a></p><section class="hero"><div class="cover" aria-hidden="true" style="background:linear-gradient(135deg,hsl(190 80% 32%),hsl(260 85% 45%))">#css</div><p><span class="tag">06</span> <span class="tag">Drive folder: 6. Introduction to CSS3</span></p>
+<h1>Introduction to CSS3 — Selectors</h1><p>Try element, class and ID selectors and see specificity in action.</p></section>
+<section aria-labelledby="demo"><h2 id="demo">Working demo</h2>
+<label>Selector<select id=sel><option value=p>p (element)</option><option value=.note>.note (class)</option><option value=#hero>#hero (ID)</option></select></label>
+<label>Color<input id=c type=color value="#db2777"></label>
+<div class=stage><p id=hero>Hero paragraph (id=hero)</p><p class=note>Note paragraph (class=note)</p><p>Plain paragraph</p></div></section>
+<section aria-labelledby="codeh"><h2 id="codeh">Copy-ready code</h2><pre id="code" tabindex="0"></pre><button id="copy" type="button">Copy code</button></section>
+<section class="stage" aria-labelledby="biz"><h2 id="biz">Use this for your business</h2>
+<p>This demo is <strong>free to try</strong>. Want it built into your own website, ready to use? Confident Web Design can set it up for you:</p>
+<ul><li><strong>Add this feature to an existing site — from $99</strong> (small add-on)</li>
+<li><strong>Starter website — $499</strong> · <strong>Business — $999</strong> · <strong>Pro / Shop — $1,999</strong></li>
+<li><strong>Monthly care plans — Essential $49/mo · Growth $99/mo · Partner $199/mo</strong> (hosting help, updates, support; cancel anytime)</li></ul>
+<p><a href="/confident-web-design/"><strong>Get a quote / start your project →</strong></a></p>
+<p><button type="button" disabled data-stripe="addon">Buy setup online</button> Checkout opens after Stripe activation — until then, use the quote form and we will reply by email. No income is guaranteed; results depend on your business and effort.</p></section>
+<section><h2>Try it yourself</h2><p>Change every control, copy the code into your own project, then restyle it with your colors and words. Check it on your phone and with keyboard only (Tab key).</p>
+<p class="row"><a href="../05-html5-intermediate/">← 05</a> · <a href="../07-css3-intermediate/">07 →</a></p></section></main>
+<footer><span>Full-Stack Projects · Family Media Network</span><span><a href="/learn/">Learn</a> · <a href="/apps/">Apps</a> · <a href="/creating-a-website/">Creating a Website</a></span></footer>
+<script>const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code=document.getElementById('code');
+const copyBtn=document.getElementById('copy');if(copyBtn)copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(code.textContent);copyBtn.textContent='Copied ✓'}catch(e){copyBtn.textContent='Select code to copy'}};
+const STRIPE_LINKS={addon:'',starter:'',business:'',pro:'','care-essential':'','care-growth':'','care-partner':''};document.querySelectorAll('[data-stripe]').forEach(b=>{let u=STRIPE_LINKS[b.dataset.stripe];if(u){b.disabled=false;b.onclick=()=>location.href=u}});
+
+function up(){document.querySelectorAll('.stage p').forEach(p=>p.style.color='');document.querySelectorAll('.stage '+sel.value).forEach(p=>p.style.color=c.value);code.textContent=sel.value+' { color: '+c.value+'; }\n/* Specificity: ID > class > element */';}
+[sel,c].forEach(e=>e.oninput=up);up();</script></body></html>
