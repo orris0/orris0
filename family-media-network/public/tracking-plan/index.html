@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracking Plan — Business Goals & Event Inventory | Family Media Network</title>
+<meta name="description" content="Working tracking plan: business goals and use cases, event inventory, track table, import/export, handoff email and dashboard. Saves on your device.">
+<link rel="canonical" href="https://orris0.vercel.app/tracking-plan/">
+<meta property="og:title" content="Tracking Plan — Goals & Events"><meta property="og:description" content="Plan what to measure: goals, KPIs, events, owners and handoff — free working demo."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#170b38;color:#fff;line-height:1.55}
+a{color:#f9a8d4}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:#2e1065;position:sticky;top:0;z-index:5}
+.logo{background:linear-gradient(135deg,#4c1d95,#831843);color:#fff;text-decoration:none;font-weight:900;padding:10px 16px;border-radius:999px;min-height:44px}
+nav{display:flex;flex-wrap:wrap;gap:14px}nav a{color:#e9d5ff;text-decoration:none;font-weight:700;padding:8px 2px}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:24px 20px;background:#2e1065}
+main{max-width:1120px;margin:auto;padding:22px 16px 60px}.hero{background:linear-gradient(135deg,#083344,#065f46);border-radius:24px;padding:34px 24px;margin:14px 0}
+.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:.2em 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card,.stage{background:#22104d;border:1px solid #4c1d95;border-radius:18px;padding:18px;margin:14px 0}.card{margin:0}
+.tag{display:inline-block;background:#065f46;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+label{display:block;margin:12px 0;font-weight:600}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #7c3aed;background:#1e0a45;color:#fff;margin-top:5px;font:inherit}
+button{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;min-height:44px;cursor:pointer;margin:4px}
+button:disabled{opacity:.55;cursor:not-allowed}button.ghost{background:#4c1d95}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row label{flex:1;min-width:180px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button[aria-selected=true]{background:linear-gradient(135deg,#059669,#0ea5e9)}
+table{width:100%;border-collapse:collapse;background:#1e0a45;border-radius:12px;overflow:hidden}th,td{padding:10px;text-align:left;border-bottom:1px solid #4c1d95;vertical-align:top}th{background:#065f46}
+.scroll{overflow:auto}.bar{height:18px;background:#0f0524;border-radius:999px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399)}
+pre{background:#0f0524;border:1px solid #4c1d95;border-radius:14px;padding:16px;overflow:auto;white-space:pre-wrap}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px;z-index:9}
+[hidden]{display:none!important}.big{font-size:34px;font-weight:900}
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="/" aria-label="Family Media Network home">⌂ FMN · Family Media</a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/tracking-plan/">Tracking Plan</a><a href="/confident-web-design/">Confident Web Design</a><a href="/full-stack/">Full-Stack</a><a href="/apps/">Apps</a><a href="/learn/">Learn</a><a href="/membership/">Membership</a></nav></header>
+<main id="main">
+<section class="hero"><p><span class="tag">From your Drive: Copy of Tracking Plan Template</span> <span class="tag">Saves on this device</span></p>
+<h1>Tracking Plan</h1>
+<p>Business goals first, then the events that prove them. Edit goals and KPIs, build your event inventory, import or export the plan, and generate a handoff email — all working here, combined with Family Media Network. Sample goals below come from your template screenshot and are labeled sample; replace them with your real numbers. No analytics backend is connected: nothing you type leaves this device.</p>
+<div class="grid" id="dash" aria-live="polite"></div></section>
+
+<div class="tabs" role="tablist" aria-label="Tracking plan sections">
+<button role="tab" data-tab="goals" aria-selected="true">Business Goals</button>
+<button role="tab" data-tab="events" aria-selected="false">Event Inventory</button>
+<button role="tab" data-tab="track" aria-selected="false">Track</button>
+<button role="tab" data-tab="rpe" aria-selected="false">Track (RPE)</button>
+<button role="tab" data-tab="import" aria-selected="false">Import / Export</button>
+<button role="tab" data-tab="handoff" aria-selected="false">Handoff Email</button>
+<button role="tab" data-tab="intro" aria-selected="false">Intro & Background</button>
+</div>
+
+<section id="tab-goals" role="tabpanel"><h2>Business Goals &amp; Use Cases</h2>
+<p>The measurable outcomes to achieve — and the data-driven activities that support each one.</p>
+<div id="goalList" class="grid"></div>
+<form class="stage" id="goalForm"><h3 id="goalFormTitle">Add a goal</h3>
+<input type="hidden" id="gId">
+<div class="row"><label>Business goal<input id="gName" required placeholder="e.g. Activate New Sign-Ups"></label>
+<label>Key metric (KPI)<input id="gKpi" required placeholder="e.g. Registered → Active conversion"></label></div>
+<div class="row"><label>Today (%)<input id="gToday" type="number" step="any" required value="4"></label>
+<label>Target (%)<input id="gTarget" type="number" step="any" required value="6"></label>
+<label>Current (%)<input id="gCurrent" type="number" step="any" required value="4"></label></div>
+<div class="row"><label>Use case activity<input id="gActivity" placeholder="e.g. Track new user behaviours"></label>
+<label>How it helps<input id="gHow" placeholder="e.g. See where new users drop off"></label></div>
+<button type="submit">Save goal</button><button type="button" class="ghost" id="goalReset">Clear form</button>
+<button type="button" class="ghost" id="sampleBtn">Restore sample goals</button></form></section>
+
+<section id="tab-events" role="tabpanel" hidden><h2>Event Inventory</h2>
+<p>Every event you plan to track: name, properties, trigger, owner and status. Use clear names like <code>Sign Up Completed</code> or <code>checkout_started</code> — pick one style and keep it.</p>
+<div class="row"><label>Search events<input id="evSearch" type="search" placeholder="Search name, owner, trigger..."></label>
+<label>Status filter<select id="evFilter"><option value="">All statuses</option><option>Planned</option><option>Ready</option><option>Implemented</option><option>Verified</option><option>Paused</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Event</th><th>Properties</th><th>Trigger</th><th>Goal</th><th>Owner</th><th>Status</th><th>Actions</th></tr></thead><tbody id="evBody"></tbody></table></div>
+<form class="stage" id="evForm"><h3 id="evFormTitle">Add an event</h3><input type="hidden" id="eId">
+<div class="row"><label>Event name<input id="eName" required placeholder="Sign Up Completed"></label>
+<label>Properties (comma separated)<input id="eProps" placeholder="plan, source, device"></label></div>
+<div class="row"><label>Trigger<input id="eTrigger" placeholder="After account creation succeeds"></label>
+<label>Linked goal<input id="eGoal" placeholder="Activate New Sign-Ups"></label></div>
+<div class="row"><label>Owner<input id="eOwner" placeholder="Name or team"></label>
+<label>Status<select id="eStatus"><option>Planned</option><option>Ready</option><option>Implemented</option><option>Verified</option><option>Paused</option></select></label></div>
+<button type="submit">Save event</button><button type="button" class="ghost" id="evReset">Clear form</button></form></section>
+
+<section id="tab-track" role="tabpanel" hidden><h2>Track — implementation plan</h2>
+<p>The build list, in priority order: Ready events first, then Planned. Check events off as they are implemented and verified.</p>
+<div id="trackList"></div></section>
+
+<section id="tab-rpe" role="tabpanel" hidden><h2>Track (RPE) view</h2>
+<p>The same plan grouped for review: by status and by owner, so a handoff meeting can see what is ready, what is blocked, and who owns it.</p>
+<div id="rpeView" class="grid"></div></section>
+
+<section id="tab-import" role="tabpanel" hidden><h2>Import Template / Export</h2>
+<div class="stage"><h3>Export your plan</h3>
+<p class="row"><button id="expJson">Download JSON</button><button id="expCsv">Download events CSV</button>
+<button id="expGoalsCsv">Download goals CSV</button><button id="expTemplate">Download blank import template (CSV)</button></p>
+<h3>Import</h3>
+<label>Import file (JSON plan, or events CSV)<input id="impFile" type="file" accept=".json,.csv,application/json,text/csv"></label>
+<label>Or paste JSON / CSV here<textarea id="impText" rows="6" placeholder='[{"name":"Sign Up Completed","properties":"plan, source","trigger":"After signup","goal":"Activate New Sign-Ups","owner":"Web team","status":"Planned"}]'></textarea></label>
+<p class="row"><button id="impBtn">Import pasted data</button><button class="ghost" id="wipeBtn">Reset to sample data</button></p>
+<p id="impMsg" aria-live="polite"></p>
+<p>CSV columns: <code>name,properties,trigger,goal,owner,status</code>. Importing replaces the event list (JSON import replaces goals + events). Export first if you want a backup.</p></div></section>
+
+<section id="tab-handoff" role="tabpanel" hidden><h2>Handoff Email generator</h2>
+<div class="row"><label>To (name/team)<input id="hTo" value="Web team"></label>
+<label>From<input id="hFrom" value="Orris — Family Media Network"></label>
+<label>Deadline<input id="hWhen" placeholder="e.g. Friday"></label></div>
+<pre id="handoffText" tabindex="0"></pre>
+<p class="row"><button id="hCopy">Copy handoff email</button><a id="hMail" href="mailto:?subject=Tracking%20plan%20handoff">Open in email app</a></p></section>
+
+<section id="tab-intro" role="tabpanel" hidden><h2>Intro &amp; Background Tables</h2>
+<div class="stage"><h3>How to use this plan</h3><ol>
+<li><strong>Goals first.</strong> Write the measurable outcome and KPI before naming any events.</li>
+<li><strong>Use cases.</strong> For each goal, list the activities that move it and how tracking helps.</li>
+<li><strong>Event inventory.</strong> One row per event: name, properties, trigger, owner, status.</li>
+<li><strong>Track.</strong> Implement Ready events first; verify each one fires once, with the right properties.</li>
+<li><strong>Handoff.</strong> Send the generated email with the exported JSON/CSV attached.</li></ol>
+<h3>Background reference</h3>
+<div class="scroll"><table><thead><tr><th>Term</th><th>Meaning here</th></tr></thead><tbody>
+<tr><td>Goal</td><td>A measurable business outcome, e.g. activate new sign-ups.</td></tr>
+<tr><td>KPI</td><td>The number that proves the goal, with today / target / current values.</td></tr>
+<tr><td>Use case</td><td>An activity you will analyse or act on, linked to a goal.</td></tr>
+<tr><td>Event</td><td>One tracked action, e.g. Sign Up Completed.</td></tr>
+<tr><td>Property</td><td>Detail sent with an event, e.g. plan, source, device.</td></tr>
+<tr><td>Trigger</td><td>The exact moment the event fires.</td></tr>
+<tr><td>Status</td><td>Planned → Ready → Implemented → Verified (or Paused).</td></tr>
+</tbody></table></div>
+<p>Privacy: track actions, not private content. Never send passwords, payment details, shelter room details, medical or legal information as event properties. Related: <a href="/full-stack/">Full-Stack Projects</a> · <a href="/apps/">Apps hub</a> · <a href="/confident-web-design/">Confident Web Design</a>.</p></div></section>
+
+<section class="stage" aria-labelledby="biz"><h2 id="biz">Use this for your business</h2>
+<p>This tracking plan is <strong>free to use</strong>. Want analytics, goals and event tracking set up on your own website, ready to use? Confident Web Design can build it for you:</p>
+<ul><li><strong>Add tracking / analytics setup to an existing site — from $99</strong> (small add-on)</li>
+<li><strong>Starter website — $499</strong> · <strong>Business — $999</strong> · <strong>Pro / Shop — $1,999</strong></li>
+<li><strong>Monthly care plans — Essential $49/mo · Growth $99/mo · Partner $199/mo</strong> (hosting help, updates, support; cancel anytime)</li></ul>
+<p><a href="/confident-web-design/"><strong>Get a quote / start your project →</strong></a></p>
+<p><button type="button" disabled data-stripe="addon">Buy setup online</button> Checkout opens after Stripe activation — until then, use the quote form and we will reply by email. No income is guaranteed; results depend on your business and effort.</p></section>
+
+<section class="stage" aria-labelledby="earn"><h2 id="earn">Ready to use — and built to earn</h2>
+<p>Show a client their goals moving from today to target, then sell the setup and the monthly care that keeps it measured.</p>
+<ul><li><strong>Sell the setup:</strong> tracking add-on from <strong>$99</strong>, or a full site — Starter <strong>$499</strong>, Business <strong>$999</strong>, Pro/Shop <strong>$1,999</strong>.</li>
+<li><strong>Earn monthly:</strong> care plans at <strong>$49 / $99 / $199 per month</strong>.</li>
+<li><strong>Example only:</strong> 10 clients on the $99 Growth plan = $990/month recurring, plus setup fees. An example, not a promise — no income is guaranteed.</li></ul>
+<p><button type="button" disabled data-stripe="care-growth">Start a monthly plan online</button> Online checkout opens after Stripe activation and tested Payment Links. This tool stays free to use; data saves only in your browser.</p></section>
+</main>
+<footer><span>Tracking Plan · Family Media Network</span><span><a href="/confident-web-design/">Confident Web Design</a> · <a href="/full-stack/">Full-Stack</a> · <a href="/apps/">Apps</a></span></footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const SAMPLE={goals:[
+{id:'g1',name:'Activate New Sign-Ups',kpi:'Registered → Active User Conversion Rate',today:4,target:6,current:4,activity:'Track new user behaviours; engage new users with activation tasks; assess drop-off patterns',how:'See where new users stall so onboarding can be fixed (sample from template)'},
+{id:'g2',name:'Reduce Cart Abandonment',kpi:'Conversion rate of cart abandoners',today:2,target:5,current:2,activity:'Engage users with items in cart; track common checkout errors',how:'Recover carts and fix checkout friction (sample from template)'},
+{id:'g3',name:'{Goal} — replace with yours',kpi:'{KPI}',today:0,target:10,current:0,activity:'{Use case 1}',how:'{How it helps}'}],
+events:[
+{id:'e1',name:'Sign Up Completed',properties:'plan, source, device',trigger:'After account creation succeeds',goal:'Activate New Sign-Ups',owner:'Web team',status:'Ready'},
+{id:'e2',name:'Activation Task Completed',properties:'task_name, step_number',trigger:'When a new user finishes an onboarding task',goal:'Activate New Sign-Ups',owner:'Web team',status:'Planned'},
+{id:'e3',name:'Cart Updated',properties:'items_count, cart_total',trigger:'Item added or removed from cart',goal:'Reduce Cart Abandonment',owner:'Shop team',status:'Ready'},
+{id:'e4',name:'Checkout Error Shown',properties:'error_type, step',trigger:'Checkout validation fails',goal:'Reduce Cart Abandonment',owner:'Shop team',status:'Planned'},
+{id:'e5',name:'Order Completed',properties:'order_total, items_count, payment_type',trigger:'Payment confirmed (never send card details)',goal:'Reduce Cart Abandonment',owner:'Shop team',status:'Implemented'}]};
+let plan;
+try{plan=JSON.parse(localStorage.getItem('tp_plan')||'null')}catch(e){plan=null}
+if(!plan||!Array.isArray(plan.goals)||!Array.isArray(plan.events))plan=JSON.parse(JSON.stringify(SAMPLE));
+const save=()=>localStorage.setItem('tp_plan',JSON.stringify(plan));
+const $=id=>document.getElementById(id);
+function progress(g){let span=g.target-g.today;if(!span)return g.current>=g.target?100:0;return Math.max(0,Math.min(100,Math.round((g.current-g.today)/span*100)))}
+function renderDash(){
+ let verified=plan.events.filter(e=>e.status==='Verified').length;
+ let ready=plan.events.filter(e=>e.status==='Ready').length;
+ let avg=plan.goals.length?Math.round(plan.goals.reduce((a,g)=>a+progress(g),0)/plan.goals.length):0;
+ $('dash').innerHTML=
+  `<div class="card"><div class="big">${plan.goals.length}</div><p>Business goals</p><div class="bar"><i style="width:${avg}%"></i></div><p>Average progress today → target: ${avg}%</p></div>`+
+  `<div class="card"><div class="big">${plan.events.length}</div><p>Events in inventory</p><div class="bar"><i style="width:${plan.events.length?Math.round(verified/plan.events.length*100):0}%"></i></div><p>${verified} verified · ${ready} ready to implement</p></div>`+
+  `<div class="card"><div class="big">${new Set(plan.events.map(e=>e.owner||'Unassigned')).size}</div><p>Owners</p><p>${[...new Set(plan.events.map(e=>e.owner||'Unassigned'))].map(esc).join(' · ')||'None yet'}</p></div>`;
+}
+function renderGoals(){
+ $('goalList').innerHTML=plan.goals.map((g,i)=>`<article class="card"><p><span class="tag">Goal ${i+1}</span></p><h3>${esc(g.name)}</h3>
+ <p><strong>KPI:</strong> ${esc(g.kpi)}</p><p>Today <strong>${esc(g.today)}%</strong> · Current <strong>${esc(g.current)}%</strong> · Target <strong>${esc(g.target)}%</strong></p>
+ <div class="bar" role="img" aria-label="Progress ${progress(g)} percent"><i style="width:${progress(g)}%"></i></div><p>${progress(g)}% of the way from today to target</p>
+ <p><strong>Use cases:</strong> ${esc(g.activity)}</p><p><strong>How:</strong> ${esc(g.how)}</p>
+ <p class="row"><button data-edit-goal="${g.id}">Edit</button><button class="ghost" data-del-goal="${g.id}">Delete</button></p></article>`).join('')||'<p>No goals yet — add your first below.</p>';
+ document.querySelectorAll('[data-edit-goal]').forEach(b=>b.onclick=()=>{let g=plan.goals.find(x=>x.id===b.dataset.editGoal);if(!g)return;
+  $('gId').value=g.id;$('gName').value=g.name;$('gKpi').value=g.kpi;$('gToday').value=g.today;$('gTarget').value=g.target;$('gCurrent').value=g.current;$('gActivity').value=g.activity;$('gHow').value=g.how;$('goalFormTitle').textContent='Edit goal';$('gName').focus()});
+ document.querySelectorAll('[data-del-goal]').forEach(b=>b.onclick=()=>{plan.goals=plan.goals.filter(x=>x.id!==b.dataset.delGoal);save();renderAll()});
+}
+function renderEvents(){
+ let s=$('evSearch').value.toLowerCase(),f=$('evFilter').value;
+ let rows=plan.events.filter(e=>(!f||e.status===f)&&JSON.stringify(e).toLowerCase().includes(s));
+ $('evBody').innerHTML=rows.map(e=>`<tr><td><strong>${esc(e.name)}</strong></td><td>${esc(e.properties)}</td><td>${esc(e.trigger)}</td><td>${esc(e.goal)}</td><td>${esc(e.owner)}</td><td><span class="tag">${esc(e.status)}</span></td>
+ <td><button data-edit-ev="${e.id}">Edit</button><button class="ghost" data-del-ev="${e.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="7">No events match.</td></tr>';
+ document.querySelectorAll('[data-edit-ev]').forEach(b=>b.onclick=()=>{let e=plan.events.find(x=>x.id===b.dataset.editEv);if(!e)return;
+  $('eId').value=e.id;$('eName').value=e.name;$('eProps').value=e.properties;$('eTrigger').value=e.trigger;$('eGoal').value=e.goal;$('eOwner').value=e.owner;$('eStatus').value=e.status;$('evFormTitle').textContent='Edit event';$('eName').focus()});
+ document.querySelectorAll('[data-del-ev]').forEach(b=>b.onclick=()=>{plan.events=plan.events.filter(x=>x.id!==b.dataset.delEv);save();renderAll()});
+}
+const RANK={Ready:0,Planned:1,Implemented:2,Verified:3,Paused:4};
+function renderTrack(){
+ let list=[...plan.events].sort((a,b)=>(RANK[a.status]??9)-(RANK[b.status]??9));
+ $('trackList').innerHTML=list.map((e,i)=>`<div class="stage"><h3>${i+1}. ${esc(e.name)} <span class="tag">${esc(e.status)}</span></h3>
+ <p>Trigger: ${esc(e.trigger)}<br>Properties: ${esc(e.properties)}<br>Goal: ${esc(e.goal)} · Owner: ${esc(e.owner)}</p>
+ <label><input type="checkbox" data-done="${e.id}" ${e.status==='Verified'?'checked':''}> Implemented &amp; verified (fires once, right properties)</label></div>`).join('')||'<p>No events yet.</p>';
+ document.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{let e=plan.events.find(x=>x.id===c.dataset.done);if(e){e.status=c.checked?'Verified':'Implemented';save();renderAll()}});
+}
+function groupBy(key){let m={};plan.events.forEach(e=>{let k=e[key]||'Unassigned';(m[k]=m[k]||[]).push(e)});return m}
+function renderRpe(){
+ let byStatus=groupBy('status'),byOwner=groupBy('owner');
+ let card=(title,groups)=>`<div class="card"><h3>${title}</h3>`+Object.entries(groups).map(([k,v])=>`<p><strong>${esc(k)}</strong> (${v.length})</p><div class="bar"><i style="width:${plan.events.length?Math.round(v.length/plan.events.length*100):0}%"></i></div><p>${v.map(e=>esc(e.name)).join(' · ')}</p>`).join('')+'</div>';
+ $('rpeView').innerHTML=card('By status',byStatus)+card('By owner',byOwner)+
+ `<div class="card"><h3>Goals check</h3>${plan.goals.map(g=>`<p><strong>${esc(g.name)}</strong><br>${esc(g.kpi)}: ${esc(g.current)}% now, target ${esc(g.target)}%</p><div class="bar"><i style="width:${progress(g)}%"></i></div>`).join('')}</div>`;
+}
+function renderHandoff(){
+ let lines=[`Hi ${$('hTo').value||'team'},`,'','Here is the tracking plan handoff.','',
+ 'BUSINESS GOALS',...plan.goals.map((g,i)=>`${i+1}. ${g.name} — KPI: ${g.kpi} (today ${g.today}%, current ${g.current}%, target ${g.target}%). Use cases: ${g.activity}. How: ${g.how}`),'',
+ 'EVENT INVENTORY',...plan.events.map(e=>`- ${e.name} [${e.status}] owner: ${e.owner||'Unassigned'}; trigger: ${e.trigger}; properties: ${e.properties}; goal: ${e.goal}`),'',
+ 'NEXT STEPS','1. Implement Ready events first.','2. Verify each event fires once with the right properties.','3. Never send passwords, payment details or private personal information as properties.',
+ $('hWhen').value?`Deadline: ${$('hWhen').value}`:'','',`Thanks,\n${$('hFrom').value||''}`];
+ $('handoffText').textContent=lines.filter(x=>x!=='').join('\n');
+ $('hMail').href='mailto:?subject='+encodeURIComponent('Tracking plan handoff')+'&body='+encodeURIComponent($('handoffText').textContent);
+}
+function renderAll(){renderDash();renderGoals();renderEvents();renderTrack();renderRpe();renderHandoff()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ ['goals','events','track','rpe','import','handoff','intro'].forEach(t=>$('tab-'+t).hidden=t!==b.dataset.tab);});
+$('goalForm').onsubmit=e=>{e.preventDefault();
+ let g={id:$('gId').value||uid(),name:$('gName').value.trim(),kpi:$('gKpi').value.trim(),today:+$('gToday').value,target:+$('gTarget').value,current:+$('gCurrent').value,activity:$('gActivity').value.trim(),how:$('gHow').value.trim()};
+ let i=plan.goals.findIndex(x=>x.id===g.id);if(i>=0)plan.goals[i]=g;else plan.goals.push(g);
+ save();e.target.reset();$('gId').value='';$('goalFormTitle').textContent='Add a goal';renderAll()};
+$('goalReset').onclick=()=>{$('goalForm').reset();$('gId').value='';$('goalFormTitle').textContent='Add a goal'};
+$('sampleBtn').onclick=()=>{plan.goals=JSON.parse(JSON.stringify(SAMPLE.goals));save();renderAll()};
+$('evForm').onsubmit=e=>{e.preventDefault();
+ let ev={id:$('eId').value||uid(),name:$('eName').value.trim(),properties:$('eProps').value.trim(),trigger:$('eTrigger').value.trim(),goal:$('eGoal').value.trim(),owner:$('eOwner').value.trim(),status:$('eStatus').value};
+ let i=plan.events.findIndex(x=>x.id===ev.id);if(i>=0)plan.events[i]=ev;else plan.events.push(ev);
+ save();e.target.reset();$('eId').value='';$('evFormTitle').textContent='Add an event';renderAll()};
+$('evReset').onclick=()=>{$('evForm').reset();$('eId').value='';$('evFormTitle').textContent='Add an event'};
+$('evSearch').oninput=renderEvents;$('evFilter').onchange=renderEvents;
+['hTo','hFrom','hWhen'].forEach(id=>$(id).oninput=renderHandoff);
+$('hCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('handoffText').textContent);$('hCopy').textContent='Copied ✓'}catch(e){$('hCopy').textContent='Select text to copy'}};
+function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const toCsv=(heads,rows)=>[heads.join(','),...rows.map(r=>heads.map(h=>csvCell(r[h])).join(','))].join('\n');
+$('expJson').onclick=()=>download('tracking-plan.json',JSON.stringify(plan,null,2),'application/json');
+$('expCsv').onclick=()=>download('event-inventory.csv',toCsv(['name','properties','trigger','goal','owner','status'],plan.events),'text/csv');
+$('expGoalsCsv').onclick=()=>download('business-goals.csv',toCsv(['name','kpi','today','target','current','activity','how'],plan.goals),'text/csv');
+$('expTemplate').onclick=()=>download('import-template.csv','name,properties,trigger,goal,owner,status\n"Sign Up Completed","plan, source","After account creation","Activate New Sign-Ups","Web team","Planned"\n','text/csv');
+function parseCsv(text){
+ let rows=[],row=[],cell='',q=false;
+ for(let i=0;i<text.length;i++){let c=text[i];
+  if(q){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')q=false;else cell+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(cell);cell=''}
+  else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(c!=='\r')cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ let heads=rows.shift().map(h=>h.trim().toLowerCase());
+ return rows.filter(r=>r.some(c=>c.trim())).map(r=>{let o={};heads.forEach((h,i)=>o[h]=(r[i]||'').trim());return o});
+}
+function importData(text){
+ text=text.trim();if(!text)throw new Error('Nothing to import.');
+ if(text.startsWith('{')){let d=JSON.parse(text);if(!Array.isArray(d.goals)||!Array.isArray(d.events))throw new Error('JSON needs goals and events arrays.');
+  plan={goals:d.goals.map(g=>({id:g.id||uid(),name:g.name||'',kpi:g.kpi||'',today:+g.today||0,target:+g.target||0,current:+g.current||0,activity:g.activity||'',how:g.how||''})),
+        events:d.events.map(e=>({id:e.id||uid(),name:e.name||'',properties:e.properties||'',trigger:e.trigger||'',goal:e.goal||'',owner:e.owner||'',status:e.status||'Planned'}))};
+  return `Imported ${plan.goals.length} goals and ${plan.events.length} events.`}
+ if(text.startsWith('[')){let d=JSON.parse(text);
+  plan.events=d.map(e=>({id:e.id||uid(),name:e.name||'',properties:e.properties||'',trigger:e.trigger||'',goal:e.goal||'',owner:e.owner||'',status:e.status||'Planned'}));
+  return `Imported ${plan.events.length} events.`}
+ let rows=parseCsv(text);if(!rows.length||!('name' in rows[0]))throw new Error('CSV needs a name column.');
+ plan.events=rows.map(r=>({id:uid(),name:r.name||'',properties:r.properties||'',trigger:r.trigger||'',goal:r.goal||'',owner:r.owner||'',status:r.status||'Planned'}));
+ return `Imported ${plan.events.length} events from CSV.`;
+}
+$('impBtn').onclick=()=>{try{$('impMsg').textContent=importData($('impText').value);save();renderAll()}catch(e){$('impMsg').textContent='Import failed: '+e.message}};
+$('impFile').onchange=async()=>{let f=$('impFile').files[0];if(!f)return;
+ try{$('impMsg').textContent=importData(await f.text());save();renderAll()}catch(e){$('impMsg').textContent='Import failed: '+e.message}};
+$('wipeBtn').onclick=()=>{plan=JSON.parse(JSON.stringify(SAMPLE));save();renderAll();$('impMsg').textContent='Sample data restored.'};
+const STRIPE_LINKS={addon:'',starter:'',business:'',pro:'','care-essential':'','care-growth':'','care-partner':''};
+document.querySelectorAll('[data-stripe]').forEach(b=>{let u=STRIPE_LINKS[b.dataset.stripe];if(u){b.disabled=false;b.onclick=()=>location.href=u}});
+renderAll();
+</script></body></html>
