@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HTML Playground — VS Code Style Editor — Family Media Network Apps</title>
-<meta name="description" content="Write HTML, CSS and JavaScript in a VS Code-style editor, see it live, and download your project.">
+<title>HTML Playground — VS Code + Termux Terminal Editor — Family Media Network Apps</title>
+<meta name="description" content="Write HTML, CSS and JavaScript in a VS Code-style editor with a Termux terminal, see it live, and send your project to real Termux on Android.">
 <link rel="canonical" href="https://orris0.vercel.app/apps/html-playground/">
 <meta property="og:title" content="HTML Playground — Family Media Network"><meta property="og:description" content="Write HTML, see it live, and download your first page."><meta property="og:type" content="website">
 <style>
@@ -54,13 +54,34 @@ iframe.preview{width:100%;height:380px;border:1px solid var(--line);border-radiu
 kbd{background:#333;border:1px solid #666;border-bottom-width:3px;border-radius:5px;padding:.05rem .4rem;font-family:Consolas,monospace;font-size:.88em}
 table{width:100%;border-collapse:collapse}td{border:1px solid var(--line);padding:.5rem}
 footer{border-top:1px solid var(--line);color:var(--muted)}
+
+/* Termux terminal */
+.termux{display:none;background:#000;color:#00ff66;border-top:2px solid #00aa44;font-family:Consolas,"Courier New",monospace}
+.termux.open{display:block}
+.termux-head{background:#111;color:#00ff66;padding:.5rem .8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid #064}
+.termux-head strong{color:#fff}.termux-head .sim{color:#f5b921;font-size:.85rem}
+.termux-head button,.termux-chips button{background:#062b16;border:1px solid #00aa44;color:#aaffcc;min-height:40px;padding:.35rem .6rem;font-family:inherit;font-size:.85rem}
+.termux-head button:hover,.termux-chips button:hover{background:#0a4423}
+.termux-head a{color:#aaffcc;font-size:.88rem}
+.termux-note{color:#9fd8b4;font-size:.85rem;padding:.45rem .8rem 0;margin:0}
+.termux-out{height:260px;overflow:auto;padding:.6rem .8rem;white-space:pre-wrap;word-break:break-word;font-size:.92rem;line-height:1.45}
+.termux-out .cmd{color:#fff}.termux-out .dim{color:#4da66a}.termux-out .warn{color:#f5b921}
+.termux-line{display:flex;gap:.5rem;align-items:center;padding:.5rem .8rem .8rem}
+.termux-prompt{color:#00ff66;white-space:nowrap;font-weight:700}
+.termux-line input{flex:1;min-width:0;background:#000;color:#fff;border:0;border-bottom:1px solid #064;outline:none;font:inherit;padding:.45rem .2rem;min-height:44px}
+.termux-chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 .8rem .7rem}
+.termux-send{display:none;padding:.7rem .8rem 1rem;border-top:1px dashed #064}
+.termux-send.open{display:block}.termux-send p{color:#c8f5d8;font-size:.9rem}
+.termux-send textarea{width:100%;min-height:150px;background:#051208;color:#d6ffe2;border:1px solid #00aa44;border-radius:8px;padding:.6rem;font-family:Consolas,monospace;font-size:.8rem}
+.termux-send .row{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+.termux-send button{background:#062b16;border:1px solid #00aa44;color:#aaffcc;min-height:44px;font-family:inherit}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.editorwrap{grid-template-columns:42px 1fr}.minimap{display:none}.outline{max-height:220px}}
 </style></head><body>
 <a class="skip" href="#main">Skip to app</a>
 <header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
 <p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/#1-introduction-to-html">Matching lessons: 1-Introduction to HTML</a></p>
 <div class="app-preview app-hero" aria-hidden="true" style="background:radial-gradient(320px 160px at 18% 0%,#f97316,transparent 70%),linear-gradient(135deg,#f97316,#7c2d12)"><svg viewBox="0 0 220 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M70 30 L35 65 L70 100 M150 30 L185 65 L150 100 M125 25 L95 105" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/></svg><span class="glyph">&lt;/&gt;</span></div>
-<h1>HTML Playground</h1><p>Write HTML, see it live, and download your first page — now with VS Code-style editor features.</p>
+<h1>HTML Playground</h1><p>Write HTML, see it live, and download your first page — now with VS Code-style editor features and an integrated Termux terminal.</p>
 <p class="muted">Free practice app built from the “1-Introduction to HTML” folder project. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
 <main id="main">
 <div class="layout">
@@ -70,7 +91,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <button id="btnPalette">⌘ Command Palette</button><button id="btnFormat">Format</button><button id="btnFind">Find / Replace</button>
 <button id="btnWrap">Word Wrap</button><button id="btnFontDown">A−</button><button id="btnFontUp">A+</button>
 <button id="btnEmmet">Emmet: div&gt;h1+p</button><button id="btnComment">Comment</button>
-<button id="btnDownload">Download file</button><button id="btnZip">Download project ZIP</button><button id="btnReset">Reset example</button>
+<button id="btnDownload">Download file</button><button id="btnZip">Download project ZIP</button><button id="btnTermux">⌨ Termux Terminal</button><button id="btnReset">Reset example</button>
 </div>
 <div class="findbar" id="findbar"><input id="findText" placeholder="Find" aria-label="Find"><input id="replaceText" placeholder="Replace with" aria-label="Replace with">
 <button id="btnFindNext">Find next</button><button id="btnReplace">Replace</button><button id="btnReplaceAll">Replace all</button><button id="btnFindClose">Close</button></div>
@@ -85,7 +106,27 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
 <div class="minimap" id="minimap" title="Minimap — tap to jump" aria-hidden="true"></div>
 </div>
-<div class="statusbar"><span>⎇ main*</span><span id="stPos">Ln 1, Col 1</span><span id="stLang">HTML</span><span>UTF-8</span><span id="stIndent">Spaces: 2</span><span id="stWrap">Wrap: Off</span><span id="stChars">0 chars</span></div>
+<section class="termux open" id="termuxPanel" aria-label="Termux terminal editor">
+<div class="termux-head"><strong>⌨ Termux</strong><span class="sim">terminal simulation in this browser</span>
+<button id="btnSendTermux">Send to Termux</button><button id="btnTermuxSh">Download setup .sh</button>
+<button id="btnTermuxZip">ZIP + Termux README</button>
+<a href="intent://#Intent;package=com.termux;end">Open Termux app (Android)</a>
+<button id="btnTermuxHide">Hide terminal</button></div>
+<p class="termux-note">Honest limit: a web page cannot run the Android Termux app directly. This panel simulates a Termux shell on your three editor files. For real Termux, tap <strong>Send to Termux</strong> and paste the generated commands into the app.</p>
+<div class="termux-out" id="termuxOut" aria-live="polite"></div>
+<div class="termux-chips" aria-label="Quick commands">
+<button data-cmd="help">help</button><button data-cmd="ls">ls</button><button data-cmd="cat index.html">cat index.html</button>
+<button data-cmd="nano index.html">nano index.html</button><button data-cmd="preview">preview</button>
+<button data-cmd="python -m http.server 8000">python -m http.server</button><button data-cmd="send">send</button><button data-cmd="clear">clear</button></div>
+<form class="termux-line" id="termuxForm"><label class="termux-prompt" for="termuxInput">~/html-playground $</label>
+<input id="termuxInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type help and press Enter" aria-label="Termux command"></form>
+<div class="termux-send" id="termuxSend">
+<p><strong>Real Termux handoff:</strong> open Termux on Android, paste these commands, press Enter. They recreate your exact editor files in <code>~/html-playground</code> (base64, so quotes and symbols survive), then start a local server. In a second Termux session run <code>termux-open-url http://127.0.0.1:8000</code> to open it. Stop the server with Ctrl+C.</p>
+<textarea id="termuxCommands" readonly aria-label="Commands to paste into Termux"></textarea>
+<div class="row"><button id="btnCopyTermux">Copy commands</button><button id="btnDownloadSh2">Download setup .sh instead</button><span id="termuxCopyState"></span></div>
+</div>
+</section>
+<div class="statusbar"><span>⎇ main*</span><span id="stPos">Ln 1, Col 1</span><span id="stLang">HTML</span><span>UTF-8</span><span id="stIndent">Spaces: 2</span><span id="stWrap">Wrap: Off</span><span id="stChars">0 chars</span><span>⌨ Termux</span></div>
 </section>
 <aside class="outline" aria-label="Outline"><h3>Outline</h3><div id="outlineList"><p class="muted">Headings and sections in index.html appear here. Tap one to jump to it.</p></div>
 <h3 style="margin-top:1rem">Emmet shortcuts</h3><p style="font-size:.9rem">Type an abbreviation, then press <kbd>Tab</kbd>:<br><code>!</code> page skeleton<br><code>div.card&gt;h2+p</code><br><code>ul&gt;li*3</code><br><code>a</code> · <code>img</code> · <code>button</code> · <code>section</code></p></aside>
@@ -100,6 +141,8 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <tr><td><kbd>Ctrl/⌘</kbd>+<kbd>/</kbd></td><td>Toggle comment</td></tr>
 <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Expand Emmet / indent / outdent</td></tr>
 <tr><td><kbd>Alt</kbd>+<kbd>Z</kbd></td><td>Toggle word wrap</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>`</kbd></td><td>Toggle Termux terminal</td></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd> in terminal</td><td>Command history</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Close palette / find bar</td></tr></table></section>
 </main>
 <footer><p><a href="/apps/">Apps hub</a> · <a href="/learn/#1-introduction-to-html">Learn: 1-Introduction to HTML</a> · <a href="/">Family Media Network home</a></p>
@@ -371,7 +414,7 @@ var commands=[
 ["Go to style.css",function(){switchFile("style.css")}],
 ["Go to script.js",function(){switchFile("script.js")}],
 ["Insert Emmet example div.card>h2+p",function(){insertText(emmetExpand("div.card>h2+p"))}],
-["Reset example project",resetProject],["Save to this device",function(){files[current]=ed.value;save()}]
+["Toggle Termux terminal",toggleTermux],["Send to Termux (copy commands)",showSendTermux],["Download Termux setup .sh",downloadTermuxSh],["Download ZIP + Termux README",downloadTermuxZip],["Reset example project",resetProject],["Save to this device",function(){files[current]=ed.value;save()}]
 ];
 function openPalette(){
   $("palette").classList.add("open");$("paletteInput").value="";renderPalette("");$("paletteInput").focus();
@@ -419,5 +462,176 @@ $("minimap").onclick=function(ev){
   var r=this.getBoundingClientRect(),ratio=(ev.clientY-r.top)/r.height;
   ed.scrollTop=ratio*ed.scrollHeight;sync();
 };
+
+/* ===== Termux terminal editor (simulation) + real Termux handoff ===== */
+var termHist=[],termHistIdx=-1;
+function tPrint(text,cls){
+  var out=$("termuxOut"),d=document.createElement("div");
+  if(cls)d.className=cls;
+  d.textContent=text;out.appendChild(d);out.scrollTop=out.scrollHeight;
+}
+function b64(str){return btoa(unescape(encodeURIComponent(str)))}
+function termuxReadme(){
+  return "# HTML Playground — run in Termux (Android)\n\n"+
+  "These are your editor files from https://orris0.vercel.app/apps/html-playground/\n\n"+
+  "## In the Termux app\n\n"+
+  "```sh\npkg update && pkg install python unzip -y\n"+
+  "mkdir -p ~/html-playground\n"+
+  "# unzip this project into ~/html-playground, then:\n"+
+  "cd ~/html-playground\n"+
+  "python -m http.server 8000\n```\n\n"+
+  "Then open http://127.0.0.1:8000 in your browser, or in a second Termux session:\n\n"+
+  "```sh\ntermux-open-url http://127.0.0.1:8000\n```\n\n"+
+  "Edit files in Termux with: nano index.html   (install: pkg install nano -y)\n"+
+  "Stop the server with Ctrl+C.\n";
+}
+function termuxCommandsText(){
+  files[current]=ed.value;
+  var lines=["pkg install python -y","mkdir -p ~/html-playground && cd ~/html-playground"];
+  ["index.html","style.css","script.js"].forEach(function(f){
+    var encoded=b64(files[f]),chunks=[];
+    for(var i=0;i<encoded.length;i+=76)chunks.push("'"+encoded.slice(i,i+76)+"'");
+    lines.push("printf '%s\\n' "+chunks.join(" ")+" | base64 -d > "+f);
+  });
+  lines.push("ls -la","python -m http.server 8000");
+  lines.push("# then open http://127.0.0.1:8000  (or: termux-open-url http://127.0.0.1:8000)");
+  return lines.join("\n");
+}
+function showSendTermux(){
+  $("termuxPanel").classList.add("open");
+  $("termuxCommands").value=termuxCommandsText();
+  $("termuxSend").classList.add("open");
+  $("termuxCommands").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function downloadTermuxSh(){
+  var script="#!/data/data/com.termux/files/usr/bin/bash\n"+
+  "# HTML Playground — Termux setup. Run in Termux: bash html-playground-termux.sh\nset -e\n"+
+  termuxCommandsText().replace("python -m http.server 8000",
+    "echo 'Starting server: open http://127.0.0.1:8000  (Ctrl+C to stop)'\npython -m http.server 8000")+"\n";
+  download("html-playground-termux.sh",new Blob([script],{type:"text/x-shellscript"}));
+}
+function downloadTermuxZip(){
+  files[current]=ed.value;
+  var map={};Object.keys(files).forEach(function(f){map[f]=files[f]});
+  map["README-TERMUX.md"]=termuxReadme();
+  download("html-playground-termux.zip",makeZip(map));
+}
+function toggleTermux(){
+  var p=$("termuxPanel"),open=!p.classList.contains("open");
+  p.classList.toggle("open",open);
+  if(open){$("termuxInput").focus();$("termuxOut").scrollTop=$("termuxOut").scrollHeight}
+}
+var TERM_HELP=[
+"Termux terminal (simulation) — commands that work here:",
+"  help                     this list",
+"  ls                       list your editor files",
+"  cat index.html           print a file (style.css / script.js too)",
+"  nano index.html          edit a file (also: vim, edit) — opens the editor tab",
+"  echo \"text\" > file      overwrite a file   ·   echo \"text\" >> file  append",
+"  preview  /  open         refresh and jump to the live preview",
+"  zip  /  download         download project ZIP with Termux README",
+"  send                     generate real commands to paste into Termux",
+"  pwd · whoami · date · uname · history · clear",
+"  python -m http.server    simulated here; real command is in 'send'",
+"  pkg install nano         simulated here; run it in the real Termux app",
+"History: ↑ / ↓ keys.  Ctrl+L clears."
+].join("\n");
+function runTermux(raw){
+  files[current]=ed.value;
+  var cmd=raw.trim();
+  tPrint("~/html-playground $ "+cmd,"cmd");
+  if(!cmd)return;
+  termHist.push(cmd);termHistIdx=termHist.length;
+  var parts=cmd.split(/\s+/),verb=parts[0].toLowerCase(),arg=parts.slice(1).join(" ");
+  var known=["index.html","style.css","script.js"];
+  function fileArg(){
+    var f=(parts[1]||"").replace(/^\.\//,"");
+    return known.indexOf(f)>-1?f:null;
+  }
+  if(verb==="help")tPrint(TERM_HELP);
+  else if(verb==="clear"){$("termuxOut").innerHTML=""}
+  else if(verb==="ls"){
+    tPrint(known.map(function(f){return f+"  ("+files[f].length+" bytes)"}).join("\n")+"\nREADME-TERMUX.md  (in ZIP download)");
+  }
+  else if(verb==="cat"){
+    var f=fileArg();
+    if(f)tPrint(files[f]);else tPrint("cat: "+(parts[1]||"")+" : no such file here — try ls","warn");
+  }
+  else if(verb==="nano"||verb==="vim"||verb==="vi"||verb==="edit"||verb==="code"){
+    var f2=fileArg()||current;
+    tPrint("Opening "+f2+" in the editor above ("+verb+" simulation — in real Termux: pkg install nano -y, then nano "+f2+").","dim");
+    switchFile(f2);ed.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  else if(verb==="echo"){
+    var m=cmd.match(/^echo\s+(?:"([^"]*)"|'([^']*)'|(\S.*?))\s*(>>|>)\s*(\S+)$/);
+    if(m&&known.indexOf(m[5])>-1){
+      var text=(m[1]!==undefined?m[1]:(m[2]!==undefined?m[2]:m[3]))+"\n";
+      files[m[5]]=m[4]===">>"?files[m[5]]+text:text;
+      if(current===m[5])ed.value=files[m[5]];
+      render();tPrint("Wrote to "+m[5]+" ("+files[m[5]].length+" bytes). Preview updated.","dim");
+    }else if(m)tPrint("echo: can only write index.html, style.css or script.js here","warn");
+    else tPrint(arg.replace(/^["']|["']$/g,""));
+  }
+  else if(verb==="pwd")tPrint("/data/data/com.termux/files/home/html-playground  (simulated path)");
+  else if(verb==="whoami")tPrint("orris (Family Media Network)");
+  else if(verb==="date")tPrint(new Date().toString());
+  else if(verb==="uname")tPrint("Linux termux-simulation (browser) — real Termux runs on your Android");
+  else if(verb==="history")tPrint(termHist.map(function(h,i){return "  "+(i+1)+"  "+h}).join("\n")||"(empty)");
+  else if(verb==="preview"||verb==="open"&&!arg){
+    render();tPrint("Preview refreshed below. In real Termux: python -m http.server 8000, then termux-open-url http://127.0.0.1:8000","dim");
+    $("prev").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  else if(verb==="zip"||verb==="download"){downloadTermuxZip();tPrint("Downloading html-playground-termux.zip (files + README-TERMUX.md).","dim")}
+  else if(verb==="send"||verb==="termux"){showSendTermux();tPrint("Real Termux commands generated below — copy and paste into the Termux app.","dim")}
+  else if(verb==="python"||verb==="python3"){
+    tPrint("[simulation] In real Termux this serves your files:","warn");
+    tPrint("Serving HTTP on 127.0.0.1 port 8000 — open http://127.0.0.1:8000\nUse 'send' to get the real commands. Here, the Live preview below is your server.","dim");
+  }
+  else if(verb==="node"){
+    tPrint("[simulation] node "+(arg||"")+" — JavaScript already runs in the Live preview below. In Termux: pkg install nodejs -y","warn");
+  }
+  else if(verb==="pkg"||verb==="apt"){
+    tPrint("[simulation] "+cmd+"\nPackages install only in the real Termux app. Tap 'Send to Termux' for ready commands.","warn");
+  }
+  else if(verb==="cd")tPrint("Already in ~/html-playground (simulation has one folder).","dim");
+  else if(verb==="mkdir"||verb==="touch"||verb==="rm"||verb==="cp"||verb==="mv")
+    tPrint("[simulation] "+verb+" does not change editor files here. Your 3 files stay safe; use echo > file to write.","warn");
+  else if(verb==="termux-open-url")tPrint("[simulation] In real Termux that opens "+(arg||"the URL")+" in your browser.","dim");
+  else if(verb==="exit")toggleTermux();
+  else tPrint(verb+": command not found in this simulation — type help","warn");
+}
+$("termuxForm").addEventListener("submit",function(ev){
+  ev.preventDefault();var v=$("termuxInput").value;$("termuxInput").value="";runTermux(v);
+});
+$("termuxInput").addEventListener("keydown",function(ev){
+  if(ev.key==="ArrowUp"){ev.preventDefault();
+    if(termHistIdx>0){termHistIdx--;$("termuxInput").value=termHist[termHistIdx]||""}}
+  else if(ev.key==="ArrowDown"){ev.preventDefault();
+    if(termHistIdx<termHist.length){termHistIdx++;$("termuxInput").value=termHist[termHistIdx]||""}}
+  else if(ev.ctrlKey&&ev.key.toLowerCase()==="l"){ev.preventDefault();$("termuxOut").innerHTML=""}
+  else if(ev.ctrlKey&&ev.key.toLowerCase()==="c"){ev.preventDefault();tPrint("~/html-playground $ "+$("termuxInput").value+"^C","cmd");$("termuxInput").value=""}
+});
+document.querySelectorAll(".termux-chips button").forEach(function(b){
+  b.onclick=function(){runTermux(b.dataset.cmd)};
+});
+$("btnTermux").onclick=toggleTermux;
+$("btnTermuxHide").onclick=toggleTermux;
+$("btnSendTermux").onclick=showSendTermux;
+$("btnTermuxSh").onclick=downloadTermuxSh;
+$("btnDownloadSh2").onclick=downloadTermuxSh;
+$("btnTermuxZip").onclick=downloadTermuxZip;
+$("btnCopyTermux").onclick=function(){
+  var ta=$("termuxCommands");ta.select();
+  function done(){$("termuxCopyState").textContent="Copied ✓ paste into Termux"}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(ta.value).then(done,function(){document.execCommand("copy");done()});
+  else{document.execCommand("copy");done()}
+};
+document.addEventListener("keydown",function(ev){
+  if(ev.ctrlKey&&ev.key==="`"){ev.preventDefault();toggleTermux()}
+});
+tPrint("Welcome to Termux (simulation) — Family Media Network HTML Playground","dim");
+tPrint("Your editor files are here. Type help, or tap a command below.","dim");
+
 ed.value=files[current];setFont(14);render();
 </script></body></html>
