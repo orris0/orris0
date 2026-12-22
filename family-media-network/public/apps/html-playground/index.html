@@ -1,51 +1,423 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HTML Playground — Family Media Network Apps</title>
-<meta name="description" content="Write HTML, see it live, and download your first page.">
+<title>HTML Playground — VS Code Style Editor — Family Media Network Apps</title>
+<meta name="description" content="Write HTML, CSS and JavaScript in a VS Code-style editor, see it live, and download your project.">
 <link rel="canonical" href="https://orris0.vercel.app/apps/html-playground/">
 <meta property="og:title" content="HTML Playground — Family Media Network"><meta property="og:description" content="Write HTML, see it live, and download your first page."><meta property="og:type" content="website">
-<style>:root{--bg:#120a24;--card:rgba(255,255,255,.07);--text:#f3efff;--muted:#c4b5e8;--accent:#c084fc;--line:rgba(192,132,252,.35);--gold:#f5b921}
+<style>
+:root{--bg:#120a24;--card:rgba(255,255,255,.07);--text:#f3efff;--muted:#c4b5e8;--accent:#c084fc;--line:rgba(192,132,252,.35);--gold:#f5b921;--editor:#1e1e1e;--editor2:#252526;--editor3:#333;--blue:#007acc}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3b1470,var(--bg));color:var(--text);line-height:1.6}
-a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:9}
-header,main,footer{max-width:1020px;margin:auto;padding:1rem}.fmn-logo img{height:48px;width:auto;display:block}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:99}
+header,main,footer{max-width:1180px;margin:auto;padding:1rem}.fmn-logo img{height:48px;width:auto;display:block}
 h1{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.1;margin:.5rem 0}.muted{color:var(--muted)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem}
-label{display:block;font-weight:700;margin:.6rem 0 .25rem}input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1a0f33;color:var(--text);padding:.65rem;font-size:1rem}
-textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace}button,.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#2a1650;color:var(--text);padding:.6rem 1.1rem;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;margin:.25rem .25rem .25rem 0}
-button:hover,.btn:hover{background:#3b1d6e}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-pre{overflow-x:auto;background:#0a0618;border-radius:12px;padding:1rem}code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
-iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radius:14px;background:#fff}
-table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem;text-align:left}th{background:#2a1650}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;color:var(--muted);font-size:.85rem}
-footer{border-top:1px solid var(--line);color:var(--muted)}.out{white-space:pre-wrap;background:#0a0618;border-radius:12px;padding:1rem;min-height:3rem}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.row>*{flex:1 1 160px}.app-preview{position:relative;height:132px;border-radius:13px;overflow:hidden;margin:-.25rem -.25rem .85rem;border:1px solid rgba(255,255,255,.18)}
-.app-preview svg{position:absolute;inset:0;width:100%;height:100%}
-.app-preview .glyph{position:absolute;right:.7rem;bottom:.35rem;font-size:2rem;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.55);line-height:1}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#2a1650;color:var(--text);padding:.45rem .8rem;cursor:pointer;font-weight:700}
+button:hover{background:#3b1d6e}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app-preview{position:relative;height:132px;border-radius:13px;overflow:hidden;margin:.8rem 0 1rem;border:1px solid rgba(255,255,255,.18)}
+.app-preview svg{position:absolute;inset:0;width:100%;height:100%}.app-preview .glyph{position:absolute;right:.7rem;bottom:.35rem;font-size:2rem;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.55);line-height:1;z-index:2}
 .app-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,4,24,.45))}
-.app-hero{height:150px;margin:.8rem 0 1rem}
-@media(max-width:560px){.app-preview{height:112px}.app-hero{height:124px}}
+.app-hero{height:150px}@media(max-width:560px){.app-hero{height:124px}}
+/* VS Code style workbench */
+.workbench{background:var(--editor);border:1px solid #444;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);color:#d4d4d4;font-family:"Segoe UI",system-ui,sans-serif}
+.titlebar{background:#3c3c3c;color:#ccc;padding:.45rem .8rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.titlebar .dots span{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.toolbar{background:var(--editor2);padding:.45rem;display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid #111}
+.toolbar button{background:#3c3c3c;border-color:#555;color:#eee;min-height:40px;padding:.35rem .65rem;font-size:.88rem}
+.toolbar button:hover{background:#505050}
+.tabs{display:flex;background:var(--editor2);overflow-x:auto}
+.tab{background:#2d2d2d;color:#969696;border:0;border-right:1px solid #1e1e1e;border-radius:0;padding:.6rem 1rem;white-space:nowrap;min-height:44px}
+.tab.active{background:var(--editor);color:#fff;box-shadow:inset 0 2px 0 var(--blue)}
+.tab .dot{color:var(--gold)}
+.editorwrap{display:grid;grid-template-columns:52px 1fr 76px;min-height:420px;max-height:62vh}
+.gutter{background:var(--editor);color:#858585;text-align:right;padding:12px 8px 12px 0;font-family:Consolas,"Courier New",monospace;line-height:1.5;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;user-select:none;white-space:pre}.gutter::-webkit-scrollbar{display:none}
+.codebox{position:relative;overflow:hidden;background:var(--editor)}
+.codebox pre,.codebox textarea{position:absolute;inset:0;margin:0;padding:12px;font-family:Consolas,"Courier New",monospace;line-height:1.5;tab-size:2;white-space:pre;overflow:auto}
+.codebox pre{pointer-events:none;color:#d4d4d4}.codebox pre code{font:inherit}
+.codebox textarea{background:transparent;color:transparent;caret-color:#fff;border:0;outline:none;resize:none;width:100%;height:100%}
+.codebox textarea::selection{background:rgba(38,79,120,.75)}
+.codebox.wrap pre,.codebox.wrap textarea{white-space:pre-wrap;word-break:break-word}
+.tok-tag{color:#569cd6}.tok-attr{color:#9cdcfe}.tok-str{color:#ce9178}.tok-com{color:#6a9955;font-style:italic}.tok-kw{color:#c586c0}.tok-num{color:#b5cea8}.tok-prop{color:#9cdcfe}.tok-sel{color:#d7ba7d}
+.minimap{background:#232323;color:#8a8a8a;font-family:Consolas,monospace;font-size:3px;line-height:1.35;padding:6px 4px;overflow:hidden;white-space:pre;cursor:pointer;user-select:none}
+.statusbar{background:var(--blue);color:#fff;padding:.35rem .8rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+.findbar{display:none;background:var(--editor2);padding:.5rem;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid #111}
+.findbar.open{display:flex}.findbar input{background:#3c3c3c;color:#fff;border:1px solid #555;border-radius:6px;padding:.5rem;min-height:40px;flex:1 1 140px}
+.findbar button{background:#3c3c3c;border-color:#555;color:#eee;min-height:40px}
+.palette{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;padding:8vh 1rem}
+.palette.open{display:block}.palettebox{max-width:620px;margin:auto;background:#252526;border:1px solid #555;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.palettebox input{width:100%;padding:1rem;background:#3c3c3c;color:#fff;border:0;font-size:1rem}
+.palettebox button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:0;color:#ddd;padding:.8rem 1rem}
+.palettebox button:hover,.palettebox button.sel{background:#094771;color:#fff}
+.layout{display:grid;grid-template-columns:1fr 240px;gap:1rem}
+.outline{background:var(--editor2);border:1px solid #444;border-radius:14px;padding:.8rem;color:#d4d4d4;max-height:62vh;overflow:auto}
+.outline h3{margin:.2rem 0 .6rem;color:#fff}.outline button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#9cdcfe;padding:.35rem .4rem;min-height:36px;font-family:Consolas,monospace;font-size:.88rem}
+iframe.preview{width:100%;height:380px;border:1px solid var(--line);border-radius:14px;background:#fff}
+kbd{background:#333;border:1px solid #666;border-bottom-width:3px;border-radius:5px;padding:.05rem .4rem;font-family:Consolas,monospace;font-size:.88em}
+table{width:100%;border-collapse:collapse}td{border:1px solid var(--line);padding:.5rem}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.editorwrap{grid-template-columns:42px 1fr}.minimap{display:none}.outline{max-height:220px}}
 </style></head><body>
 <a class="skip" href="#main">Skip to app</a>
 <header><a class="fmn-logo" href="/" aria-label="Family Media Network home"><img src="/assets/fmn-logo-button.svg" alt="Family Media Network home"></a>
 <p><a href="/apps/">← All Folder-projects apps</a> · <a href="/learn/#1-introduction-to-html">Matching lessons: 1-Introduction to HTML</a></p>
-<div class="app-preview app-hero" aria-hidden="true" style="background:radial-gradient(320px 160px at 18% 0%,#f97316,transparent 70%),linear-gradient(135deg,#f97316,#7c2d12)"><svg viewBox="0 0 220 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M70 30 L35 65 L70 100 M150 30 L185 65 L150 100 M125 25 L95 105" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/></svg><span class="glyph">&lt;/&gt;</span></div><h1>HTML Playground</h1><p>Write HTML, see it live, and download your first page.</p>
+<div class="app-preview app-hero" aria-hidden="true" style="background:radial-gradient(320px 160px at 18% 0%,#f97316,transparent 70%),linear-gradient(135deg,#f97316,#7c2d12)"><svg viewBox="0 0 220 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M70 30 L35 65 L70 100 M150 30 L185 65 L150 100 M125 25 L95 105" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/></svg><span class="glyph">&lt;/&gt;</span></div>
+<h1>HTML Playground</h1><p>Write HTML, see it live, and download your first page — now with VS Code-style editor features.</p>
 <p class="muted">Free practice app built from the “1-Introduction to HTML” folder project. It runs in your browser; anything saved stays on this device. No enrollment or certificate.</p></header>
-<main id="main"><section class="panel"><label for="code">Your HTML</label><textarea id="code" aria-label="HTML code"></textarea>
-<div class="row"><button id="run">Update preview</button><button id="copy">Copy code</button><button id="dl">Download index.html</button><button id="reset">Reset example</button></div></section>
-<section class="panel"><h2>Live preview</h2><iframe class="preview" id="prev" title="HTML preview" sandbox=""></iframe></section></main>
+<main id="main">
+<div class="layout">
+<section class="workbench" aria-label="Code editor">
+<div class="titlebar"><span class="dots" aria-hidden="true"><span style="background:#f14c4c"></span><span style="background:#f5b921"></span><span style="background:#23d18b"></span></span><strong>HTML Playground — Visual Studio Code style</strong><span id="saveState">Saved on this device</span></div>
+<div class="toolbar" role="toolbar" aria-label="Editor tools">
+<button id="btnPalette">⌘ Command Palette</button><button id="btnFormat">Format</button><button id="btnFind">Find / Replace</button>
+<button id="btnWrap">Word Wrap</button><button id="btnFontDown">A−</button><button id="btnFontUp">A+</button>
+<button id="btnEmmet">Emmet: div&gt;h1+p</button><button id="btnComment">Comment</button>
+<button id="btnDownload">Download file</button><button id="btnZip">Download project ZIP</button><button id="btnReset">Reset example</button>
+</div>
+<div class="findbar" id="findbar"><input id="findText" placeholder="Find" aria-label="Find"><input id="replaceText" placeholder="Replace with" aria-label="Replace with">
+<button id="btnFindNext">Find next</button><button id="btnReplace">Replace</button><button id="btnReplaceAll">Replace all</button><button id="btnFindClose">Close</button></div>
+<div class="tabs" role="tablist" aria-label="Files">
+<button class="tab active" data-file="index.html" role="tab">🌐 index.html <span class="dot" hidden>●</span></button>
+<button class="tab" data-file="style.css" role="tab">🎨 style.css <span class="dot" hidden>●</span></button>
+<button class="tab" data-file="script.js" role="tab">JS script.js <span class="dot" hidden>●</span></button>
+</div>
+<div class="editorwrap">
+<div class="gutter" id="gutter" aria-hidden="true">1</div>
+<div class="codebox" id="codebox"><pre id="highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
+<textarea id="editor" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+<div class="minimap" id="minimap" title="Minimap — tap to jump" aria-hidden="true"></div>
+</div>
+<div class="statusbar"><span>⎇ main*</span><span id="stPos">Ln 1, Col 1</span><span id="stLang">HTML</span><span>UTF-8</span><span id="stIndent">Spaces: 2</span><span id="stWrap">Wrap: Off</span><span id="stChars">0 chars</span></div>
+</section>
+<aside class="outline" aria-label="Outline"><h3>Outline</h3><div id="outlineList"><p class="muted">Headings and sections in index.html appear here. Tap one to jump to it.</p></div>
+<h3 style="margin-top:1rem">Emmet shortcuts</h3><p style="font-size:.9rem">Type an abbreviation, then press <kbd>Tab</kbd>:<br><code>!</code> page skeleton<br><code>div.card&gt;h2+p</code><br><code>ul&gt;li*3</code><br><code>a</code> · <code>img</code> · <code>button</code> · <code>section</code></p></aside>
+</div>
+<section class="panel"><h2>Live preview</h2><p class="muted">index.html + style.css + script.js combined, updated as you type. Your code runs only in this preview frame on your device.</p>
+<iframe class="preview" id="prev" title="HTML preview" sandbox="allow-scripts"></iframe></section>
+<section class="panel"><h2>Keyboard shortcuts</h2><table>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> or <kbd>P</kbd></td><td>Command palette</td></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>S</kbd></td><td>Save to this device</td></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>F</kbd></td><td>Find / replace</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Format document</td></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>/</kbd></td><td>Toggle comment</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Expand Emmet / indent / outdent</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Z</kbd></td><td>Toggle word wrap</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close palette / find bar</td></tr></table></section>
+</main>
 <footer><p><a href="/apps/">Apps hub</a> · <a href="/learn/#1-introduction-to-html">Learn: 1-Introduction to HTML</a> · <a href="/">Family Media Network home</a></p>
 <p>Built from Orris's Folder-projects structure. Simulations are labeled; no live backend is connected to this app.</p></footer>
+<div class="palette" id="palette" role="dialog" aria-label="Command palette"><div class="palettebox">
+<input id="paletteInput" placeholder="Type a command… (Format, Download ZIP, Word Wrap…)" aria-label="Command">
+<div id="paletteList"></div></div></div>
 <script src="/assets/js/group-nav.js"></script>
-<script>function $(i){return document.getElementById(i)}
-function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t)}
-function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-var ex='<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>My Page</title></head>\n<body>\n<h1>Hello, web!</h1>\n<p>My first page.</p>\n<ul><li>One</li><li>Two</li></ul>\n</body></html>';
-$('code').value=load('app-html',ex);
-function run(){$('prev').srcdoc=$('code').value;save('app-html',$('code').value)}
-$('run').onclick=run;$('code').addEventListener('input',run);
-$('copy').onclick=function(){copyText($('code').value)};
-$('dl').onclick=function(){download('index.html',$('code').value)};
-$('reset').onclick=function(){$('code').value=ex;run()};run();</script></body></html>
+<script>
+function $(i){return document.getElementById(i)}
+var defaults={
+"index.html":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>My Page</title>\n</head>\n<body>\n<h1>Hello, web!</h1>\n<p>My first page.</p>\n<ul>\n<li>One</li>\n<li>Two</li>\n</ul>\n<button id=\"helloBtn\">Say hello</button>\n<p id=\"msg\"></p>\n</body>\n</html>",
+"style.css":"body {\n  font-family: Arial, sans-serif;\n  margin: 2rem;\n  color: #1a0f33;\n}\nh1 {\n  color: #7c3aed;\n}\nbutton {\n  padding: .6rem 1rem;\n  border-radius: 10px;\n}",
+"script.js":"document.getElementById('helloBtn')\n  .addEventListener('click', function () {\n    document.getElementById('msg')\n      .textContent = 'Hello from script.js!';\n  });"};
+var files={}, current="index.html", fontSize=14, wrap=false;
+try{files=JSON.parse(localStorage.getItem("html-playground-vscode")||"null")||{}}catch(e){files={}}
+["index.html","style.css","script.js"].forEach(function(f){if(typeof files[f]!=="string")files[f]=defaults[f]});
+/* migrate old single-file save */
+try{var old=JSON.parse(localStorage.getItem("app-html")||"null");if(old&&files["index.html"]===defaults["index.html"])files["index.html"]=old}catch(e){}
+var ed=$("editor");
+function langOf(f){return f.endsWith(".css")?"CSS":f.endsWith(".js")?"JavaScript":"HTML"}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function highlight(code,lang){
+  var out="",i=0;
+  function push(cls,text){out+='<span class="'+cls+'">'+esc(text)+"</span>"}
+  while(i<code.length){
+    var rest=code.slice(i),m;
+    if(lang==="HTML"&&(m=rest.match(/^<!--[\s\S]*?-->/))){push("tok-com",m[0]);i+=m[0].length;continue}
+    if(lang!=="HTML"&&(m=rest.match(/^\/\*[\s\S]*?\*\//))){push("tok-com",m[0]);i+=m[0].length;continue}
+    if(lang==="JavaScript"&&(m=rest.match(/^\/\/[^\n]*/))){push("tok-com",m[0]);i+=m[0].length;continue}
+    if(m=rest.match(/^"(?:[^"\\]|\\.)*"|^'(?:[^'\\]|\\.)*'|^`(?:[^`\\]|\\.)*`/)){push("tok-str",m[0]);i+=m[0].length;continue}
+    if(lang==="HTML"&&(m=rest.match(/^<\/?[a-zA-Z][\w-]*/))){push("tok-tag",m[0]);i+=m[0].length;continue}
+    if(lang==="HTML"&&(m=rest.match(/^[a-zA-Z-]+(?==)/))){push("tok-attr",m[0]);i+=m[0].length;continue}
+    if(lang==="CSS"&&(m=rest.match(/^[a-z-]+(?=\s*:)/))){push("tok-prop",m[0]);i+=m[0].length;continue}
+    if(m=rest.match(/^\b(const|let|var|function|return|if|else|for|while|new|document|window)\b/)){push("tok-kw",m[0]);i+=m[0].length;continue}
+    if(m=rest.match(/^\b\d+(\.\d+)?(px|rem|em|%|vh|vw|s)?\b/)){push("tok-num",m[0]);i+=m[0].length;continue}
+    out+=esc(code[i]);i++;
+  }
+  return out+"\n";
+}
+function save(){try{localStorage.setItem("html-playground-vscode",JSON.stringify(files));$("saveState").textContent="Saved on this device ✓"}catch(e){$("saveState").textContent="Save unavailable in this browser"}}
+function combined(){
+  var html=files["index.html"],css="<style>\n"+files["style.css"]+"\n</style>",js="<script>\n"+files["script.js"]+"\n<\/script>";
+  if(html.indexOf("</head>")>-1)html=html.replace("</head>",css+"</head>");else html=css+html;
+  if(html.indexOf("</body>")>-1)html=html.replace("</body>",js+"</body>");else html=html+js;
+  return html;
+}
+function outline(){
+  var lines=files["index.html"].split("\n"),box=$("outlineList");box.innerHTML="";
+  var found=false;
+  lines.forEach(function(line,idx){
+    var m=line.match(/<(h[1-6]|section|article|header|footer|main|nav)[^>]*(?:id="([^"]*)")?[^>]*>([^<]*)/i);
+    if(m){found=true;var b=document.createElement("button");b.textContent="<"+m[1]+"> "+(m[3].trim()||m[2]||"")+"  · line "+(idx+1);
+      b.onclick=function(){switchFile("index.html");gotoLine(idx+1)};box.appendChild(b)}
+  });
+  if(!found)box.innerHTML='<p class="muted">Add an &lt;h1&gt; or &lt;section&gt; in index.html and it will appear here.</p>';
+}
+function gotoLine(n){
+  var lines=ed.value.split("\n"),pos=0;
+  for(var i=0;i<n-1&&i<lines.length;i++)pos+=lines[i].length+1;
+  ed.focus();ed.setSelectionRange(pos,pos);ed.scrollTop=Math.max(0,(n-3)*fontSize*1.5);sync();updateStatus();
+}
+function render(){
+  files[current]=ed.value;
+  $("highlightCode").innerHTML=highlight(ed.value,langOf(current));
+  var n=ed.value.split("\n").length,g="";
+  for(var i=1;i<=n;i++)g+=i+"\n";
+  $("gutter").textContent=g;
+  $("minimap").textContent=ed.value;
+  $("prev").srcdoc=combined();
+  outline();updateStatus();sync();save();
+}
+function sync(){
+  var pre=$("highlight");pre.scrollTop=ed.scrollTop;pre.scrollLeft=ed.scrollLeft;
+  $("gutter").scrollTop=ed.scrollTop;
+}
+function updateStatus(){
+  var upto=ed.value.slice(0,ed.selectionStart),lines=upto.split("\n");
+  $("stPos").textContent="Ln "+lines.length+", Col "+(lines[lines.length-1].length+1);
+  $("stLang").textContent=langOf(current);
+  $("stChars").textContent=ed.value.length+" chars";
+  $("stWrap").textContent="Wrap: "+(wrap?"On":"Off");
+}
+function switchFile(f){
+  files[current]=ed.value;current=f;ed.value=files[f];
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("active",t.dataset.file===f)});
+  render();ed.focus();
+}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){switchFile(t.dataset.file)}});
+ed.addEventListener("input",render);
+ed.addEventListener("scroll",sync);
+ed.addEventListener("click",updateStatus);
+ed.addEventListener("keyup",updateStatus);
+function insertText(text,caretBack){
+  var s=ed.selectionStart,e=ed.selectionEnd;
+  ed.setRangeText(text,s,e,"end");
+  if(caretBack)ed.setSelectionRange(ed.selectionStart-caretBack,ed.selectionStart-caretBack);
+  render();
+}
+/* Emmet */
+function emmetExpand(abbr){
+  if(abbr==="!")return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Document</title>\n</head>\n<body>\n\n</body>\n</html>';
+  var parts=abbr.split(">"),html="",indent="";
+  function one(p){
+    var mult=1,mm=p.match(/\*(\d+)$/);if(mm){mult=+mm[1];p=p.slice(0,-mm[0].length)}
+    var tag=(p.match(/^[a-zA-Z][\w-]*/) || ["div"])[0];
+    var cls=(p.match(/\.([\w-]+)/g)||[]).map(function(c){return c.slice(1)}).join(" ");
+    var id=(p.match(/#([\w-]+)/)||[])[1]||"";
+    var attrs=(cls?' class="'+cls+'"':"")+(id?' id="'+id+'"':"");
+    if(tag==="a")attrs+=' href="#"';
+    if(tag==="img")attrs+=' src="" alt=""';
+    if(tag==="input")attrs+=' type="text"';
+    var voidTags={img:1,input:1,br:1,hr:1,meta:1,link:1};
+    var s="";
+    for(var i=0;i<mult;i++)s+=voidTags[tag]?("<"+tag+attrs+">\n"):("<"+tag+attrs+"></"+tag+">\n");
+    return s;
+  }
+  if(parts.length===1)return one(parts[0]).replace(/\n$/,"");
+  /* nested: open parents, innermost content, close parents */
+  var opens="",closes="";
+  for(var i=0;i<parts.length-1;i++){
+    var p=parts[i],tag=(p.match(/^[a-zA-Z][\w-]*/) || ["div"])[0];
+    var cls=(p.match(/\.([\w-]+)/g)||[]).map(function(c){return c.slice(1)}).join(" ");
+    opens+="  ".repeat(i)+"<"+tag+(cls?' class="'+cls+'"':"")+">\n";
+    closes="  ".repeat(i)+"</"+tag+">\n"+closes;
+  }
+  var inner=one(parts[parts.length-1]).split("\n").filter(Boolean).map(function(l){return "  ".repeat(parts.length-1)+l}).join("\n")+"\n";
+  return opens+inner+closes.replace(/\n$/,"");
+}
+ed.addEventListener("keydown",function(ev){
+  var mod=ev.ctrlKey||ev.metaKey;
+  if(ev.key==="Tab"){
+    ev.preventDefault();
+    var before=ed.value.slice(0,ed.selectionStart),word=(before.match(/([!a-zA-Z][\w.#>*+-]*)$/)||[])[1];
+    if(!ev.shiftKey&&ed.selectionStart===ed.selectionEnd&&word&&(word==="!"||/^[a-zA-Z]/.test(word))&&current==="index.html"){
+      var expanded=emmetExpand(word);
+      ed.setRangeText(expanded,ed.selectionStart-word.length,ed.selectionEnd,"end");
+      /* place caret inside first empty tag pair if present */
+      var idx=expanded.indexOf("></");
+      if(idx>-1){var pos=ed.selectionStart-expanded.length+idx+1;ed.setSelectionRange(pos,pos)}
+      render();return;
+    }
+    if(ev.shiftKey){ /* outdent line */
+      var start=ed.value.lastIndexOf("\n",ed.selectionStart-1)+1;
+      if(ed.value.slice(start,start+2)==="  "){ed.setRangeText("",start,start+2,"end");render()}
+    }else insertText("  ");
+    return;
+  }
+  if(ev.key==="Enter"){
+    var lineStart=ed.value.lastIndexOf("\n",ed.selectionStart-1)+1;
+    var line=ed.value.slice(lineStart,ed.selectionStart);
+    var indent=(line.match(/^\s*/) || [""])[0];
+    var extra=/[{>]\s*$/.test(line)&&!/<\/[^>]+>\s*$/.test(line)?"  ":"";
+    if(indent||extra){ev.preventDefault();insertText("\n"+indent+extra)}
+    return;
+  }
+  /* auto-close brackets and quotes */
+  var pairs={"(":")","[":"]","{":"}",'"':'"',"'":"'"};
+  if(pairs[ev.key]&&ed.selectionStart===ed.selectionEnd){
+    ev.preventDefault();insertText(ev.key+pairs[ev.key],1);return;
+  }
+  if(mod&&ev.key.toLowerCase()==="s"){ev.preventDefault();files[current]=ed.value;save();$("saveState").textContent="Saved ✓ "+new Date().toLocaleTimeString()}
+  if(mod&&ev.key.toLowerCase()==="f"){ev.preventDefault();toggleFind(true)}
+  if(mod&&ev.key==="/"){ev.preventDefault();toggleComment()}
+  if(ev.altKey&&ev.key.toLowerCase()==="z"){ev.preventDefault();toggleWrap()}
+  if(ev.shiftKey&&ev.altKey&&ev.key.toLowerCase()==="f"){ev.preventDefault();formatDoc()}
+});
+/* auto-close HTML tag when typing > */
+ed.addEventListener("beforeinput",function(ev){
+  if(ev.data===">"&&current==="index.html"){
+    var before=ed.value.slice(0,ed.selectionStart);
+    var m=before.match(/<([a-zA-Z][\w-]*)(?:\s[^<>]*)?$/);
+    var voidTags={img:1,input:1,br:1,hr:1,meta:1,link:1,source:1};
+    if(m&&!voidTags[m[1].toLowerCase()]&&before.slice(-1)!=="/"){
+      ev.preventDefault();insertText("></"+m[1]+">",m[1].length+3);
+    }
+  }
+});
+function toggleComment(){
+  var s=ed.selectionStart,start=ed.value.lastIndexOf("\n",s-1)+1;
+  var end=ed.value.indexOf("\n",s);if(end<0)end=ed.value.length;
+  var line=ed.value.slice(start,end),trim=line.trim();
+  var open=current==="index.html"?"<!-- ":"/* ",close=current==="index.html"?" -->":" */";
+  var nl=(trim.startsWith(open.trim())&&trim.endsWith(close.trim()))
+    ? line.replace(open,"").replace(close,"") : open+line+close;
+  ed.setRangeText(nl,start,end,"end");render();
+}
+function formatDoc(){
+  var code=ed.value;
+  if(current==="index.html"){
+    var tokens=code.replace(/>\s+</g,"><").split(/(<[^>]+>)/).filter(function(t){return t.trim()!==""});
+    var depth=0,out=[];
+    tokens.forEach(function(t){
+      if(/^<\//.test(t))depth=Math.max(0,depth-1);
+      out.push("  ".repeat(depth)+t.trim());
+      if(/^<[^/!][^>]*[^/]>$/.test(t)&&!/<(meta|link|img|input|br|hr)\b/.test(t))depth++;
+    });
+    code=out.join("\n");
+  }else{
+    var d=0;code=code.split("\n").map(function(l){
+      var t=l.trim();if(t.startsWith("}"))d=Math.max(0,d-1);
+      var r="  ".repeat(d)+t;if(t.endsWith("{"))d++;return r;
+    }).join("\n");
+  }
+  ed.value=code;render();
+}
+function toggleWrap(){wrap=!wrap;$("codebox").classList.toggle("wrap",wrap);updateStatus()}
+function setFont(px){fontSize=Math.max(11,Math.min(22,px));
+  [ed,$("highlight"),$("gutter")].forEach(function(el){el.style.fontSize=fontSize+"px"})}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},800)}
+/* minimal ZIP (stored, no compression) */
+var crcTable=null;
+function crc32(bytes){
+  if(!crcTable){crcTable=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c>>>0}}
+  var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=crcTable[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function makeZip(fileMap){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  Object.keys(fileMap).forEach(function(name){
+    var data=enc.encode(fileMap[name]),nameBytes=enc.encode(name),crc=crc32(data);
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(8,0,true);
+    local.setUint32(14,crc,true);local.setUint32(18,data.length,true);local.setUint32(22,data.length,true);
+    local.setUint16(26,nameBytes.length,true);
+    chunks.push(new Uint8Array(local.buffer),nameBytes,data);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,nameBytes.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nameBytes);
+    offset+=30+nameBytes.length+data.length;
+  });
+  var centralSize=central.reduce(function(a,c){return a+c.length},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,Object.keys(fileMap).length,true);
+  end.setUint16(10,Object.keys(fileMap).length,true);end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:"application/zip"});
+}
+function downloadZip(){files[current]=ed.value;download("html-playground-project.zip",makeZip(files))}
+function downloadFile(){files[current]=ed.value;download(current,new Blob([files[current]],{type:"text/plain"}))}
+/* find / replace */
+function toggleFind(open){$("findbar").classList.toggle("open",open);if(open)$("findText").focus();else ed.focus()}
+function findNext(){
+  var q=$("findText").value;if(!q)return;
+  var idx=ed.value.toLowerCase().indexOf(q.toLowerCase(),ed.selectionEnd);
+  if(idx<0)idx=ed.value.toLowerCase().indexOf(q.toLowerCase());
+  if(idx>-1){ed.focus();ed.setSelectionRange(idx,idx+q.length);updateStatus()}
+}
+$("btnFindNext").onclick=findNext;
+$("btnReplace").onclick=function(){
+  var q=$("findText").value;if(!q)return;
+  if(ed.value.slice(ed.selectionStart,ed.selectionEnd).toLowerCase()===q.toLowerCase())
+    ed.setRangeText($("replaceText").value,ed.selectionStart,ed.selectionEnd,"end");
+  render();findNext();
+};
+$("btnReplaceAll").onclick=function(){
+  var q=$("findText").value;if(!q)return;
+  ed.value=ed.value.split(q).join($("replaceText").value);render();
+};
+$("btnFindClose").onclick=function(){toggleFind(false)};
+/* command palette */
+var commands=[
+["Format document",formatDoc],["Find / Replace",function(){toggleFind(true)}],
+["Toggle word wrap",toggleWrap],["Increase font size",function(){setFont(fontSize+1)}],
+["Decrease font size",function(){setFont(fontSize-1)}],["Toggle comment",toggleComment],
+["Download current file",downloadFile],["Download project ZIP",downloadZip],
+["Go to index.html",function(){switchFile("index.html")}],
+["Go to style.css",function(){switchFile("style.css")}],
+["Go to script.js",function(){switchFile("script.js")}],
+["Insert Emmet example div.card>h2+p",function(){insertText(emmetExpand("div.card>h2+p"))}],
+["Reset example project",resetProject],["Save to this device",function(){files[current]=ed.value;save()}]
+];
+function openPalette(){
+  $("palette").classList.add("open");$("paletteInput").value="";renderPalette("");$("paletteInput").focus();
+}
+function closePalette(){$("palette").classList.remove("open");ed.focus()}
+function renderPalette(q){
+  var list=$("paletteList");list.innerHTML="";
+  commands.filter(function(c){return c[0].toLowerCase().indexOf(q.toLowerCase())>-1})
+  .forEach(function(c,i){
+    var b=document.createElement("button");b.textContent="> "+c[0];if(i===0)b.className="sel";
+    b.onclick=function(){closePalette();c[1]()};list.appendChild(b);
+  });
+}
+$("paletteInput").addEventListener("input",function(){renderPalette(this.value)});
+$("paletteInput").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"){var first=$("paletteList").querySelector("button");if(first)first.click()}
+  if(ev.key==="Escape")closePalette();
+});
+$("palette").addEventListener("click",function(ev){if(ev.target===this)closePalette()});
+document.addEventListener("keydown",function(ev){
+  var mod=ev.ctrlKey||ev.metaKey;
+  if(mod&&(ev.key.toLowerCase()==="k"||ev.key.toLowerCase()==="p")){ev.preventDefault();openPalette()}
+  if(ev.key==="Escape"){closePalette();toggleFind(false)}
+});
+function resetProject(){
+  if(confirm("Reset all three files to the example project?")){
+    files=JSON.parse(JSON.stringify(defaults));current="index.html";ed.value=files[current];
+    document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("active",t.dataset.file===current)});
+    render();
+  }
+}
+$("btnPalette").onclick=openPalette;
+$("btnFormat").onclick=formatDoc;
+$("btnFind").onclick=function(){toggleFind(true)};
+$("btnWrap").onclick=toggleWrap;
+$("btnFontUp").onclick=function(){setFont(fontSize+1)};
+$("btnFontDown").onclick=function(){setFont(fontSize-1)};
+$("btnComment").onclick=toggleComment;
+$("btnEmmet").onclick=function(){switchFileIfHtml();insertText(emmetExpand("div.card>h2+p"))};
+function switchFileIfHtml(){if(current!=="index.html")switchFile("index.html")}
+$("btnDownload").onclick=downloadFile;
+$("btnZip").onclick=downloadZip;
+$("btnReset").onclick=resetProject;
+$("minimap").onclick=function(ev){
+  var r=this.getBoundingClientRect(),ratio=(ev.clientY-r.top)/r.height;
+  ed.scrollTop=ratio*ed.scrollHeight;sync();
+};
+ed.value=files[current];setFont(14);render();
+</script></body></html>
