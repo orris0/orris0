@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /media-vault/
+
+Sitemap: https://orris0.vercel.app/sitemap.xml

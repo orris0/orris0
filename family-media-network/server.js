@@ -2,12 +2,87 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 const app = express();
 
-// Protect survivor identity by wiping server headers and locking cross-site leaks
+// Security headers (2026-12-23 production pass).
+// CSP is report-only on purpose: pages use inline scripts/styles and link out
+// to Jitsi Meet, so an enforcing CSP could break working pages. Report-only
+// lets violations be observed first; tighten to enforcing after review.
 app.use(helmet({
-    contentSecurityPolicy: false // Allows the platform to load universal layout webfonts safely
+    contentSecurityPolicy: {
+        reportOnly: true,
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'"],
+            styleSrc: ["'self'", "'unsafe-inline'", 'https:'],
+            imgSrc: ["'self'", 'data:', 'https:'],
+            mediaSrc: ["'self'", 'data:', 'https:'],
+            connectSrc: ["'self'", 'https:'],
+            frameSrc: ["'self'", 'https://meet.jit.si', 'https:'],
+            fontSrc: ["'self'", 'data:', 'https:'],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"],
+            frameAncestors: ["'self'"]
+        }
+    },
+    crossOriginEmbedderPolicy: false, // do not block embedded/linked media
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' }, // Jitsi opens in a new tab
+    crossOriginResourcePolicy: { policy: 'cross-origin' }, // allow OG/social image sharing
+    frameguard: { action: 'sameorigin' },
+    noSniff: true,
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    permittedCrossDomainPolicies: { permittedPolicies: 'none' }
 }));
+app.use((req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    if (req.path === '/media-vault' || req.path.startsWith('/media-vault/')) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+    next();
+});
+
+// Shelter Media is a single large page with embedded media; inject its SEO
+// meta and legal footer links at serve time instead of rewriting the file.
+let shelterMediaCache = null;
+app.get(['/shelter-media', '/shelter-media/'], (req, res, next) => {
+    try {
+        if (!shelterMediaCache) {
+            let html = fs.readFileSync(path.join(__dirname, 'public', 'shelter-media', 'index.html'), 'utf8');
+            if (!html.includes('property="og:image"')) {
+                const meta = [
+                    '<meta name="description" content="Shelter Media — 44 dated shelter photos and 10 videos, including The Travellers Hotel (March-May 2021) and The Andrews video. Family Media Network.">',
+                    '<meta name="robots" content="index,follow">',
+                    '<link rel="canonical" href="https://orris0.vercel.app/shelter-media/">',
+                    '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">',
+                    '<meta property="og:type" content="website">',
+                    '<meta property="og:site_name" content="Family Media Network">',
+                    '<meta property="og:title" content="Shelter Media — Family Media Network">',
+                    '<meta property="og:description" content="44 dated shelter photos and 10 videos, including The Travellers Hotel and The Andrews.">',
+                    '<meta property="og:url" content="https://orris0.vercel.app/shelter-media/">',
+                    '<meta property="og:image" content="https://orris0.vercel.app/assets/og-cover.svg">',
+                    '<meta name="twitter:card" content="summary_large_image">',
+                    '<meta name="twitter:title" content="Shelter Media — Family Media Network">',
+                    '<meta name="twitter:description" content="44 dated shelter photos and 10 videos, including The Travellers Hotel and The Andrews.">',
+                    '<meta name="twitter:image" content="https://orris0.vercel.app/assets/og-cover.svg">'
+                ].join('\n');
+                html = html.includes('</head>') ? html.replace('</head>', meta + '\n</head>') : meta + html;
+            }
+            if (!html.includes('href="/privacy/"')) {
+                const legal = '<footer style="padding:1.5rem;text-align:center"><nav aria-label="Legal"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/">Family Media Network home</a></nav></footer>';
+                html = html.includes('</body>') ? html.replace('</body>', legal + '</body>') : html + legal;
+            }
+            shelterMediaCache = html;
+        }
+        res.type('html').send(shelterMediaCache);
+    } catch (err) {
+        next();
+    }
+});
+
+app.get('/favicon.ico', (req, res) => {
+    res.type('image/svg+xml').sendFile(path.join(__dirname, 'public', 'assets', 'favicon.svg'));
+});
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
