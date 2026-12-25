@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Development Learning Hub — Family Media Network</title>
+<meta name="description" content="One professional hub for Orris Baker Jr.'s live web development learning: Creating a Website, Practical HTML5 Projects (20 demos), Learn (17 sections, 131 lessons), Full-Stack (29 demos), 40 browser Apps and the HTML Playground VS Code + Termux editor. Free to learn; setup services by Confident Web Design.">
+<link rel="canonical" href="https://orris0.vercel.app/web-development-learning-hub/">
+<meta property="og:type" content="website"><meta property="og:title" content="Web Development Learning Hub — Family Media Network">
+<meta property="og:description" content="Creating a Website · Practical HTML5 · 131 lessons · Full-Stack · 40 apps · HTML Playground. One hub, one learning path.">
+<meta property="og:url" content="https://orris0.vercel.app/web-development-learning-hub/">
+<meta property="og:image" content="https://orris0.vercel.app/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://orris0.vercel.app/assets/og-cover.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef1f8;color:#111827;line-height:1.55}
+a{color:#4f46e5}.wrap{max-width:1120px;margin:auto;padding:20px}
+.top{background:#171233;color:#fff;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.top b{font-size:15px}.btn{display:inline-block;background:#fff;color:#171233!important;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.dark{background:#171233;color:#fff!important}.btn.primary{background:#4f46e5;color:#fff!important}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;font-weight:700}
+.nav a{text-decoration:none;color:#1e1b4b;background:#fff;padding:8px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(23,18,51,.06)}
+.nav a[aria-current]{background:#171233;color:#fff}
+.hero{background:linear-gradient(135deg,#171233,#312e81 55%,#0ea5e9);color:#fff;border-radius:24px;padding:44px 34px}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:8px 0}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:13px;color:#c7d2fe}
+.hero p{max-width:760px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.stat{background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(23,18,51,.08)}
+.stat b{font-size:30px;display:block;color:#312e81}
+.card{background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(23,18,51,.08);margin:20px 0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.toolbar input[type=search]{flex:1;min-width:220px;padding:13px 16px;border:2px solid #c7d2fe;border-radius:12px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{background:#eef2ff;border:2px solid transparent;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:14px;color:#1e1b4b}
+.chip[aria-pressed=true]{background:#171233;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:20px 0}
+.proj{background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(23,18,51,.08);display:flex;flex-direction:column;gap:8px}
+.proj h3{margin:0;font-size:22px}.proj p{margin:0;color:#374151;flex:1}
+.tag{color:#4f46e5;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.meta{font-weight:800;color:#312e81}
+.proj .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.done-btn{background:#eef2ff;color:#1e1b4b;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.done-btn[aria-pressed=true]{background:#047857;color:#fff}
+.proj.is-done{outline:3px solid #a7f3d0}
+.bar{height:16px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#0ea5e9);transition:width .4s}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:#eef2ff;border-radius:16px;padding:20px}.step b{color:#312e81}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:16px}
+.price{font-size:34px;font-weight:900}
+footer{color:#4b5563;padding:26px 4px;font-size:14px}
+:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="top"><b>Family Media Network · Web Development Learning Hub</b><a class="btn" href="/">Membership Home →</a></div>
+<nav class="nav" aria-label="Main">
+<a href="/">Membership Home</a><a href="/home/">Home Feed</a><a href="/web-development-learning-hub/" aria-current="page">Learning Hub</a><a href="/creating-a-website/">Creating a Website</a><a href="/practical-html5/">Practical HTML5</a><a href="/learn/">Learn</a><a href="/full-stack/">Full-Stack</a><a href="/apps/">Apps</a><a href="/apps/html-playground/">HTML Playground</a><a href="/confident-web-design/">Web Design</a>
+</nav>
+
+<header class="hero">
+<p class="eyebrow">Learn · Build · Launch</p>
+<h1>Web Development Learning Hub</h1>
+<p>A unified compilation of projects, exercises, and interactive components from Orris Baker Jr.'s web development guides — every section below is already live on Family Media Network. This hub puts them in one learning path, with search, filters, and progress saved on your device.</p>
+<p><a class="btn" href="#sections">Start learning ↓</a> <a class="btn dark" href="/apps/html-playground/">Open HTML Playground</a></p>
+</header>
+
+<div class="stats">
+<div class="stat"><b>131</b>Lessons · 17 sections</div>
+<div class="stat"><b>49</b>HTML5 + Full-Stack demos</div>
+<div class="stat"><b>40</b>Working browser apps</div>
+<div class="stat"><b>6</b>Live learning sections</div>
+</div>
+
+<section class="card" aria-labelledby="progress-h">
+<h2 id="progress-h">Your progress</h2>
+<p id="progressText" aria-live="polite">0 of 6 sections marked done on this device.</p>
+<div class="bar" role="progressbar" aria-label="Sections completed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressBar"><i></i></div>
+<p id="continueText"></p>
+<p><button class="done-btn" id="resetProgress" type="button">Reset progress</button></p>
+<p class="note">Progress is saved only in this browser (localStorage) — no account, nothing uploaded.</p>
+</section>
+
+<section class="card" id="sections">
+<h2>Find your section</h2>
+<div class="toolbar">
+<input type="search" id="search" placeholder="Search sections — try “HTML5”, “PHP”, “editor”…" aria-label="Search learning sections">
+</div>
+<div class="chips" role="group" aria-label="Filter by track">
+<button class="chip" data-filter="all" aria-pressed="true">All tracks</button>
+<button class="chip" data-filter="foundations" aria-pressed="false">Foundations</button>
+<button class="chip" data-filter="html5" aria-pressed="false">HTML5 APIs</button>
+<button class="chip" data-filter="lessons" aria-pressed="false">Lessons</button>
+<button class="chip" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+<button class="chip" data-filter="tools" aria-pressed="false">Tools &amp; Apps</button>
+</div>
+<p id="resultCount" aria-live="polite"></p>
+
+<div class="grid" id="grid">
+<article class="proj" data-track="foundations" data-id="creating" data-search="creating a website missing manual html5 semantic layouts formatting site planning chapters css fonts foundations beginner">
+<p class="tag">Fundamentals</p><h3>Creating a Website: The Missing Manual</h3>
+<p>Core HTML5 semantic structures, foundational layouts, formatting, and site planning principles. Chapters 2, 5–10 and 14–17 plus CSS and Embedded Fonts — chapters not in the source folder are honestly marked as missing, never invented.</p>
+<p class="meta">Chapter guide · exercises · progress</p>
+<div class="row"><a class="btn primary" href="/creating-a-website/">Explore Projects</a><button class="done-btn" type="button">Mark done</button></div>
+</article>
+
+<article class="proj" data-track="html5" data-id="practical" data-search="practical html5 projects apis canvas storage geolocation workers media components demos code exercises">
+<p class="tag">HTML5 APIs</p><h3>Practical HTML5 Projects</h3>
+<p>Advanced real-world components, rich media integration, web forms, and modern web application structures — 20 working demos (Code01–Code19 plus the CodeApp appendix), each with copy-ready code and an exercise.</p>
+<p class="meta">20 working demos</p>
+<div class="row"><a class="btn primary" href="/practical-html5/">Explore Projects</a><button class="done-btn" type="button">Mark done</button></div>
+</article>
+
+<article class="proj" data-track="lessons" data-id="learn" data-search="learn lessons html css javascript bootstrap php mysql course sections exercises search">
+<p class="tag">Lessons</p><h3>Learn — 17 Sections, 131 Lessons</h3>
+<p>The full course library: HTML, CSS, JavaScript, Bootstrap, PHP and MySQL, with search, copy-code, exercises, and progress that saves on your device.</p>
+<p class="meta">17 sections · 131 lessons</p>
+<div class="row"><a class="btn primary" href="/learn/">Start lessons</a><button class="done-btn" type="button">Mark done</button></div>
+</article>
+
+<article class="proj" data-track="fullstack" data-id="fullstack" data-search="full stack node express javascript php mysql wordpress jquery crud api backend server demos">
+<p class="tag">Full-Stack</p><h3>Full-Stack Projects</h3>
+<p>29 demos across Sections 1–20 and 22–26 (there is no Section 21 in the source folder), plus a jQuery lab, a JS organiser, and a CRUD app simulation with downloadable Node/Express source. PHP/MySQL/WordPress demos are labelled browser simulations.</p>
+<p class="meta">29 demos · downloadable source</p>
+<div class="row"><a class="btn primary" href="/full-stack/">Explore Projects</a><button class="done-btn" type="button">Mark done</button></div>
+</article>
+
+<article class="proj" data-track="tools" data-id="apps" data-search="apps tools store calculator generator editor playground browser working applications">
+<p class="tag">Tools &amp; Apps</p><h3>Apps — 40 Working Browser Apps</h3>
+<p>Forty client-side apps you can use right now, including the Family Media Network Store demo. PHP/MySQL apps simulate or generate code and are labelled as such; checkout stays disabled until Stripe is activated and tested.</p>
+<p class="meta">40 apps · no sign-up</p>
+<div class="row"><a class="btn primary" href="/apps/">Open Apps</a><button class="done-btn" type="button">Mark done</button></div>
+</article>
+
+<article class="proj" data-track="tools" data-id="playground" data-search="html playground vs code editor termux terminal code preview download zip practice">
+<p class="tag">Practice Editor</p><h3>HTML Playground — VS Code + Termux</h3>
+<p>Write HTML, CSS and JavaScript in a VS Code-style editor with live preview, then hand your files to real Termux on Android with copyable commands or a downloadable script. Free practice — no enrollment, no certificate claims.</p>
+<p class="meta">Live editor · Termux handoff</p>
+<div class="row"><a class="btn primary" href="/apps/html-playground/">Open editor</a><button class="done-btn" type="button">Mark done</button></div>
+</article>
+</div>
+<p id="noResults" hidden>No sections match that search. <button class="done-btn" id="clearSearch" type="button">Clear search</button></p>
+</section>
+
+<section class="card">
+<h2>The learning path</h2>
+<div class="path">
+<div class="step"><b>1 · Foundations</b><p>Start with Creating a Website for structure, layout, and planning.</p></div>
+<div class="step"><b>2 · Practice daily</b><p>Write code in the HTML Playground and work the 131 lessons in Learn.</p></div>
+<div class="step"><b>3 · Build components</b><p>Ship the 20 Practical HTML5 demos, then the 29 Full-Stack projects.</p></div>
+<div class="step"><b>4 · Use &amp; sell</b><p>Run the 40 Apps, then turn a project into a client site below.</p></div>
+</div>
+</section>
+
+<section class="card" id="profit">
+<p class="tag">Ready to use &amp; earn</p>
+<h2>Want one of these built for your business?</h2>
+<p>Every project in this hub can be set up as a live, production-ready website for your business, combined with Family Media Network. Setup from <strong>$99</strong>, or choose a Confident Web Design package:</p>
+<div class="grid">
+<div class="proj"><p class="tag">Starter</p><p class="price">$499</p><p>Essential care $49/month.</p></div>
+<div class="proj"><p class="tag">Business</p><p class="price">$999</p><p>Growth care $99/month.</p></div>
+<div class="proj"><p class="tag">Pro-Shop</p><p class="price">$1,999</p><p>Partner care $199/month.</p></div>
+</div>
+<p><a class="btn primary" href="/confident-web-design/">See packages &amp; get a quote</a>
+<a class="btn dark" href="mailto:bakerorris0@gmail.com?subject=Web%20Development%20Learning%20Hub%20setup%20quote">Email for a quote</a>
+<button class="btn" type="button" disabled title="Checkout opens after Stripe activation and a tested payment link">Checkout — opens after Stripe activation</button></p>
+<p class="note">Honest limits: checkout is disabled until Stripe is activated and each payment link passes a test payment — email quote is the selling route until then. Any earnings examples elsewhere are examples only, with no income guarantee. Learning sections stay free.</p>
+</section>
+
+<footer>
+<p><a href="/">Membership Home</a> · <a href="/home/">Home Feed</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund</a></p>
+<p>Family Media Network · R.A.S.T.A. — Responsible Americans Spreading Truthful Activism. Emergency help, helplines, and rights information stay free: <a href="/">orris0.vercel.app</a></p>
+</footer>
+</div>
+<script>
+// Named payment-link slots: fill only after Stripe activation + tested links.
+const STRIPE_LINKS={setup99:"",starter499:"",business999:"",proshop1999:""};
+const KEY="wdlh-progress-v1",LAST="wdlh-last-v1";
+const cards=[...document.querySelectorAll(".proj[data-id]")];
+let done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
+function save(){localStorage.setItem(KEY,JSON.stringify([...done]))}
+function render(){
+  cards.forEach(c=>{const on=done.has(c.dataset.id);c.classList.toggle("is-done",on);
+    const b=c.querySelector(".done-btn");b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Done":"Mark done";});
+  const n=done.size,bar=document.getElementById("progressBar");
+  bar.setAttribute("aria-valuenow",n);bar.firstElementChild.style.width=(n/cards.length*100)+"%";
+  document.getElementById("progressText").textContent=n+" of "+cards.length+" sections marked done on this device."+(n===cards.length?" Path complete — nice work.":"");
+  const last=JSON.parse(localStorage.getItem(LAST)||"null");
+  document.getElementById("continueText").innerHTML=last?'Last visited: <a href="'+last.href+'">'+last.title+"</a> — pick up where you left off.":"";
+}
+cards.forEach(c=>{
+  c.querySelector(".done-btn").addEventListener("click",()=>{done.has(c.dataset.id)?done.delete(c.dataset.id):done.add(c.dataset.id);save();render();});
+  const link=c.querySelector("a.btn");link.addEventListener("click",()=>localStorage.setItem(LAST,JSON.stringify({href:link.getAttribute("href"),title:c.querySelector("h3").textContent})));
+});
+document.getElementById("resetProgress").addEventListener("click",()=>{done.clear();save();localStorage.removeItem(LAST);render();});
+let filter="all";
+const search=document.getElementById("search");
+function apply(){
+  const q=search.value.trim().toLowerCase();let shown=0;
+  cards.forEach(c=>{const ok=(filter==="all"||c.dataset.track===filter)&&(!q||c.dataset.search.includes(q)||c.textContent.toLowerCase().includes(q));
+    c.hidden=!ok;if(ok)shown++;});
+  document.getElementById("resultCount").textContent=shown+" of "+cards.length+" sections shown.";
+  document.getElementById("noResults").hidden=shown!==0;
+}
+search.addEventListener("input",apply);
+document.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+  filter=ch.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===ch));apply();}));
+document.getElementById("clearSearch").addEventListener("click",()=>{search.value="";apply();search.focus();});
+render();apply();
+</script></body></html>
