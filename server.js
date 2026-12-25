@@ -28,6 +28,11 @@ function sendOgCover(buffer) {
 app.get('/christmas-family-celebration/cover.jpg', sendOgCover(ogCovers.christmas));
 app.get('/assets/og-cover.jpg', sendOgCover(ogCovers.fmn));
 
+// Baker Hearth gallery photos (supplied by Orris, EXIF stripped).
+const christmasGallery = require('./christmas-gallery');
+app.get('/christmas-family-celebration/photos/vegan-xmas.jpg', sendOgCover(christmasGallery.veganXmas));
+app.get('/christmas-family-celebration/photos/grinch-xmas.jpg', sendOgCover(christmasGallery.grinchXmas));
+
 // Serve frontend directories
 app.use(express.static(path.join(__dirname, 'public')));
 
