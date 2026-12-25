@@ -12,6 +12,22 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
+// Social share cover images (1200x630 JPEG) for link previews.
+// og:image must be a real JPEG/PNG — platforms ignore SVG covers.
+const ogCovers = require('./og-covers');
+function sendOgCover(buffer) {
+    return (req, res) => {
+        res.set({
+            'Content-Type': 'image/jpeg',
+            'Content-Length': buffer.length,
+            'Cache-Control': 'public, max-age=86400'
+        });
+        return res.send(buffer);
+    };
+}
+app.get('/christmas-family-celebration/cover.jpg', sendOgCover(ogCovers.christmas));
+app.get('/assets/og-cover.jpg', sendOgCover(ogCovers.fmn));
+
 // Serve frontend directories
 app.use(express.static(path.join(__dirname, 'public')));
 
