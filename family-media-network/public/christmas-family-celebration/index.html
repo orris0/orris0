@@ -29,13 +29,13 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--pine2);color:var(--cream);line-height:1.6}
 a{color:var(--gold)}
-header{position:sticky;top:0;z-index:20;background:rgba(6,35,26,.96);border-bottom:1px solid rgba(232,200,122,.35)}
-.bar{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:50;background:#06231a;border-bottom:1px solid rgba(232,200,122,.35);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:nowrap}
 .brand{font-size:26px;font-weight:700;color:var(--gold);text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-family:system-ui,sans-serif;font-size:15px}
+nav{display:flex;gap:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:auto;font-family:system-ui,sans-serif;font-size:15px;white-space:nowrap;padding:6px 2px}nav::-webkit-scrollbar{display:none}
 nav a{color:var(--cream);text-decoration:none;font-weight:600}
 nav a:hover{color:var(--gold)}
-.play{background:var(--red);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 20px;font:700 15px system-ui,sans-serif;cursor:pointer}
+.play{flex:0 0 auto;white-space:nowrap;background:var(--red);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 20px;font:700 15px system-ui,sans-serif;cursor:pointer}
 .play:hover{background:#c01a2b}
 .hero{position:relative;overflow:hidden;text-align:center;padding:72px 20px 60px;background:radial-gradient(900px 480px at 50% -10%,#17573f 0%,var(--pine) 55%,var(--pine2) 100%)}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -73,7 +73,25 @@ ul.list button{background:none;border:0;color:var(--red);font:700 14px system-ui
 .memory{background:#fff;border-left:5px solid var(--gold2);border-radius:12px;padding:16px 18px;margin-bottom:12px;color:var(--ink);font-family:system-ui,sans-serif}
 .memory b{color:var(--pine)}
 footer{border-top:1px solid rgba(232,200,122,.35);margin-top:50px;padding:28px 20px 40px;text-align:center;color:#cfc7ab;font-family:system-ui,sans-serif;font-size:15px}
-@media(max-width:640px){.boxes{grid-template-columns:repeat(2,1fr)}nav{margin-left:0}}
+section{scroll-margin-top:130px}
+.drop{border:2px dashed rgba(232,200,122,.7);border-radius:20px;padding:28px 20px;text-align:center;background:rgba(253,248,236,.06);font-family:system-ui,sans-serif;margin-bottom:18px}
+.drop.over{background:rgba(232,200,122,.18);border-color:var(--gold)}
+.drop input{max-width:420px;margin:12px auto 0}
+.galbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif;margin:14px 0}
+figure.tile{margin:0;display:block;text-align:left;padding:12px}
+figure.tile img{height:230px}
+figure.tile figcaption{margin-top:10px}
+.cap{width:100%;background:rgba(0,0,0,.25);color:var(--cream);border:1px solid rgba(232,200,122,.4)}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini button{background:var(--gold);color:#231a05;border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}
+.mini button.danger{background:transparent;color:#ffb3ba;border:1px solid #ffb3ba}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;place-items:center;padding:20px}
+#lightbox.open{display:grid}#lightbox img{max-width:96vw;max-height:82vh;border-radius:14px}
+#lightbox p{color:var(--cream);font-family:system-ui,sans-serif;text-align:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.bar{flex-wrap:wrap;row-gap:4px;padding:10px 16px}.brand{font-size:22px;flex:1}.play{padding:9px 16px}nav{order:3;flex-basis:100%;margin-left:0;font-size:14px}section{scroll-margin-top:118px}}
+@media(max-width:640px){.boxes{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 16px 44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -117,15 +135,23 @@ footer{border-top:1px solid rgba(232,200,122,.35);margin-top:50px;padding:28px 2
 <section id="gallery">
 <h2>Photo Gallery</h2>
 <p class="sub">Family photos belong to the family, so none are posted here in advance. Preview photos from your own device below — they stay on your device and are never uploaded.</p>
+<div class="drop" id="dropZone">
+<strong style="font-size:19px;color:var(--gold)">📸 Add your Christmas photos</strong>
+<p style="margin:8px auto;max-width:640px;color:#e9e2cf">Tap below or drag &amp; drop photos here. Add a caption to each one, tap a photo to view it big, then download or share it.</p>
+<label for="photoInput" style="color:var(--cream);text-align:center">Choose photos from this device</label>
+<input type="file" id="photoInput" accept="image/*" multiple>
+<p class="note" style="color:#cfc7ab">Honest note: there is no photo server yet, so photos are <b>not uploaded</b> — they live only in this browser tab on your device. Download or share a photo before closing the tab to keep/send it.</p>
+</div>
+<div class="galbar"><span id="photoCount" aria-live="polite">No photos added yet</span>
+<button class="btn ghost" id="clearPhotos" style="color:var(--cream)!important;border-color:var(--gold);margin-top:0" disabled>Clear all photos</button>
+<button class="btn" id="sharePage" style="margin-top:0">Share this page</button></div>
 <div class="tiles" id="tiles">
-<div class="tile">🎄<br>Your family photos<br><span class="note" style="color:#cfc7ab">Choose photos below to preview them here</span></div>
+<figure class="tile"><img src="/christmas-family-celebration/cover.jpg" alt="The Baker Hearth — Home for the Holidays cover" loading="lazy"><figcaption>The Baker Hearth cover<br><span class="note" style="color:#cfc7ab">December 24–25</span></figcaption></figure>
+<div class="tile">🎄<br>Your family photos<br><span class="note" style="color:#cfc7ab">Add photos above — they appear here</span></div>
 <div class="tile">🔥<br>Around the fire<br><span class="note" style="color:#cfc7ab">Placeholder — add your own</span></div>
-<div class="tile">🍽️<br>The family table<br><span class="note" style="color:#cfc7ab">Placeholder — add your own</span></div>
 <div class="tile">🎁<br>Christmas morning<br><span class="note" style="color:#cfc7ab">Placeholder — add your own</span></div>
 </div>
-<label for="photoInput" style="color:var(--cream)">Preview photos from this device</label>
-<input type="file" id="photoInput" accept="image/*" multiple>
-<p class="note" style="color:#cfc7ab">Preview only: images are shown from your device in this browser tab. Nothing is uploaded, sent, or stored.</p>
+<div id="lightbox" role="dialog" aria-label="Photo viewer"><div><img id="lbImg" alt="Family photo, full view"><p id="lbCap"></p><p><button class="btn red" id="lbClose">Close</button></p></div></div>
 </section>
 
 <section id="potluck">
@@ -201,6 +227,7 @@ footer{border-top:1px solid rgba(232,200,122,.35);margin-top:50px;padding:28px 2
   var c=document.getElementById('snow'),x=c.getContext('2d'),flakes=[];
   function size(){c.width=c.offsetWidth;c.height=c.offsetHeight}
   size();addEventListener('resize',size);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   for(var i=0;i<110;i++)flakes.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.0006+Math.random()*.0016,drift:Math.random()*6.28});
   (function draw(t){
     x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
@@ -243,16 +270,57 @@ footer{border-top:1px solid rgba(232,200,122,.35);margin-top:50px;padding:28px 2
   });
 })();
 
-// Gallery preview (local only)
-document.getElementById('photoInput').addEventListener('change',function(e){
-  var tiles=document.getElementById('tiles');tiles.innerHTML='';
-  Array.from(e.target.files).forEach(function(f){
-    var d=document.createElement('div');d.className='tile';
-    var img=document.createElement('img');img.alt='Family photo preview';img.src=URL.createObjectURL(f);
-    d.appendChild(img);tiles.appendChild(d);
-  });
-  if(!e.target.files.length)tiles.innerHTML='<div class="tile">🎄<br>Your family photos</div>';
-});
+// Gallery: device-only photos with captions, download/share, clear (no backend upload)
+(function(){
+  var input=document.getElementById('photoInput'),tiles=document.getElementById('tiles'),
+      drop=document.getElementById('dropZone'),count=document.getElementById('photoCount'),
+      clearBtn=document.getElementById('clearPhotos'),photos=[];
+  function render(){
+    count.textContent=photos.length?photos.length+(photos.length===1?' photo':' photos')+' added on this device':'No photos added yet';
+    clearBtn.disabled=!photos.length;
+    tiles.querySelectorAll('figure.user-photo').forEach(function(n){n.remove()});
+    photos.forEach(function(ph,i){
+      var fig=document.createElement('figure');fig.className='tile user-photo';
+      var img=document.createElement('img');img.src=ph.url;img.alt=ph.caption||ph.file.name;img.title='Tap to view big';img.style.cursor='zoom-in';
+      img.onclick=function(){document.getElementById('lbImg').src=ph.url;document.getElementById('lbCap').textContent=ph.caption||ph.file.name;document.getElementById('lightbox').classList.add('open')};
+      var cap=document.createElement('figcaption');
+      var ci=document.createElement('input');ci.className='cap';ci.placeholder='Add a caption…';ci.value=ph.caption;ci.setAttribute('aria-label','Photo caption');
+      ci.oninput=function(){ph.caption=ci.value;img.alt=ci.value||ph.file.name};
+      var row=document.createElement('div');row.className='mini';
+      var dl=document.createElement('button');dl.textContent='Download';
+      dl.onclick=function(){var a=document.createElement('a');a.href=ph.url;a.download=ph.file.name;a.click()};
+      var sh=document.createElement('button');sh.textContent='Share';
+      sh.onclick=async function(){
+        try{
+          if(navigator.canShare&&navigator.canShare({files:[ph.file]})){await navigator.share({files:[ph.file],title:ph.caption||'The Baker Hearth',text:ph.caption||'Merry Christmas from The Baker Hearth 🎄'})}
+          else if(navigator.share){await navigator.share({title:'The Baker Hearth',text:(ph.caption||'Merry Christmas')+' https://orris0.vercel.app/christmas-family-celebration/',url:'https://orris0.vercel.app/christmas-family-celebration/'})}
+          else{dl.click()}
+        }catch(e){}
+      };
+      var rm=document.createElement('button');rm.textContent='Remove';rm.className='danger';
+      rm.onclick=function(){URL.revokeObjectURL(ph.url);photos.splice(i,1);render()};
+      row.append(dl,sh,rm);cap.append(ci,row);fig.append(img,cap);tiles.appendChild(fig);
+    });
+  }
+  function addFiles(list){
+    Array.from(list||[]).filter(function(f){return f.type.indexOf('image/')===0}).forEach(function(f){
+      photos.push({file:f,url:URL.createObjectURL(f),caption:''});
+    });
+    render();
+  }
+  input.addEventListener('change',function(e){addFiles(e.target.files);input.value=''});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files)});
+  clearBtn.onclick=function(){photos.forEach(function(ph){URL.revokeObjectURL(ph.url)});photos=[];render()};
+  document.getElementById('lbClose').onclick=function(){document.getElementById('lightbox').classList.remove('open')};
+  document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+  document.getElementById('sharePage').onclick=async function(){
+    var data={title:'The Baker Hearth — Home for the Holidays',text:'Merry Christmas! 🎄 The Baker Hearth — Orris Baker Family Gathering, December 24–25.',url:'https://orris0.vercel.app/christmas-family-celebration/'};
+    try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);this.textContent='Link copied ✓';var b=this;setTimeout(function(){b.textContent='Share this page'},2000)}}catch(e){}
+  };
+  render();
+})();
 
 // Local-only lists (potluck + memory wall)
 function store(key,val){try{if(val===undefined)return JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify(val))}catch(e){return[]}}
