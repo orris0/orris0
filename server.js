@@ -32,6 +32,25 @@ app.get('/assets/og-cover.jpg', sendOgCover(ogCovers.fmn));
 const christmasGallery = require('./christmas-gallery');
 app.get('/christmas-family-celebration/photos/vegan-xmas.jpg', sendOgCover(christmasGallery.veganXmas));
 app.get('/christmas-family-celebration/photos/grinch-xmas.jpg', sendOgCover(christmasGallery.grinchXmas));
+app.get('/christmas-family-celebration/photos/snow-globe.jpg', sendOgCover(christmasGallery.snowGlobeStill));
+app.get('/christmas-family-celebration/photos/snow-globe.mp4', (req, res) => {
+    const buffer = christmasGallery.snowGlobeVideo;
+    const range = req.headers.range;
+    res.set({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400' });
+    if (range) {
+        const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+        if (m) {
+            const start = m[1] ? parseInt(m[1], 10) : 0;
+            const end = m[2] ? Math.min(parseInt(m[2], 10), buffer.length - 1) : buffer.length - 1;
+            if (start <= end) {
+                res.status(206).set({ 'Content-Range': `bytes ${start}-${end}/${buffer.length}`, 'Content-Length': end - start + 1 });
+                return res.send(buffer.subarray(start, end + 1));
+            }
+        }
+    }
+    res.set('Content-Length', buffer.length);
+    return res.send(buffer);
+});
 
 // Serve frontend directories
 app.use(express.static(path.join(__dirname, 'public')));
