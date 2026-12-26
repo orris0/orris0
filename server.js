@@ -33,6 +33,13 @@ const christmasGallery = require('./christmas-gallery');
 app.get('/christmas-family-celebration/photos/vegan-xmas.jpg', sendOgCover(christmasGallery.veganXmas));
 app.get('/christmas-family-celebration/photos/grinch-xmas.jpg', sendOgCover(christmasGallery.grinchXmas));
 app.get('/christmas-family-celebration/photos/snow-globe.jpg', sendOgCover(christmasGallery.snowGlobeStill));
+// Christmas album photos supplied by Orris 2026-12-26 (cropped, deduped).
+const christmasAlbum = require('./christmas-album');
+app.get('/christmas-family-celebration/photos/album/:slug.jpg', (req, res) => {
+    const buffer = christmasAlbum[req.params.slug];
+    if (!buffer) return res.status(404).send('Not found');
+    return sendOgCover(buffer)(req, res);
+});
 app.get('/christmas-family-celebration/photos/snow-globe.mp4', (req, res) => {
     const buffer = christmasGallery.snowGlobeVideo;
     const range = req.headers.range;
