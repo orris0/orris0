@@ -6,6 +6,9 @@
 <title>Jireh Tyre — 24/7 Mobile Tyre Dispatch | Family Media Network</title>
 <meta name="description" content="Jireh Tire, 2 E 116 St, New York, NY: puncture repair, computer balancing, TPMS repair and emergency roadside tyre help. Call (212) 665-6050.">
 <link rel="canonical" href="https://orris0.vercel.app/jireh-tyre/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#05080a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Jireh Tire","url":"https://orris0.vercel.app/jireh-tyre/","telephone":"+1-212-665-6050","address":{"@type":"PostalAddress","streetAddress":"2 E 116 St","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"description":"Puncture repair, computer balancing, TPMS repair and emergency roadside tyre help. Contact details from the public Yelp listing for now, to be confirmed with the owner."}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jireh Tyre — Flat Now. Rolling in 30.">
 <meta property="og:description" content="2 E 116 St, New York, NY — puncture repair, computer balancing, TPMS repair and roadside tyre help. Call (212) 665-6050.">
@@ -67,6 +70,40 @@ dialog img{max-width:100%;max-height:78vh;display:block;margin:auto}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 @media(max-width:640px){figure.wide{grid-column:span 1}}
 @media(max-width:640px){.row,.row2{grid-template-columns:1fr}nav{margin-left:0}.bar{gap:10px}}
+
+/* Production responsive header/hero fix 2026-12-27 */
+html,body{overflow-x:hidden}img,video{max-width:100%}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 18px;padding:12px 20px}
+.logo{white-space:nowrap}.head-actions{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.book-btn{padding:11px 22px}
+nav{margin-left:0;justify-content:center;flex-wrap:nowrap}nav a{white-space:nowrap;padding:6px 2px}
+.hero-in{padding:clamp(44px,7vw,74px) 20px clamp(44px,6vw,64px)}
+h1{font-size:clamp(2.9rem,7.5vw,5.6rem);line-height:1.02}
+main section{scroll-margin-top:150px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.split{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.spec{line-height:1.9;overflow-wrap:anywhere}
+@media(max-width:1180px){
+ .bar{grid-template-columns:1fr auto;grid-template-areas:"logo actions" "nav nav";padding:12px 20px 8px}
+ .logo{grid-area:logo}.head-actions{grid-area:actions}
+ nav{grid-area:nav;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ main section{scroll-margin-top:168px}
+}
+@media(max-width:640px){
+ .bar{gap:8px 12px;padding:10px 14px 6px}.logo{font-size:1.05rem;letter-spacing:.1em;gap:9px}.ring{width:32px;height:32px}
+ .head-actions{gap:10px}.phone{font-size:.92rem}.book-btn{padding:9px 16px}
+ nav{gap:18px}nav a{font-size:.95rem}
+ .hero-in{padding:38px 16px 42px}h1{font-size:clamp(2.65rem,13vw,3.6rem)}
+ .lede{font-size:1.05rem}.kicker{letter-spacing:.22em}
+ .cta{gap:10px}.cta .btn{flex:1 1 100%;text-align:center}
+ main section{padding:42px 16px;scroll-margin-top:158px}
+ .card,.profit{padding:22px}.row,.row2{grid-template-columns:1fr}
+ input,select,textarea{font-size:16px}
+ figure.wide{grid-column:span 1}figure img,figure.wide img{height:auto;aspect-ratio:4/3}
+ .foot{padding:28px 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -75,8 +112,8 @@ dialog::backdrop{background:rgba(0,0,0,.85)}
 <nav aria-label="Jireh Tyre">
 <a href="#services">Services</a><a href="#gallery">Photos &amp; Video</a><a href="#finder">Tyre Size Finder</a><a href="#quote">Get a Quote</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="/">Family Media Network</a>
 </nav>
-<a class="phone" href="tel:+12126656050">📞 (212) 665-6050</a>
-<a class="btn" href="#book">BOOK</a>
+<div class="head-actions"><a class="phone" href="tel:+12126656050">📞 (212) 665-6050</a>
+<a class="btn book-btn" href="#book">BOOK</a></div>
 </div></header>
 
 <div class="hero"><div class="hero-in">
