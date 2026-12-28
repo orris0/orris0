@@ -104,6 +104,7 @@ main section{scroll-margin-top:150px}
  .foot{padding:28px 16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a[href^="tel:"]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,183,3,.35);position:relative;z-index:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -416,6 +417,26 @@ document.querySelectorAll('#gallery figure img').forEach(im=>{
     if(lb.showModal) lb.showModal();
   });
 });
+</script>
+<script>
+/* Call-button fix 2026-12-28: plain tel: anchors work in normal browsers,
+   but Facebook's Android in-app browser can swallow tel: taps.
+   There, hand the number to the phone dialer app directly. */
+(function(){
+  var ua=navigator.userAgent||'';
+  var inFacebook=/FBAN|FBAV|FB_IAB|FB4A/i.test(ua);
+  var android=/Android/i.test(ua);
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+    if(!a.getAttribute('aria-label'))a.setAttribute('aria-label','Call Jireh Tire at (212) 665-6050');
+    if(inFacebook&&android){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        var num=a.getAttribute('href').replace('tel:','');
+        window.location.href='intent://'+num.replace(/^\+/,'')+'#Intent;scheme=tel;action=android.intent.action.DIAL;end';
+      });
+    }
+  });
+})();
 </script>
 </body>
 </html>
