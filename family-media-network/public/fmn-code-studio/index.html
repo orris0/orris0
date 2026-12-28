@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMN Code Studio — Tablet Code Editor, Setup + Training | Family Media Network</title>
+<meta name="description" content="FMN Code Studio: a tablet-first code editor in development for Google Play, with a live web demo today, plus tablet setup and training from $99 by email quote.">
+<link rel="canonical" href="https://orris0.vercel.app/fmn-code-studio/">
+<meta property="og:title" content="FMN Code Studio — Code on your tablet">
+<meta property="og:description" content="Live editor demo, Play Store roadmap, and tablet setup + training from $99.">
+<meta property="og:image" content="https://orris0.vercel.app/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://orris0.vercel.app/assets/og-cover.jpg">
+<style>
+:root{--bg:#0b1026;--card:#151b3d;--ink:#f4f6ff;--mut:#b9c2e8;--acc:#22d3ee;--acc2:#a78bfa;--gold:#fbbf24;--line:#2a3468}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#0b1026,#11183a);color:var(--ink);line-height:1.55}
+a{color:var(--acc)}header{position:sticky;top:0;background:rgba(11,16,38,.94);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:1100px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;color:#fff;text-decoration:none}.logo span{color:var(--acc)}
+nav{display:flex;gap:12px;overflow-x:auto;white-space:nowrap}nav a{color:var(--mut);text-decoration:none;font-size:.95rem}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}section{scroll-margin-top:90px;margin:34px 0}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:.2em 0}h2{font-size:1.7rem}h3{margin:.4em 0}
+.lede{font-size:1.15rem;color:var(--mut);max-width:760px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btn{display:inline-block;background:var(--acc);color:#06202a;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn[disabled]{background:#334155;color:#94a3b8;cursor:not-allowed}
+.note{background:#1e1b4b;border:1px solid var(--acc2);border-radius:12px;padding:14px}
+.price{font-size:1.6rem;font-weight:800;color:var(--gold)}
+textarea,input,select{width:100%;background:#0f1533;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+label{display:block;margin:12px 0 6px;font-weight:600}
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.editor{grid-template-columns:1fr}}
+#code{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:280px;tab-size:2}
+iframe{width:100%;min-height:280px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{background:#1e293b;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#06202a;font-weight:800}
+ol li,ul li{margin:8px 0}.mut{color:var(--mut)}footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;color:var(--mut)}
+.badge{display:inline-block;background:#164e63;color:#a5f3fc;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+</style></head><body>
+<header><div class="bar"><a class="logo" href="/">Family Media <span>Network</span></a>
+<nav><a href="#demo">Live Demo</a><a href="#app">Play Store App</a><a href="#setup">Setup + Training</a><a href="#roadmap">Roadmap</a><a href="#quote">Get a Quote</a><a href="/apps/html-playground/">HTML Playground</a></nav></div></header>
+<main>
+<p class="eyebrow">In development for Google Play · Demo live today</p>
+<h1>FMN Code Studio<br>Code on your tablet.</h1>
+<p class="lede">A tablet-first code editor by Family Media Network — write HTML, CSS and JavaScript, preview instantly, learn from built-in lessons, and connect to your own code-server workspace. Try the web demo now; the Android app is being built for Google Play.</p>
+<p><a class="btn" href="#demo">Try the live demo</a> <a class="btn alt" href="#setup">Tablet setup + training from $99</a></p>
+<div class="note"><strong>Honest status:</strong> the Android app is not on Google Play yet and nothing is for sale in an app store today. This page is the product home, live demo, roadmap, and quote route for setup + training. Checkout is disabled until a payments route is tested — quotes are by email.</div>
+
+<section id="demo"><h2>Live editor demo</h2>
+<p class="mut">The same editor idea as the app, running in your browser. Edit the code — the preview updates as you type. Your code saves on this device only; nothing uploads.</p>
+<div class="tabs" role="tablist">
+<button class="on" data-t="hello">Hello page</button><button data-t="card">Profile card</button><button data-t="counter">Counter app</button>
+</div>
+<div class="editor">
+<div><label for="code">index.html</label><textarea id="code" spellcheck="false"></textarea>
+<p><button class="btn" id="run">Run preview</button> <button class="btn alt" id="dl">Download index.html</button></p></div>
+<div><label>Live preview</label><iframe id="prev" title="Code preview" sandbox="allow-scripts"></iframe>
+<p class="mut" id="saved" aria-live="polite"></p></div>
+</div></section>
+
+<section id="app"><h2>The Android app — FMN Code Studio</h2>
+<div class="grid">
+<div class="card"><h3>Editor built in</h3><p>Syntax highlighting, tabs, find &amp; replace, themes and snippets — bundled inside the app, works offline. No runtime downloads.</p></div>
+<div class="card"><h3>Instant preview</h3><p>Run HTML/CSS/JavaScript in a built-in preview, like the demo above and our HTML Playground.</p></div>
+<div class="card"><h3>Learn while you build</h3><p>Offline lessons and templates from Family Media Network Learn (17 sections, 131 lessons) and Apps (40).</p></div>
+<div class="card"><h3>Your files, your GitHub</h3><p>Open and save through the Android file picker, import/export project ZIPs, and connect GitHub.</p></div>
+<div class="card"><h3>Connect your code-server</h3><p>Already run code-server in Termux or the cloud? Connect FMN Code Studio to your own workspace by URL.</p></div>
+<div class="card"><h3>Free to start</h3><p>Planned as a free app. Any future paid features depend on a payments profile Google supports — no price is promised today.</p></div>
+</div>
+<p class="mut">FMN Code Studio is our own brand and editor. It is not Visual Studio Code and is not affiliated with Microsoft. code-server is open source (MIT) by Coder; connecting to your own code-server is optional.</p>
+</section>
+
+<section id="setup"><h2>Tablet setup + training — sold today by quote</h2>
+<p class="lede">We set up a working code studio on your Android tablet and train you to use it — the same Termux + code-server setup we run ourselves.</p>
+<div class="grid">
+<div class="card"><span class="badge">Setup</span><p class="price">From $99</p>
+<ul><li>Termux + code-server installed and running on your tablet</li><li>Password-protected, bound to your device</li><li>Projects folder, Git and Node/Python as needed</li><li>Home-screen shortcut, battery/wake-lock settings</li><li>First project opened and previewing before we finish</li></ul></div>
+<div class="card"><span class="badge">Training</span><p class="price">Price on request</p>
+<ul><li>One-to-one sessions on your own tablet and projects</li><li>Editor, files, GitHub, preview and publishing basics</li><li>HTML/CSS/JavaScript or PHP/MySQL learning path</li><li>Session length and price agreed by email quote first</li></ul></div>
+<div class="card"><span class="badge">Care</span><p class="price">$49–$199/mo</p>
+<ul><li>Monthly care plans through Confident Web Design</li><li>Essential $49 · Growth $99 · Partner $199</li><li>Updates, backups guidance and priority help</li></ul>
+<p><a href="/confident-web-design/">Confident Web Design packages</a></p></div>
+</div>
+<p class="mut">Requirements: Android tablet with about 5 GB free. Some VS Code extensions do not run on Android — we will tell you plainly what works on your device before you pay. No income is guaranteed; this is a tool and training service.</p>
+</section>
+
+<section id="roadmap"><h2>Google Play roadmap</h2>
+<ol>
+<li><strong>Now:</strong> live web demo (above) + tablet setup/training service.</li>
+<li><strong>MVP build:</strong> native Android app, bundled editor, preview, templates, file picker, ZIP import/export.</li>
+<li><strong>Closed test:</strong> Google requires new personal developer accounts to run a closed test with 12 testers for 14 continuous days before public release.</li>
+<li><strong>Store listing:</strong> privacy policy, data-safety form, content rating, screenshots — free app first.</li>
+<li><strong>Revenue later:</strong> ads or paid features only through routes Google and our payments profile support. Nothing is submitted or charged today.</li>
+</ol>
+</section>
+
+<section id="quote"><h2>Get a quote</h2>
+<p class="mut">Build your enquiry, then copy it or email it. This form does not send or store anything by itself.</p>
+<label for="svc">I want</label>
+<select id="svc"><option>Tablet setup (from $99)</option><option>Training (price on request)</option><option>Setup + training</option><option>Monthly care plan</option><option>FMN Code Studio app updates</option></select>
+<label for="dev">Your tablet / device</label><input id="dev" placeholder="e.g. Samsung Galaxy Tab, Android 14">
+<label for="goal">What do you want to build or learn?</label><textarea id="goal" rows="3"></textarea>
+<label for="contact">Your name and email</label><input id="contact" placeholder="Name — email">
+<p><button class="btn" id="copy">Copy enquiry</button> <a class="btn alt" id="mail" href="mailto:bakerorris0@gmail.com">Email enquiry</a>
+<button class="btn" disabled title="Checkout opens after a payments route is tested">Checkout — opens after payments test</button></p>
+<p class="mut" id="msg" aria-live="polite"></p>
+</section>
+
+<section><h2>Build a site like this</h2>
+<div class="card"><p>Website setup from <strong>$99</strong> · Confident Web Design Starter $499 / Business $999 / Pro-Shop $1,999 · Monthly care $49 / $99 / $199.</p>
+<p><a class="btn" href="/confident-web-design/">See packages</a> <a class="btn alt" href="mailto:bakerorris0@gmail.com?subject=Website%20quote">Email for a quote</a></p>
+<p class="mut">Example earnings only, no income guarantee. Checkout disabled until a payments route is activated and tested.</p></div>
+</section>
+</main>
+<footer>Family Media Network · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refund</a><br>
+FMN Code Studio is in development; the Android app is not yet on Google Play.</footer>
+<script>
+// PAYMENT_LINKS: { setup: "", training: "", care: "" } — fill only after a payments route is tested.
+const T={
+hello:'<!doctype html>\n<html>\n<head><style>body{font-family:sans-serif;background:#0b1026;color:#fff;text-align:center;padding:40px}h1{color:#22d3ee}</style></head>\n<body>\n<h1>Hello from FMN Code Studio</h1>\n<p>Edit me on the left. I update as you type.</p>\n</body>\n</html>',
+card:'<!doctype html>\n<html>\n<head><style>body{font-family:sans-serif;background:#111;display:grid;place-items:center;height:100vh;margin:0}.card{background:#fff;border-radius:16px;padding:28px;text-align:center}button{background:#7c3aed;color:#fff;border:0;padding:10px 18px;border-radius:999px}</style></head>\n<body><div class="card"><h2>Your Name</h2><p>Tablet web developer</p><button>Contact</button></div></body>\n</html>',
+counter:'<!doctype html>\n<html>\n<body style="font-family:sans-serif;text-align:center;padding:40px">\n<h1 id="n">0</h1>\n<button onclick="n.textContent=+n.textContent+1">Tap +1</button>\n</body>\n</html>'};
+const code=document.getElementById('code'),prev=document.getElementById('prev'),saved=document.getElementById('saved');
+function run(){prev.srcdoc=code.value;try{localStorage.setItem('fmn-code-studio-demo',code.value);saved.textContent='Saved on this device only.';}catch(e){}}
+code.value=localStorage.getItem('fmn-code-studio-demo')||T.hello;run();
+code.addEventListener('input',run);
+document.getElementById('run').onclick=run;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');code.value=T[b.dataset.t];run();});
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code.value],{type:'text/html'}));a.download='index.html';a.click();};
+function enquiry(){return 'FMN Code Studio enquiry\nService: '+document.getElementById('svc').value+'\nDevice: '+document.getElementById('dev').value+'\nGoal: '+document.getElementById('goal').value+'\nContact: '+document.getElementById('contact').value;}
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(enquiry());document.getElementById('msg').textContent='Copied — paste it into an email to bakerorris0@gmail.com.';}catch(e){document.getElementById('msg').textContent=enquiry();}};
+document.getElementById('mail').addEventListener('click',e=>{e.currentTarget.href='mailto:bakerorris0@gmail.com?subject='+encodeURIComponent('FMN Code Studio enquiry')+'&body='+encodeURIComponent(enquiry());});
+</script></body></html>
