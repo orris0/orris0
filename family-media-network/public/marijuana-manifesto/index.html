@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marijuana Manifesto — PHP 7 Book Learning App | Hemp Smarts U.S.A.</title>
+<title>Marijuana Manifesto — Live Website + PHP 7 Book Learning App | Hemp Smarts U.S.A.</title>
 <meta name="description" content="Complete the Hemp Smarts U.S.A. website chapter by chapter: an original PHP 7 learning app — A Journey through Prohibition with Cannabis. 8 chapters, 24 lessons, exercises and progress tracking.">
 <link rel="canonical" href="https://orris0.vercel.app/marijuana-manifesto/">
 <meta property="og:title" content="Marijuana Manifesto — PHP 7 Book Learning App"><meta property="og:description" content="8 chapters, 24 lessons: rebuild Hemp Smarts U.S.A. with PHP 7, forms, gallery, blog, MySQL and security."><meta property="og:type" content="website"><meta property="og:url" content="https://orris0.vercel.app/marijuana-manifesto/">
@@ -19,13 +19,142 @@ input[type=search],input,textarea,select{width:100%;padding:12px;border:1px soli
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.btn{display:inline-block;background:#9a3412;color:#fff!important;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800;border:0}button:disabled{opacity:.55}
 footer{background:#1c0a02;color:#fed7aa;padding:28px 16px}footer .in{max-width:1080px;margin:auto}footer a{color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.eyebrow{letter-spacing:.14em;font-weight:800;color:#9a3412;font-size:.82rem}.eyebrow.light{color:#fed7aa}
+.site-shell{border:2px solid #431407;border-radius:18px;overflow:hidden;margin-top:16px}
+.site-bar{background:linear-gradient(135deg,#431407,#9a3412 60%,#166534);color:#fff;padding:16px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.site-tabs{display:flex;overflow-x:auto;background:#1c0a02}.site-tabs button{flex:1 0 auto;background:none;border:0;color:#fed7aa;font-weight:800;padding:14px 18px;cursor:pointer;font-size:1rem}
+.site-tabs button[aria-selected=true]{background:#fff7ed;color:#9a3412}
+.site-page{padding:20px;background:#fff7ed}.site-page h3{margin-top:.2em}
+.site-hero{background:linear-gradient(135deg,#7c2d12,#166534);color:#fff;border-radius:16px;padding:24px;margin-bottom:16px}
+.btn.ghost{background:transparent;border:2px solid #fff}.btn.ghost.dark{color:#9a3412!important;border-color:#9a3412}
+.theme-grid article,.gallery-grid article{background:#fff;border:1px solid #fed7aa;border-radius:14px;padding:16px}
+.guide li{margin:8px 0}.newsletter{background:#fff;border:1px solid #fed7aa;border-radius:14px;padding:16px;margin-top:16px}
+.inline{display:flex;gap:10px;flex-wrap:wrap}.inline input{flex:1 1 220px;margin:0}
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}.chip{flex:0 0 auto;border:1px solid #fdba74;background:#ffedd5;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.chip.active{background:#9a3412;color:#fff}
+.post{background:#fff;border:1px solid #fed7aa;border-radius:14px;padding:16px;margin:12px 0}.post .meta{color:#78716c;font-size:.9rem;font-weight:700}
+.post button{margin-top:8px}.post .more{margin-top:10px}
+.art{height:130px;border-radius:12px;display:grid;place-items:center;font-size:3rem;margin-bottom:12px}
+.art.sunset{background:linear-gradient(180deg,#f59e0b,#dc2626)}.art.sky{background:linear-gradient(180deg,#38bdf8,#e0f2fe)}
+.art.rust{background:linear-gradient(180deg,#9a3412,#431407)}.art.history{background:linear-gradient(180deg,#d6d3d1,#78716c)}
+.gallery-grid article{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+fieldset{border:1px solid #d6d3d1;border-radius:12px;margin:12px 0}.check{display:block;margin:8px 0}.check input{width:auto;margin-right:8px}
+.fineprint{color:#57534e;font-size:.92rem}
+.lightbox{position:fixed;inset:0;background:rgba(28,10,2,.82);display:grid;place-items:center;z-index:50;padding:16px}
+.lightbox[hidden]{display:none}.lb-card{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:22px;position:relative}
+#lb-close{position:absolute;right:12px;top:12px;border:0;background:#ffedd5;border-radius:999px;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+.lb-art{height:200px;border-radius:14px;display:grid;place-items:center;font-size:5rem}
+:focus-visible{outline:3px solid #16a34a;outline-offset:2px}
 </style></head><body>
-<header><div class="in"><strong>🌿 Marijuana Manifesto</strong><nav><a href="/">Family Media Network</a><a href="#chapters">Chapters</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="#profit">Build yours</a></nav></div></header>
+<header><div class="in"><strong>🌿 Marijuana Manifesto</strong><nav><a href="/">Family Media Network</a><a href="#live-site">Live Website</a><a href="#chapters">Chapters</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="#profit">Build yours</a></nav></div></header>
 <main>
-<section class="hero"><p>HEMP SMARTS U.S.A. • BOOK LEARNING APP</p><h1>A Journey through Prohibition with Cannabis</h1>
+<section class="hero"><p>HEMP SMARTS U.S.A. • LIVE WEBSITE + BOOK LEARNING APP</p><h1>A Journey through Prohibition with Cannabis</h1>
 <p class="quote">“The greatest service which can be rendered any country is to add an useful plant to its culture.” — Thomas Jefferson, <em>Memorandum of Services to My Country</em> (as quoted on the original site)</p>
 <p>Complete the old Hemp Smarts website code chapter by chapter with PHP 7: replace the placeholder text with real Home, Blog, Gallery and Contact pages — forms, uploads, login, MySQL blog, search and security. Lessons are original summaries written for this app; no book text is copied.</p>
-<div class="stats"><span>8 chapters</span><span>24 lessons</span><span id="overall">0/24 done</span><span>Education only — no sales, no medical claims</span></div></section>
+<div class="stats"><span>8 chapters</span><span>24 lessons</span><span id="overall">0/24 done</span><span>Live Home / Blog / Gallery / Contact</span><span>Education only — no sales, no medical claims</span></div></section>
+
+<section class="card live-site" id="live-site" aria-labelledby="live-site-title">
+<p class="eyebrow">LIVE WEBSITE • WORKING DEMO</p>
+<h2 id="live-site-title">Hemp Smarts U.S.A. — the live website</h2>
+<p>A working Home, Blog, Gallery and Contact website built around the themes of <em>Jesse Ventura's Marijuana Manifesto</em> (with Jen Hobbs): how prohibition took hold, who benefits from the drug war, the prison and lobbying money around it, the medical-access debate, and hemp as food, fibre and industry. <strong>Every summary below is written in our own words for education and advocacy — no book text is copied, nothing is sold, and no medical promise is made.</strong> Laws differ by place; know yours.</p>
+
+<div class="site-shell">
+<div class="site-bar"><strong>🌿 Hemp Smarts U.S.A.</strong><span>A Journey through Prohibition with Cannabis</span></div>
+<div class="site-tabs" role="tablist" aria-label="Live website pages">
+<button type="button" role="tab" id="tab-home" aria-controls="page-home" aria-selected="true" data-page="home">Home</button>
+<button type="button" role="tab" id="tab-blog" aria-controls="page-blog" aria-selected="false" data-page="blog">Blog</button>
+<button type="button" role="tab" id="tab-gallery" aria-controls="page-gallery" aria-selected="false" data-page="gallery">Gallery</button>
+<button type="button" role="tab" id="tab-contact" aria-controls="page-contact" aria-selected="false" data-page="contact">Contact</button>
+</div>
+
+<div class="site-page" role="tabpanel" id="page-home" aria-labelledby="tab-home">
+<div class="site-hero">
+<p class="eyebrow light">HOME</p>
+<h3>End the lies. Learn the history. Free the plant.</h3>
+<p>Our mission is to create a new beginning for cannabis — for freedom, honest education and happiness for all. Start with the six big questions the book raises, then read the blog, browse the gallery, and join the conversation.</p>
+<p><button class="btn" type="button" data-goto="blog">Read the blog</button> <button class="btn ghost" type="button" data-goto="gallery">Open the gallery</button></p>
+</div>
+<div class="grid theme-grid">
+<article><h4>📜 How prohibition happened</h4><p>Cannabis was an ordinary farm and medicine-cabinet plant in early America. The book traces how fear campaigns, racial politics and bureaucracy turned it into a crime in the 1900s.</p></article>
+<article><h4>🏛️ Follow the money</h4><p>Agencies, private prisons and lobbyists can profit when prohibition continues. The manifesto asks readers to check who gains from every arrest and every blocked reform.</p></article>
+<article><h4>⚖️ Schedule I debate</h4><p>Federal law has long classed marijuana with the most dangerous drugs. The book argues that label ignores evidence and blocks research — a debate still live today.</p></article>
+<article><h4>🩺 Medical access</h4><p>Patients and veterans feature heavily in the argument for legal medical access. We present that debate honestly: talk to a qualified clinician, never self-prescribe.</p></article>
+<article><h4>🌾 Hemp for victory</h4><p>Hemp is presented as food, fibre, fuel and building material — a renewable crop that was once encouraged, then banned alongside its psychoactive cousin.</p></article>
+<article><h4>💼 Jobs, tax, freedom</h4><p>Legalisation, the book argues, means regulated jobs and tax revenue instead of cartels and prison cells — economics and liberty pointing the same way.</p></article>
+</div>
+<h4>Reading guide — the journey in four stops</h4>
+<ol class="guide">
+<li><strong>History &amp; hypocrisy:</strong> how a useful plant became illegal, and the contradictions that followed.</li>
+<li><strong>The drug-war machine:</strong> enforcement agencies, prisons, lobbyists and corporate interests.</li>
+<li><strong>Medicine &amp; veterans:</strong> patient stories, research barriers and the Schedule I argument.</li>
+<li><strong>Hemp &amp; the future:</strong> nutrition, cooking, industry and a legal, regulated market.</li>
+</ol>
+<form id="newsletter" class="newsletter">
+<label for="news-email"><strong>Join the Hemp Smarts newsletter</strong> (saved on this device only in this demo)</label>
+<div class="inline"><input id="news-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></div>
+<p id="news-msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<div class="site-page" role="tabpanel" id="page-blog" aria-labelledby="tab-blog" hidden>
+<p class="eyebrow">BLOG</p><h3>Original articles, inspired by the book's themes</h3>
+<label for="blog-q">Search articles</label>
+<input id="blog-q" type="search" placeholder="Search… e.g. hemp, prison, history">
+<div class="filter-row" role="group" aria-label="Blog categories">
+<button type="button" class="chip active" data-cat="all">All</button>
+<button type="button" class="chip" data-cat="History">History</button>
+<button type="button" class="chip" data-cat="Justice">Justice</button>
+<button type="button" class="chip" data-cat="Health debate">Health debate</button>
+<button type="button" class="chip" data-cat="Hemp">Hemp</button>
+</div>
+<div id="blog-list"></div>
+<p id="blog-count" role="status" aria-live="polite"></p>
+</div>
+
+<div class="site-page" role="tabpanel" id="page-gallery" aria-labelledby="tab-gallery" hidden>
+<p class="eyebrow">GALLERY</p><h3>Designs &amp; themes from the original Hemp Smarts site</h3>
+<p>Tap any card for a bigger view. These are illustrated theme cards from Orris's original sunset, sky and rust layouts — add your own photos in Chapter 4 of the learning app below.</p>
+<div class="filter-row" role="group" aria-label="Gallery themes">
+<button type="button" class="chip active" data-theme="all">All</button>
+<button type="button" class="chip" data-theme="Sunset">Sunset</button>
+<button type="button" class="chip" data-theme="Sky">Sky</button>
+<button type="button" class="chip" data-theme="Rust">Rust</button>
+<button type="button" class="chip" data-theme="History">History</button>
+</div>
+<div class="grid gallery-grid" id="gallery-grid"></div>
+</div>
+
+<div class="site-page" role="tabpanel" id="page-contact" aria-labelledby="tab-contact" hidden>
+<p class="eyebrow">CONTACT</p><h3>Contact Us</h3>
+<p>We would love to hear from you. This demo validates your message and prepares it for email — it does not send or store anything on a server. Drafts save on this device only.</p>
+<form id="site-contact" novalidate>
+<label for="c-name">Name *</label><input id="c-name" autocomplete="name" placeholder="Your name">
+<label for="c-email">Email *</label><input id="c-email" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="c-topic">Topic</label>
+<select id="c-topic"><option>General</option><option>Blog article</option><option>Gallery photo</option><option>Hemp interests</option><option>Website quote</option></select>
+<label for="c-comments">Comments *</label><textarea id="c-comments" rows="4" placeholder="Your message…"></textarea>
+<fieldset><legend>Interests in Hemp</legend>
+<label class="check"><input type="checkbox" name="interest" value="Food & Drinks"> Food &amp; Drinks</label>
+<label class="check"><input type="checkbox" name="interest" value="Health"> Health</label>
+<label class="check"><input type="checkbox" name="interest" value="Clothing & Accessories"> Clothing &amp; Accessories</label>
+<label class="check"><input type="checkbox" name="interest" value="Pets"> Pets</label>
+<label class="check"><input type="checkbox" name="interest" value="Beauty & Skin"> Beauty &amp; Skin</label>
+<label class="check"><input type="checkbox" name="interest" value="Farming & Gardening"> Farming &amp; Gardening</label>
+</fieldset>
+<label class="check"><input type="checkbox" id="c-terms"> I accept the terms of using this website</label>
+<p id="c-msg" role="status" aria-live="polite"></p>
+<p><button class="btn" type="submit">Prepare email</button> <button class="btn ghost dark" type="button" id="c-copy">Copy message</button></p>
+</form>
+</div>
+</div>
+<p class="fineprint">Independent education project by Orris Baker Jr. / Hemp Smarts U.S.A. Not affiliated with Jesse Ventura, Jen Hobbs or the publisher. Book themes summarised in original words; buy or borrow the book for the full argument.</p>
+</section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+<div class="lb-card"><button type="button" id="lb-close" aria-label="Close">✕</button>
+<div class="lb-art" id="lb-art" aria-hidden="true"></div>
+<h3 id="lb-title"></h3><p id="lb-text"></p></div>
+</div>
 
 <section class="card" id="chapters"><h2>Learn by chapter</h2><p>Work top to bottom. Tick each lesson as you finish — progress saves on this device.</p>
 <input type="search" id="q" placeholder="Search lessons… e.g. PDO, upload, session" aria-label="Search lessons">
@@ -65,4 +194,146 @@ document.getElementById('reset').onclick=()=>{done.clear();render();};
 document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
 document.querySelectorAll('.lesson').forEach(l=>l.style.display=l.dataset.search.includes(q)?'':'none');});
 render();
-</script></body></html>
+</script><script>
+(function(){
+const tabs=[...document.querySelectorAll('.site-tabs [data-page]')];
+function show(page,focus){
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.page===page)));
+  document.querySelectorAll('.site-page').forEach(p=>p.hidden=p.id!=='page-'+page);
+  if(focus){const t=tabs.find(x=>x.dataset.page===page);if(t)t.focus();}
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>show(t.dataset.page));
+  t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+      show(n.dataset.page,true);
+    }
+  });
+});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto,true)));
+
+const posts=[
+{cat:'History',title:'From farm crop to crime: a short history',body:'For most of American history cannabis and hemp were ordinary: rope, cloth, seed and medicine. The turning point came in the 1930s, when a federal campaign tied marijuana to fear and foreignness, and a tax law made legal use practically impossible. Later decades layered on mandatory sentences and a federal ban that still shapes policy today.',more:'Understanding that timeline matters because it shows prohibition was a policy choice, not a scientific verdict. Every generation since has had to decide whether to keep paying its costs — in arrests, lost tax revenue and blocked research — or write a fairer law.'},
+{cat:'Justice',title:'Who profits when prohibition continues?',body:'Follow the incentives. Enforcement budgets grow with the drug war, private prisons fill beds, and companies selling alcohol, tobacco or patented medicines can lobby against a plant they cannot own. The manifesto argues the system persists partly because it pays.',more:'That does not mean every officer or official acts in bad faith. It means the structure rewards arrests over outcomes. Reformers therefore ask a simple test of any policy: does it reduce harm, or does it mainly protect budgets and market share?'},
+{cat:'Justice',title:'Prisons, labour and second chances',body:'Drug sentences helped swell American prisons, and incarcerated people often work for pennies while companies benefit. A criminal record then blocks jobs and housing long after release — punishment that never really ends.',more:'Legalisation alone does not fix that. Expunging old marijuana convictions, restoring voting and housing rights, and funding re-entry are the practical steps that turn a changed law into changed lives.'},
+{cat:'Health debate',title:'Medical access: patients at the centre',body:'The book gives space to patients and veterans who say cannabis helped where other treatments failed, and asks why research into those claims was restricted for so long. Their stories are the emotional core of the legalisation argument.',more:'Stories are not clinical trials. This site makes no medical promise: anyone considering cannabis for a condition should talk to a qualified clinician, check interactions, and follow local law. Honest debate needs both compassion and evidence.'},
+{cat:'History',title:'The Schedule I argument, explained',body:'Schedule I is reserved for drugs said to have high abuse potential and no accepted medical use. Critics point to state medical programmes, a federal patent touching cannabinoids, and decades of research as proof the label is outdated.',more:'Rescheduling would not legalise marijuana by itself, but it would ease research and banking and signal that federal policy is catching up with state reality. Until then, the contradiction remains a rallying point for reform.'},
+{cat:'Hemp',title:'Hemp for victory: food, fibre, fuel',body:'Hemp seed is nutritious, hemp fibre is strong, and hemp hurd can become building material. During the Second World War the government even urged farmers to grow it. Banning the crop with marijuana threw away an industry.',more:'Modern hemp farming is returning under regulation, but processing plants, seed supply and clear rules decide whether farmers actually profit. The opportunity is real; so is the need for honest economics, not hype.'},
+{cat:'Hemp',title:'Cooking with hemp, safely and legally',body:'Hemp hearts, oil and flour add protein and healthy fats to smoothies, salads and baking — no high, just nutrition. That is different from THC edibles, whose strength is hard to judge and whose legality varies.',more:'Keep the two apart in your kitchen and your reading. Hemp foods are groceries. Cannabis edibles are regulated products where legal, and should be labelled, dosed carefully and kept away from children.'},
+{cat:'Justice',title:'Legalisation economics: jobs and tax',body:'A legal market creates licensed growers, processors, retailers and the trades around them, while tax revenue can fund schools, treatment and community repair. Regulation also lets states test products and keep them from minors.',more:'The details decide who benefits. High licence fees can lock out small and minority-owned businesses, recreating the old injustice in a new market. Fair access rules are as important as legalisation itself.'}
+];
+let cat='all';
+const list=document.getElementById('blog-list'),count=document.getElementById('blog-count'),q=document.getElementById('blog-q');
+function renderBlog(){
+  const needle=(q.value||'').toLowerCase();
+  const shown=posts.filter(p=>(cat==='all'||p.cat===cat)&&(p.title+' '+p.body+' '+p.cat).toLowerCase().includes(needle));
+  list.innerHTML=shown.map((p,i)=>'<article class="post"><p class="meta">'+p.cat+' • Original summary</p><h4>'+p.title+'</h4><p>'+p.body+'</p><div class="more" hidden>'+p.more+'</div><button type="button" class="btn ghost dark" data-more="'+i+'" aria-expanded="false">Read more</button></article>').join('')||'<p>No articles match. Try another search.</p>';
+  count.textContent=shown.length+' of '+posts.length+' articles shown.';
+  list.querySelectorAll('[data-more]').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.previousElementSibling,open=m.hidden;
+    m.hidden=!open;b.textContent=open?'Show less':'Read more';b.setAttribute('aria-expanded',String(open));
+  }));
+}
+document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');cat=b.dataset.cat;renderBlog();
+}));
+q.addEventListener('input',renderBlog);renderBlog();
+
+const gallery=[
+{theme:'Sunset',cls:'sunset',icon:'🌅',title:'How the DEA Is Rigging the Drug War',text:'Sunset layout from the original site — the enforcement-incentive argument in one headline.'},
+{theme:'Sky',cls:'sky',icon:'🕊️',title:'Dove and leaf — peace theme',text:'Sky layout with the dove-and-leaf header: freedom and a calmer policy.'},
+{theme:'Sky',cls:'sky',icon:'🧘',title:'Monk begging for alms in Kyoto',text:'A quiet image from the original gallery, reminding readers the plant has a long cultural history.'},
+{theme:'Rust',cls:'rust',icon:'🔥',title:'The mission page',text:'Rust layout carrying the mission: a new beginning for cannabis, freedom and happiness for all.'},
+{theme:'Sunset',cls:'sunset',icon:'🥗',title:'Hemp for Nutrition',text:'Hemp seed, oil and flour as everyday food — nutrition without a high.'},
+{theme:'History',cls:'history',icon:'📜',title:'A Brief History of Marijuana Law',text:'From early American hemp to 1930s prohibition — the timeline behind the manifesto.'},
+{theme:'Rust',cls:'rust',icon:'🌿',title:'Cooking with Cannabis — Hemp and Marijuana',text:'Kitchen themes from the book, with hemp foods kept clearly apart from THC edibles.'},
+{theme:'History',cls:'history',icon:'⚖️',title:'Not a Schedule I narcotic',text:'The rescheduling argument: research, medicine and law pulling in different directions.'}
+];
+const grid=document.getElementById('gallery-grid');
+function renderGallery(theme){
+  grid.innerHTML=gallery.filter(g=>theme==='all'||g.theme===theme).map(g=>
+   '<article tabindex="0" role="button" data-title="'+g.title+'" aria-label="Open '+g.title+'"><div class="art '+g.cls+'" aria-hidden="true">'+g.icon+'</div><h4>'+g.title+'</h4><p>'+g.text+'</p><p class="meta">'+g.theme+' theme</p></article>').join('');
+  grid.querySelectorAll('article').forEach(card=>{
+    const open=()=>openLightbox(gallery.find(g=>g.title===card.dataset.title));
+    card.addEventListener('click',open);
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+}
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-theme]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');renderGallery(b.dataset.theme);
+}));
+renderGallery('all');
+
+const lb=document.getElementById('lightbox');
+function openLightbox(g){
+  if(!g)return;
+  document.getElementById('lb-title').textContent=g.title;
+  document.getElementById('lb-text').textContent=g.text;
+  const art=document.getElementById('lb-art');
+  art.className='lb-art art '+g.cls;art.textContent=g.icon;
+  lb.hidden=false;document.getElementById('lb-close').focus();
+}
+function closeLightbox(){lb.hidden=true;}
+document.getElementById('lb-close').addEventListener('click',closeLightbox);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLightbox();});
+
+const news=document.getElementById('newsletter'),newsMsg=document.getElementById('news-msg');
+const savedNews=localStorage.getItem('hemp-smarts-newsletter');
+if(savedNews)newsMsg.textContent='Subscribed on this device: '+savedNews;
+news.addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=document.getElementById('news-email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){newsMsg.textContent='Please enter a valid email address.';return;}
+  localStorage.setItem('hemp-smarts-newsletter',email);
+  newsMsg.textContent='Subscribed on this device: '+email+' (demo — nothing was sent to a server).';
+});
+
+const form=document.getElementById('site-contact'),msg=document.getElementById('c-msg');
+const draft=JSON.parse(localStorage.getItem('hemp-smarts-contact-draft')||'{}');
+['name','email','topic','comments'].forEach(k=>{
+  const el=document.getElementById('c-'+k);
+  if(draft[k])el.value=draft[k];
+  el.addEventListener('input',()=>{
+    draft[k]=el.value;
+    localStorage.setItem('hemp-smarts-contact-draft',JSON.stringify(draft));
+  });
+});
+function messageText(){
+  const interests=[...form.querySelectorAll('[name=interest]:checked')].map(x=>x.value);
+  return 'Name: '+document.getElementById('c-name').value.trim()+
+   '\nEmail: '+document.getElementById('c-email').value.trim()+
+   '\nTopic: '+document.getElementById('c-topic').value+
+   '\nInterests in Hemp: '+(interests.join(', ')||'None selected')+
+   '\n\n'+document.getElementById('c-comments').value.trim();
+}
+function validate(){
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const comments=document.getElementById('c-comments').value.trim();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!comments){
+    msg.textContent='Please add your name, a valid email and a comment.';return false;
+  }
+  if(!document.getElementById('c-terms').checked){
+    msg.textContent='Please accept the terms of using this website.';return false;
+  }
+  return true;
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!validate())return;
+  msg.textContent='Opening your email app with the message prepared…';
+  location.href='mailto:bakerorris0@gmail.com?subject='+encodeURIComponent('Hemp Smarts U.S.A. — '+document.getElementById('c-topic').value)+'&body='+encodeURIComponent(messageText());
+});
+document.getElementById('c-copy').addEventListener('click',async()=>{
+  if(!validate())return;
+  try{await navigator.clipboard.writeText(messageText());msg.textContent='Message copied — paste it into any email or message app.';}
+  catch(err){msg.textContent='Copy was blocked by the browser. Use Prepare email instead.';}
+});
+})();
+</script>
+</body></html>
